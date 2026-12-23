@@ -1,0 +1,1601 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#fbfaff">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Dorpje">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<title>Wolkjesdorpje</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy:#15006b; --goud:#f4b440; --goud-d:#c98a1e; --mauve:#bca8c3;
+  --mint:#b1dfcd; --mint-l:#d7f7eb; --roze:#f2cdd7;
+  --tekst:#57536b; --zacht:#8a86a0; --bg:#faf7fd; --rand:#ece8f4;
+  --f:'Quicksand',ui-rounded,system-ui,sans-serif;
+  --diep:0 1px 0 rgba(255,255,255,.9) inset,0 10px 28px rgba(21,0,107,.10),0 2px 6px rgba(21,0,107,.06);
+  color-scheme:light;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:var(--tekst);font-family:var(--f);font-size:16px;line-height:1.5}
+body{max-width:520px;margin:0 auto;min-height:100vh;padding-bottom:44px;background:linear-gradient(#faf7fd,#f3eef9 60%,#faf7fd)}
+h1,h2,h3{color:var(--navy);margin:0;font-weight:700;text-wrap:balance}
+button{font-family:inherit;font-size:16px;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--goud);outline-offset:2px;border-radius:14px}
+
+/* ===== tafereel ===== */
+.scene{position:relative;height:460px;border-radius:0 0 38px 38px;overflow:hidden;box-shadow:0 18px 40px rgba(21,0,107,.16)}
+.scene>svg.bg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.scene .huis{cursor:pointer;transition:transform .2s;transform-box:fill-box;transform-origin:50% 100%}
+.scene .huis:active{transform:scale(.94)}
+.scene .huis .hl{opacity:0;transition:opacity .2s}
+.scene .huis:hover .hl{opacity:1}
+.groet{position:absolute;left:20px;top:18px;z-index:3;pointer-events:none;max-width:calc(100% - 172px)}
+.groet h1{font-size:25px;line-height:1.12;text-shadow:0 1px 0 rgba(255,255,255,.35)}
+.groet p{margin:4px 0 0;font-weight:700;color:var(--navy);opacity:.72;font-size:14.5px}
+.nacht .groet h1,.nacht .groet p,.avond .groet h1,.avond .groet p{color:#fff;text-shadow:0 2px 10px rgba(21,0,107,.35)}
+.dagdelen{position:absolute;right:14px;top:16px;z-index:4;display:flex;gap:4px;background:rgba(255,255,255,.55);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);padding:4px;border-radius:999px;box-shadow:0 4px 14px rgba(21,0,107,.12)}
+.dagdelen button{border:0;background:transparent;width:30px;height:30px;border-radius:50%;font-size:15px;line-height:1;padding:0}
+.dagdelen button[aria-pressed=true]{background:#fff;box-shadow:0 2px 6px rgba(21,0,107,.15)}
+.ballon{position:absolute;z-index:5;left:50%;transform:translateX(-50%);top:92px;background:rgba(255,255,255,.96);border-radius:18px;padding:9px 14px;box-shadow:0 8px 22px rgba(21,0,107,.16);color:var(--navy);font-weight:600;font-size:14px;text-align:center;width:max-content;max-width:84%}
+.ballon::after{display:none}
+.zweef{animation:zweef 4.2s ease-in-out infinite}
+@keyframes zweef{50%{transform:translateY(-7px)}}
+.spring{animation:spring .7s}
+@keyframes spring{30%{transform:translateY(-30px) scale(1.04)}60%{transform:translateY(0) scale(.97,1.03)}}
+@keyframes drijf{from{transform:translateX(-140px)}to{transform:translateX(560px)}}
+.wolkje-d{animation:drijf linear infinite}
+@keyframes rook{0%{transform:translate(0,0) scale(.6);opacity:.0}20%{opacity:.7}100%{transform:translate(10px,-34px) scale(1.5);opacity:0}}
+.rook{animation:rook 4s ease-out infinite;transform-box:fill-box;transform-origin:center}
+@keyframes wieg{50%{transform:rotate(3deg)}}
+.bloem{transform-box:fill-box;transform-origin:50% 100%;animation:wieg 4s ease-in-out infinite}
+@keyframes tw{50%{opacity:.2}}
+.ster{animation:tw 3s ease-in-out infinite}
+@keyframes draai{to{transform:rotate(360deg)}}
+.stralen{transform-box:fill-box;transform-origin:center;animation:draai 90s linear infinite}
+@keyframes golf{to{transform:translateX(-40px)}}
+.golf{animation:golf 6s linear infinite}
+@keyframes vlinder{0%{transform:translate(0,0)}50%{transform:translate(26px,-14px)}100%{transform:translate(0,0)}}
+.vlinder{animation:vlinder 7s ease-in-out infinite}
+@keyframes flap{50%{transform:scaleX(.4)}}
+.flap{animation:flap .5s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+
+/* ===== secties ===== */
+.sectie{padding:26px 16px 0}
+.kop{display:flex;align-items:baseline;justify-content:space-between;margin:0 6px 14px}
+.kop h2{font-size:20px}
+.kop small{color:var(--zacht);font-weight:600}
+.raster{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.kaart{position:relative;border:0;border-radius:28px;box-shadow:var(--diep);overflow:hidden;text-align:left;padding:0;display:block;width:100%;transition:transform .15s}
+.kaart:active{transform:scale(.97)}
+.kaart .t{position:absolute;left:16px;bottom:13px;right:12px;z-index:2}
+.kaart .t b{display:block;font-size:17px;color:var(--navy);line-height:1.15}
+.kaart .t span{display:block;font-size:13px;font-weight:600;color:var(--navy);opacity:.62;margin-top:2px}
+.kaart svg.il{display:block;width:100%;height:100%;position:absolute;inset:0}
+.kaart.breed{grid-column:1/-1;height:168px}
+.kaart.half{height:196px}
+.kaart.huisje{height:214px}
+.badge{position:absolute;top:12px;right:12px;z-index:3;background:rgba(255,255,255,.85);backdrop-filter:blur(6px);color:var(--navy);font-weight:700;font-size:12.5px;border-radius:999px;padding:2px 10px;box-shadow:0 2px 8px rgba(21,0,107,.12)}
+.badge.klaar{background:var(--navy);color:#fff}
+
+
+/* ===== binnenscherm ===== */
+.laag{position:fixed;inset:0;background:rgba(21,0,107,.38);z-index:20;opacity:0;pointer-events:none;transition:opacity .25s}
+.laag.open{opacity:1;pointer-events:auto}
+.blad{position:fixed;left:0;right:0;bottom:0;margin:0 auto;max-width:520px;max-height:93vh;overflow:auto;background:var(--bg);border-radius:32px 32px 0 0;z-index:21;transform:translateY(105%);transition:transform .32s cubic-bezier(.2,.9,.3,1);padding:10px 18px 36px}
+.blad.open{transform:none}
+.greep{width:46px;height:5px;border-radius:9px;background:#e3dcef;margin:4px auto 14px}
+.blad h2{font-size:25px}
+.blad .sub{color:var(--zacht);font-weight:600;margin:2px 0 16px}
+.vlak{background:#fff;border-radius:26px;padding:16px;box-shadow:var(--diep);margin-bottom:14px}
+.knop{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;background:linear-gradient(#f8c45f,#f4b440);color:#fff;font-weight:700;border-radius:16px;padding:13px 22px;box-shadow:0 4px 0 var(--goud-d),0 10px 18px rgba(244,180,64,.35);text-shadow:0 1px 2px rgba(21,0,107,.3);transition:transform .12s,box-shadow .12s}
+.knop:active{transform:translateY(3px);box-shadow:0 1px 0 var(--goud-d)}
+.knop.lijn{background:#fff;color:var(--navy);border:2px solid var(--navy);box-shadow:none;text-shadow:none;padding:11px 18px}
+.rij{display:flex;gap:10px;align-items:center;justify-content:center;flex-wrap:wrap}
+.groot{font-size:46px;font-weight:700;color:var(--navy);line-height:1;font-variant-numeric:tabular-nums}
+.klein{font-size:13.5px;color:var(--zacht);font-weight:600;text-align:center;margin:10px 0 0}
+.sluit{position:absolute;right:16px;top:12px;width:38px;height:38px;border-radius:50%;border:0;background:#fff;box-shadow:var(--diep);color:var(--navy);font-weight:700}
+.vink{width:100%;display:flex;align-items:center;gap:14px;border:2.5px solid #ece8f4;background:#fff;border-radius:24px;padding:16px;font-weight:700;color:var(--navy);text-align:left}
+.vink .rondje{flex:none;width:38px;height:38px;border-radius:50%;border:3px solid var(--mauve);display:grid;place-items:center;transition:all .2s}
+.vink[aria-pressed=true]{background:linear-gradient(#e6fbf3,#d7f7eb);border-color:var(--mint)}
+.vink[aria-pressed=true] .rondje{background:var(--navy);border-color:var(--navy)}
+.vink .rondje svg{opacity:0}.vink[aria-pressed=true] .rondje svg{opacity:1}
+.fles{display:block;margin:0 auto;width:150px;height:260px;overflow:visible}
+.druppel{animation:val .9s ease-in forwards}
+@keyframes val{0%{transform:translateY(-30px);opacity:0}15%{opacity:1}100%{transform:translateY(120px);opacity:0}}
+@keyframes bel{0%{transform:translateY(0);opacity:0}15%{opacity:.8}100%{transform:translateY(-120px);opacity:0}}
+.bel{animation:bel 4s ease-in infinite}
+.tijdlijn{position:relative;margin-left:54px}
+.tijdlijn .uur{position:relative;height:46px;border-top:2px dashed #ece8f4}
+.tijdlijn .uur em{position:absolute;left:-54px;top:-11px;font-style:normal;font-size:12.5px;font-weight:700;color:var(--zacht);background:#fff;padding:0 4px}
+.blokje{position:absolute;left:6px;right:6px;border-radius:16px;padding:6px 12px;color:var(--navy);font-weight:700;font-size:14px;box-shadow:0 6px 14px rgba(21,0,107,.10),0 1px 0 rgba(255,255,255,.7) inset}
+.nu-lijn{position:absolute;left:-8px;right:0;height:0;border-top:3px solid var(--goud);z-index:2}
+.nu-lijn::before{content:"";position:absolute;left:-2px;top:-8px;width:13px;height:13px;border-radius:50%;background:var(--goud)}
+
+/* ===== ronde 1: schermen ===== */
+.tandwiel{position:absolute;right:14px;top:60px;z-index:4;width:34px;height:34px;border-radius:50%;border:0;background:rgba(255,255,255,.55);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);box-shadow:0 4px 14px rgba(21,0,107,.12);font-size:16px;line-height:1;padding:0}
+.terugknop{border:0;background:none;color:var(--navy);font-weight:700;padding:6px 4px 2px;font-size:15px;opacity:.7;margin-left:-4px}
+.seg{display:flex;gap:4px;background:#efe9f7;border-radius:999px;padding:4px;margin:0 0 16px}
+.seg button{flex:1;border:0;background:transparent;border-radius:999px;padding:9px 6px;font-weight:700;color:var(--zacht);font-size:14.5px}
+.seg button[aria-pressed=true]{background:#fff;color:var(--navy);box-shadow:0 2px 8px rgba(21,0,107,.12)}
+.tegels{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.tegel{position:relative;border:0;border-radius:24px;padding:12px 14px 14px;text-align:left;box-shadow:var(--diep);min-height:136px;display:flex;flex-direction:column;justify-content:flex-end;overflow:hidden;width:100%}
+.tegel:active{transform:scale(.97)}
+.tegel svg.ic{position:absolute;right:4px;top:6px;width:84px;height:78px}
+.tegel b{color:var(--navy);font-size:16.5px;line-height:1.15;display:block}
+.tegel span{display:block;font-size:13px;font-weight:600;color:var(--navy);opacity:.66;margin-top:1px}
+.blad input[type=text],.blad input[type=number],.blad input:not([type]),.blad textarea,.blad select{width:100%;font:inherit;font-weight:600;color:var(--navy);background:#fff;border:2px solid var(--rand);border-radius:16px;padding:12px 14px;outline:none;-webkit-appearance:none;appearance:none}
+.blad input:focus,.blad textarea:focus,.blad select:focus{border-color:var(--mauve)}
+.blad textarea{resize:vertical}
+.blad select{background-image:linear-gradient(45deg,transparent 50%,#15006b 50%),linear-gradient(135deg,#15006b 50%,transparent 50%);background-position:calc(100% - 20px) 52%,calc(100% - 14px) 52%;background-size:6px 6px,6px 6px;background-repeat:no-repeat;padding-right:36px}
+label.veld{display:block;font-weight:700;color:var(--navy);font-size:14px;margin:14px 0 6px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:2px solid var(--rand);background:#fff;border-radius:999px;padding:8px 14px;font-weight:700;color:var(--navy);font-size:14px}
+.chip[aria-pressed=true]{background:var(--navy);border-color:var(--navy);color:#fff}
+.stap{display:flex;align-items:center;justify-content:center;gap:16px}
+.stap button{width:48px;height:48px;border-radius:50%;border:2px solid var(--navy);background:#fff;color:var(--navy);font-weight:700;font-size:22px;line-height:1;padding:0}
+.stap b{font-size:32px;color:var(--navy);min-width:110px;text-align:center;font-variant-numeric:tabular-nums;line-height:1.1}
+.stap b small{display:block;font-size:13px;color:var(--zacht);font-weight:600}
+.lijst{list-style:none;margin:0;padding:0}
+.lijst li{display:flex;align-items:center;gap:12px;padding:11px 2px;border-bottom:1px solid var(--rand)}
+.lijst li:last-child{border-bottom:0}
+.lijst li .tx{flex:1;min-width:0;color:var(--navy);font-weight:600;overflow-wrap:anywhere}
+.lijst li.klaar .tx{text-decoration:line-through;opacity:.5}
+.cb{flex:none;width:30px;height:30px;border-radius:50%;border:3px solid var(--mauve);background:#fff;display:grid;place-items:center;padding:0}
+.cb[aria-pressed=true]{background:var(--navy);border-color:var(--navy)}
+.cb svg{opacity:0}.cb[aria-pressed=true] svg{opacity:1}
+.x{flex:none;border:0;background:none;color:var(--zacht);font-size:18px;padding:4px 8px;opacity:.7}
+.balk{height:10px;border-radius:9px;background:#efe9f7;overflow:hidden}
+.balk i{display:block;height:100%;border-radius:9px;background:linear-gradient(90deg,#9edcc2,#f4b440);transition:width .5s}
+.ring{display:block;width:170px;height:170px;margin:0 auto}
+.toevoeg{display:flex;gap:8px;margin-top:12px}
+.toevoeg input{flex:1}
+.toevoeg .knop{padding:8px 18px;flex:none;font-size:24px;line-height:1}
+.leeg{text-align:center;color:var(--zacht);font-weight:600;padding:8px 4px}
+.mini-k{font-size:13px;color:var(--zacht);font-weight:600;margin:0 0 4px}
+.dagnav{display:flex;align-items:center;justify-content:space-between;margin:0 0 12px}
+.dagnav button{width:40px;height:40px;border-radius:50%;border:0;background:#fff;box-shadow:var(--diep);color:var(--navy);font-weight:700;font-size:18px}
+.dagnav b{color:var(--navy);font-size:16px;text-align:center}
+.dagnav b small{display:block;color:var(--zacht);font-size:12.5px;font-weight:600}
+.tijdlijn .uur{height:52px;cursor:pointer}
+.blokje{display:flex;align-items:flex-start;gap:8px;overflow:hidden;line-height:1.2;padding:5px 10px;cursor:pointer;text-align:left;border:0;font-size:13.5px}
+.blokje .bv{flex:none;width:20px;height:20px;border-radius:50%;border:2.5px solid rgba(21,0,107,.4);background:rgba(255,255,255,.6);display:grid;place-items:center;padding:0;margin-top:0}
+.blokje .bv svg{opacity:0}.blokje.klaar .bv{background:var(--navy);border-color:var(--navy)}.blokje.klaar .bv svg{opacity:1}
+.blokje.klaar .bt{text-decoration:line-through;opacity:.55}
+.blokje .bt{min-width:0;overflow:hidden}
+.blokje .bt small{display:block;font-weight:600;opacity:.6;font-size:11.5px}
+.kleurtjes{display:flex;gap:10px}
+.kleurtjes button{width:38px;height:38px;border-radius:50%;border:3px solid #fff;box-shadow:0 0 0 2px var(--rand);padding:0}
+.kleurtjes button[aria-pressed=true]{box-shadow:0 0 0 3px var(--navy)}
+.visie{columns:2;column-gap:12px}
+.vkaart{break-inside:avoid;position:relative;border-radius:22px;overflow:hidden;box-shadow:var(--diep);margin-bottom:12px;background:#fff}
+.vkaart img{display:block;width:100%}
+.vkaart textarea,.vkaart input{border-radius:0!important;border:0!important;border-top:1px solid var(--rand)!important;font-size:13.5px!important;padding:8px 10px!important}
+.vkaart .x{position:absolute;right:4px;top:4px;background:rgba(255,255,255,.8);border-radius:50%;width:28px;height:28px;padding:0;font-size:14px;opacity:1}
+.vtekst{padding:16px 14px 6px;font-weight:700;color:var(--navy);font-size:17px;line-height:1.25}
+.toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,40px);background:var(--navy);color:#fff;font-weight:700;border-radius:999px;padding:11px 20px;z-index:40;opacity:0;transition:all .3s;max-width:90%;text-align:center;pointer-events:none}
+.toast.aan{opacity:1;transform:translate(-50%,0)}
+.melding{background:#fff8ea;border-radius:18px;padding:12px 14px;font-weight:600;color:var(--navy);font-size:14px;margin:12px 0}
+.waarsch{background:#fff0f3}
+.kaartje{background:#fff8ea;border-radius:24px;padding:14px 16px;margin:14px 16px 0;box-shadow:var(--diep);display:flex;align-items:center;gap:12px;color:var(--navy);font-weight:600;font-size:14.5px}
+.kaartje .knop{padding:9px 14px;flex:none;font-size:14px}
+.voet{display:flex;gap:10px;justify-content:center;margin-top:18px}
+.tekstknop{border:0;background:none;color:var(--navy);font-weight:700;text-decoration:underline;padding:8px}
+.groot-ok{width:100%;margin-top:16px}
+.welkom{text-align:center}
+.welkom h2{font-size:27px;margin-top:6px}
+.stippen{display:flex;gap:8px;justify-content:center;margin:0 0 6px}
+.stippen i{width:9px;height:9px;border-radius:50%;background:#e3dcef}.stippen i.aan{background:var(--navy);width:22px;border-radius:9px}
+
+/* ===== fit-reis ===== */
+.blad input[type=time],.blad input[type=date]{width:100%;font:inherit;font-weight:600;color:var(--navy);background:#fff;border:2px solid var(--rand);border-radius:16px;padding:11px 12px;outline:none;-webkit-appearance:none;appearance:none}
+.seg.s5 button{font-size:12.8px;padding:9px 2px}
+.fh{margin:0 0 6px;font-size:17.5px;color:var(--navy);line-height:1.2}
+.fh.metpt{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.mini{margin:4px 0;color:var(--navy);font-weight:600}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;text-align:center;margin-top:10px}
+.stats>div,.stats>button{background:#f6f2fd;border:0;border-radius:16px;padding:9px 4px;font-family:inherit}
+.stats b{display:block;font-size:22px;color:var(--navy);line-height:1.15}
+.stats .klein{margin:0;font-size:12px}
+.keuzes{display:grid;grid-template-columns:repeat(var(--n,2),1fr);gap:8px;margin-top:8px}
+.keuze{border:2px solid var(--rand);background:#fff;border-radius:16px;padding:10px 4px;font-weight:700;color:var(--navy);font-size:13.5px;line-height:1.2;font-family:inherit;display:flex;align-items:center;justify-content:center;gap:6px;text-align:center}
+.keuze[aria-pressed=true]{background:var(--navy);border-color:var(--navy);color:#fff}
+.keuze.wissel{cursor:pointer;flex-direction:row}
+.keuze.wissel input{display:none}
+.bol{display:inline-block;width:12px;height:12px;border-radius:50%;flex:none;border:2px solid #fff}
+.pt{font-size:12px;font-weight:700;background:#fff4d9;color:var(--navy);border-radius:999px;padding:2px 9px;white-space:nowrap;font-family:inherit}
+.pt.klaar{background:#d7f7eb}
+.item{color:var(--navy);display:flex;justify-content:space-between;align-items:center;gap:10px;padding:11px 0;border-top:1px solid var(--rand);margin-top:10px}
+.maaltijd{background:#fffaf0;border-radius:18px;padding:10px 12px;margin-top:8px}
+.maaltijd.open{background:#fff4d9}
+.mkop{width:100%;border:0;background:none;display:flex;align-items:center;justify-content:space-between;gap:8px;text-align:left;font:inherit;font-weight:700;color:var(--navy);padding:0}
+.mkop small{display:block;font-weight:600;color:var(--zacht);font-size:12.5px;margin-top:1px}
+.fitkop{display:block}
+.fitkop .fitwolk{width:46%;float:left;margin:0 10px 0 0}
+.fitkop .fitpraat{min-height:92px;display:flex;align-items:center}
+.fitkop .ballonnetje{margin:0;background:#f6f2fd;border-radius:18px;padding:10px 12px;color:var(--navy);font-weight:600;font-size:14.5px;line-height:1.3}
+.fitkop .stats{clear:both}
+.fitstrook{display:flex;align-items:center;gap:10px;background:#fff;border-radius:18px;padding:9px 12px;box-shadow:var(--diep);margin:-4px 0 12px;font-weight:600;color:var(--navy);font-size:13.5px;cursor:pointer}
+.fitstrook .tx{flex:1;line-height:1.25}
+.fitstrook .bolletje{width:14px;height:14px;border-radius:50%;flex:none}
+.fitstrook .chip{flex:none;padding:6px 10px;font-size:12.5px}
+.rondjes{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:10px 0}
+.rond2{width:62px;height:62px;border-radius:50%;border:3px dashed var(--mauve);background:#fff;font-weight:700;color:var(--navy);font-size:20px;font-family:inherit;line-height:1.05;padding:0}
+.rond2.vol{background:#fad6df;border:3px solid #e58aa3;font-size:22px}
+.rond2 small{display:block;font-size:11px;font-weight:700}
+.tuin{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.tuin button{border:0;background:#f6f2fd;border-radius:16px;padding:4px 2px 6px;font-family:inherit;color:var(--navy)}
+.tuin small{display:block;font-size:11px;font-weight:600;text-align:center}
+.stip{display:inline-block;width:10px;height:10px;border-radius:50%;flex:none}
+.kast{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.spulletje{background:#f6f2fd;border-radius:20px;padding:8px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:2px;color:var(--navy);font-size:13.5px}
+.spulletje.aan{box-shadow:0 0 0 3px var(--goud)}
+.spulletje svg{width:84%}
+.fotos{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.fotos img{width:100%;border-radius:16px;display:block}
+.fotos .klein{margin:4px 0 0}
+.fotoleeg{background:#f6f2fd;border-radius:16px;min-height:120px;display:grid;place-items:center;font-size:13px}
+table.maten{width:100%;border-collapse:collapse;color:var(--navy);font-weight:600;font-size:14px}
+table.maten th,table.maten td{padding:6px 4px;text-align:right;border-bottom:1px solid var(--rand)}
+table.maten th:first-child,table.maten td:first-child{text-align:left}
+.fitkaart{position:relative;display:flex;align-items:center;gap:12px;width:100%;border:0;border-radius:26px;padding:12px 16px 12px 10px;margin:0 0 14px;background:linear-gradient(120deg,#e8fbf3,#fdeaf0);box-shadow:var(--diep);text-align:left;font-family:inherit}
+.fitkaart:active{transform:scale(.98)}
+.fkw{flex:none;width:92px}
+.fkt b{display:block;color:var(--navy);font-size:18px;line-height:1.15}
+.fkt span{display:block;color:var(--navy);opacity:.7;font-weight:600;font-size:13.5px;margin-top:2px}
+.fkbol{position:absolute;right:14px;top:14px;width:16px;height:16px;border-radius:50%;border:3px solid #fff;box-shadow:0 1px 4px rgba(21,0,107,.2)}
+.confetti{position:fixed;top:-16px;width:9px;height:14px;z-index:70;border-radius:2px;animation:conf 2.4s ease-in forwards;pointer-events:none}
+@keyframes conf{to{transform:translateY(108vh) rotate(720deg)}}
+.feestlaag{position:fixed;inset:0;background:rgba(21,0,107,.45);z-index:60;display:grid;place-items:center;padding:24px}
+.feestlaag[hidden]{display:none}
+.feestkaart{background:#fff;border-radius:30px;padding:20px 22px 22px;max-width:340px;width:100%;text-align:center;box-shadow:0 20px 50px rgba(21,0,107,.3)}
+</style>
+</head>
+<body>
+
+<header class="scene dag" id="scene">
+  <svg class="bg" id="bg" viewBox="0 0 390 460" preserveAspectRatio="xMidYMax slice" aria-hidden="false"></svg>
+  <div class="groet"><h1 id="groetKop">Hoi!</h1><p id="groetSub"></p></div>
+  <div class="dagdelen" id="dagdelen" role="group" aria-label="Dagdeel bekijken">
+    <button data-d="ochtend" aria-label="Ochtend">🌅</button><button data-d="dag" aria-label="Dag">☀️</button><button data-d="avond" aria-label="Avond">🌇</button><button data-d="nacht" aria-label="Nacht">🌙</button>
+  </div>
+  <button class="tandwiel" id="tandwiel" aria-label="Instellingen">⚙️</button>
+  <div class="ballon" id="ballon">Tik op een huisje om binnen te kijken ☁️</div>
+</header>
+
+<main>
+  <section class="sectie">
+    <div class="kop"><h2>Vandaag in het dorp</h2><small id="datum"></small></div>
+    <div class="raster" id="vandaag"></div>
+  </section>
+  <section class="sectie">
+    <div class="kop"><h2>De huisjes</h2><small>elk plekje van je leven</small></div>
+    <div class="raster" id="huisjes"></div>
+  </section>
+  <div id="backupKaartje"></div>
+  <p class="klein" style="margin-top:28px">Wolkjesdorpje · alles blijft op jouw telefoon ☁️</p>
+</main>
+
+<div class="laag" id="laag"></div>
+<div class="blad" id="blad" role="dialog" aria-modal="true"><div class="greep"></div><button class="sluit" id="sluit" aria-label="Sluiten">✕</button><div id="bladInhoud"></div></div>
+
+<script>
+const APP_VERSIE = '20261223-2';
+const OUTER = "M1922 978Q1916 949 1907 924Q1898 899 1886 875Q1873 851 1858 830Q1843 810 1832 798Q1820 786 1798 768Q1777 751 1752 738Q1726 724 1701 716Q1676 709 1651 706Q1626 704 1620 698Q1614 693 1612 682Q1609 670 1599 646Q1589 623 1570 595Q1550 567 1533 550Q1516 533 1498 520Q1481 506 1444 486Q1406 467 1380 459Q1354 451 1328 447Q1303 443 1270 443Q1238 443 1214 447Q1191 451 1172 457Q1153 463 1134 472Q1114 482 1090 500Q1065 518 1050 534Q1035 551 1029 554Q1023 556 1017 556Q1011 555 992 542Q973 529 953 519Q933 509 893 496Q853 483 812 478Q771 473 730 476Q689 479 652 488Q614 498 576 516Q537 534 508 555Q479 576 452 606Q425 635 410 662Q394 688 384 715Q375 742 371 769Q367 796 368 826Q369 856 364 862Q358 867 328 882Q297 896 266 920Q234 945 210 972Q187 999 168 1033Q148 1067 138 1094Q129 1122 125 1143Q121 1164 120 1194Q119 1224 122 1248Q125 1273 138 1312Q151 1352 161 1370Q171 1389 188 1412Q206 1436 224 1454Q242 1472 258 1485Q275 1498 294 1510Q312 1521 338 1533Q364 1545 409 1556Q454 1568 498 1570Q541 1572 588 1564Q634 1557 658 1549Q682 1541 701 1532Q720 1523 724 1523Q729 1523 738 1528Q748 1533 760 1552Q772 1570 792 1590Q812 1609 834 1624Q857 1639 879 1649Q901 1659 926 1666Q952 1674 981 1678Q1010 1683 1040 1684Q1069 1685 1108 1681Q1146 1677 1177 1670Q1208 1662 1230 1654Q1252 1646 1276 1634Q1300 1623 1320 1611Q1339 1599 1359 1584Q1379 1568 1396 1550Q1414 1533 1428 1516Q1441 1498 1452 1478Q1462 1459 1466 1456Q1470 1453 1481 1451Q1492 1449 1510 1454Q1528 1459 1550 1462Q1572 1465 1596 1464Q1620 1464 1635 1462Q1650 1459 1673 1452Q1696 1445 1714 1436Q1732 1428 1762 1408Q1791 1387 1813 1364Q1835 1342 1852 1318Q1870 1293 1884 1267Q1897 1241 1907 1212Q1917 1183 1923 1152Q1929 1120 1930 1088Q1932 1057 1930 1032Q1928 1007 1922 978Z";
+const INNER = "M1739 986Q1745 1012 1744 1034Q1742 1055 1740 1064Q1737 1073 1728 1091Q1718 1109 1706 1126Q1694 1143 1676 1159Q1658 1175 1648 1182Q1637 1190 1616 1198Q1596 1206 1566 1206Q1537 1206 1516 1200Q1496 1195 1477 1183Q1458 1171 1430 1144Q1402 1116 1386 1107Q1369 1098 1359 1096Q1349 1094 1327 1096Q1305 1099 1294 1104Q1284 1110 1276 1120Q1267 1130 1260 1148Q1252 1165 1251 1184Q1250 1204 1252 1220Q1255 1236 1254 1252Q1254 1267 1250 1290Q1246 1314 1240 1331Q1234 1348 1227 1358Q1220 1369 1209 1379Q1198 1389 1181 1397Q1164 1405 1146 1409Q1128 1413 1104 1416Q1079 1418 1049 1418Q1019 1417 996 1411Q974 1405 963 1398Q952 1390 948 1384Q943 1378 941 1368Q939 1357 939 1330Q939 1302 937 1289Q935 1276 926 1255Q918 1234 902 1214Q885 1194 875 1187Q865 1180 855 1176Q845 1172 832 1172Q820 1172 809 1178Q798 1183 785 1193Q772 1203 750 1226Q727 1250 698 1271Q669 1292 638 1306Q608 1319 578 1324Q547 1328 512 1324Q478 1319 455 1312Q432 1304 416 1296Q400 1288 390 1280Q379 1271 365 1254Q351 1236 342 1209Q334 1182 335 1164Q336 1147 344 1129Q351 1111 362 1098Q374 1086 391 1076Q408 1067 428 1062Q449 1058 462 1058Q475 1057 528 1060Q580 1062 596 1057Q611 1052 620 1044Q630 1035 638 1019Q646 1003 648 987Q649 971 642 955Q635 939 603 906Q571 873 566 850Q561 828 563 814Q565 799 574 780Q584 761 600 746Q617 732 629 724Q641 716 662 706Q684 697 702 693Q721 689 744 687Q766 685 792 687Q818 689 832 693Q847 697 859 704Q871 710 883 722Q895 733 907 752Q919 772 932 818Q944 865 954 884Q963 903 971 911Q979 919 988 924Q997 930 1010 934Q1022 938 1034 938Q1046 939 1062 933Q1078 927 1086 919Q1095 911 1102 900Q1109 890 1116 872Q1122 853 1128 808Q1134 762 1140 748Q1147 733 1156 721Q1165 709 1174 701Q1182 693 1206 681Q1229 669 1246 666Q1262 662 1284 664Q1305 666 1324 674Q1342 681 1356 690Q1370 700 1378 708Q1387 717 1394 730Q1402 742 1402 758Q1403 773 1392 814Q1380 856 1378 871Q1377 886 1380 896Q1383 906 1391 920Q1399 934 1411 946Q1423 957 1436 962Q1450 968 1474 966Q1498 965 1522 956Q1546 948 1582 926Q1618 903 1636 901Q1655 899 1668 904Q1682 908 1694 916Q1707 924 1720 942Q1733 960 1739 986Z";
+const $ = (s, r=document) => r.querySelector(s);
+const $$ = (s, r=document) => [...r.querySelectorAll(s)];
+
+/* ---------- opslag ---------- */
+const SLEUTEL = 'wolkjesdorpje.v1';
+const STANDAARD = {inst:{naam:'',fles:750,waterDoel:4,stapDoel:8000,slaapDoel:8,sportDoel:3,onboard:false,laatsteBackup:null}, water:{}, journal:{}, dag:{}, vast:[], klaar:{}, slaap:{}, stappen:{}, wandel:{}, sport:{}, menu:{}, boodschappen:[], meten:[], momentjes:{}, doelen:[], weekdoelen:{}, visie:[], fit:{dagen:{},vast:[],spiegel:[],spiegelVolgende:null,trofee:[],review:{},beloningen:[{naam:'Lekker lang in bad',prijs:150},{naam:'Nieuwe stiften',prijs:500}],gekocht:[],aan:[],uitgegeven:0,startgewicht:null,gevierd:0,fotoPunten:{},start:null,metenStart:null,profiel:null,profielLater:false,doelGevierd:false,dromen:[]}};
+let S = laad();
+function laad(){
+  const s = JSON.parse(JSON.stringify(STANDAARD)); let x=null;
+  try{ x = JSON.parse(localStorage.getItem(SLEUTEL)); }catch(e){}
+  if(x){ Object.keys(x).forEach(k => { if(k==='instellingen') Object.assign(s.inst, x.instellingen); else if(k==='inst') Object.assign(s.inst, x.inst); else s[k]=x[k]; }); }
+  s.fit=Object.assign(JSON.parse(JSON.stringify(STANDAARD.fit)),s.fit||{});
+  return s;
+}
+function bewaar(){ try{ localStorage.setItem(SLEUTEL, JSON.stringify(S)); return true; }catch(e){ return false; } }
+function dkey(d=new Date()){ const z=n=>String(n).padStart(2,'0'); return d.getFullYear()+'-'+z(d.getMonth()+1)+'-'+z(d.getDate()); }
+const vandaag = () => dkey();
+const waterVandaag = () => S.water[vandaag()] || 0;
+function journalStreak(){ let n=0, d=new Date(); if(!S.journal[dkey(d)]) d.setDate(d.getDate()-1); while(S.journal[dkey(d)]){ n++; d.setDate(d.getDate()-1); } return n; }
+
+/* ---------- dagdelen ---------- */
+const PAL = {
+  ochtend:{sky:['#ffcfae','#fbc9d6','#d4e2f6'], zon:'#ffd27a', zx:96, zy:214, far:['#c9b8e2','#e3d3ee'], meer:['#f6d6e4','#bcd2ee'], mid:['#a9d9bf','#7cc2a0'], vor:['#86c7a1','#5fae8a'], boom:['#7fc29c','#5aa77f'], glow:.5, nacht:false, licht:.55},
+  dag:{sky:['#86cdf1','#c3eaf8','#eefaf5'], zon:'#ffe27a', zx:262, zy:78, far:['#b5c6ea','#d5def4'], meer:['#d6f0fb','#9fcdea'], mid:['#a8dfc6','#7ccaa6'], vor:['#8ed1ad','#62b98f'], boom:['#86cfa8','#5db98c'], glow:0, nacht:false, licht:.3},
+  avond:{sky:['#7a68b4','#e79db8','#ffd29c'], zon:'#ffb15a', zx:306, zy:226, far:['#8c78bd','#c9a4cf'], meer:['#f0b9c6','#9c86c4'], mid:['#8fbfa5','#659f88'], vor:['#6faa92','#4a8a75'], boom:['#65a58b','#47866f'], glow:1, nacht:false, licht:.9},
+  nacht:{sky:['#0e0952','#2b2377','#6a58a6'], zon:'#fff6d6', zx:282, zy:92, far:['#3b2f86','#5a4a9e'], meer:['#4a3d97','#241c6b'], mid:['#3d6b7e','#2c5167'], vor:['#2d5565','#1f3f52'], boom:['#2f6070','#214b5d'], glow:1, nacht:true, licht:.95}
+};
+let DD = (()=>{ const u=new Date().getHours(); return u<6||u>=22?'nacht':u<11?'ochtend':u<18?'dag':'avond'; })();
+let UID = 0;
+
+/* ---------- onderdelen tekenen ---------- */
+function bloemSvg(x, y, s, kleur, stengel=44){
+  return '<g transform="translate('+x+' '+y+') scale('+s+')"><g class="bloem" style="animation-delay:-'+((x*7)%5)+'s"><path d="M0 0 Q-3 -'+(stengel/2)+' 0 -'+stengel+'" stroke="#4f9d78" stroke-width="2.6" fill="none" stroke-linecap="round"/><path d="M0 -'+(stengel*.4)+' q-11 -3 -13 -11 q10 0 13 11z" fill="#6bb48c"/><g transform="translate(0 -'+stengel+')">'+
+    [0,60,120,180,240,300].map(a=>'<ellipse cx="0" cy="-6.5" rx="4.6" ry="7.4" fill="'+kleur+'" transform="rotate('+a+')"/>').join('')+'<circle r="4.2" fill="#ffd266"/><circle r="4.2" fill="url(#hl)" opacity=".5"/></g></g></g>';
+}
+function boomSvg(x, y, s, pal, soort){
+  const [a,b] = pal.boom; const id='bm'+(UID++);
+  if(soort==='den'){
+    return '<g transform="translate('+x+' '+y+') scale('+s+')"><defs><linearGradient id="'+id+'" x1="0" x2="1"><stop offset="0" stop-color="'+a+'"/><stop offset="1" stop-color="'+b+'"/></linearGradient></defs><rect x="-2.4" y="-6" width="4.8" height="10" rx="2" fill="#8b6a5a"/><path d="M0 -62 L16 -34 H7 L20 -14 H-20 L-7 -34 H-16Z" fill="url(#'+id+')"/><path d="M0 -62 L-16 -34 H-7 L-20 -14 H-2Z" fill="#fff" opacity=".12"/></g>';
+  }
+  return '<g transform="translate('+x+' '+y+') scale('+s+')"><defs><radialGradient id="'+id+'" cx=".35" cy=".3" r=".85"><stop offset="0" stop-color="'+a+'"/><stop offset="1" stop-color="'+b+'"/></radialGradient></defs><rect x="-3" y="-26" width="6" height="30" rx="3" fill="#8b6a5a"/><circle cx="0" cy="-44" r="20" fill="url(#'+id+')"/><circle cx="-14" cy="-34" r="13" fill="url(#'+id+')"/><circle cx="14" cy="-34" r="13" fill="url(#'+id+')"/><circle cx="-6" cy="-52" r="8" fill="#fff" opacity=".14"/></g>';
+}
+/* detailrijk huisje */
+function huisSvg(o, pal){
+  const id='h'+(UID++); const nacht = pal.glow>=.9 || pal.nacht; const gl = pal.glow;
+  const raam = nacht ? '#ffd98a' : (gl>0?'#ffe7b0':'#cfe9f7');
+  return '<defs>'+
+    '<linearGradient id="'+id+'w" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="'+o.muur[0]+'"/><stop offset="1" stop-color="'+o.muur[1]+'"/></linearGradient>'+
+    '<linearGradient id="'+id+'d" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="'+o.dak[0]+'"/><stop offset="1" stop-color="'+o.dak[1]+'"/></linearGradient>'+
+    '<linearGradient id="'+id+'r" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="'+(nacht?'#ffe9b0':'#ffffff')+'"/><stop offset="1" stop-color="'+raam+'"/></linearGradient>'+
+    '<linearGradient id="'+id+'o" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c79a7a"/><stop offset="1" stop-color="#a27656"/></linearGradient>'+
+    '<radialGradient id="'+id+'b" cx=".4" cy=".35" r=".8"><stop offset="0" stop-color="#9ad6b4"/><stop offset="1" stop-color="#5eae88"/></radialGradient>'+
+  '</defs>'+
+  '<ellipse cx="60" cy="101" rx="48" ry="6" fill="rgba(21,0,107,.14)"/>'+
+  (o.schoorsteen!==false?'<rect x="80" y="24" width="11" height="26" rx="2" fill="#b98f84"/><rect x="78" y="21" width="15" height="5" rx="2" fill="#a57d72"/><g><circle class="rook" cx="86" cy="18" r="4" fill="#fff" opacity=".6"/><circle class="rook" style="animation-delay:-1.6s" cx="88" cy="16" r="3.4" fill="#fff" opacity=".5"/></g>':'')+
+  '<rect x="22" y="52" width="76" height="46" rx="7" fill="url(#'+id+'w)"/><rect x="22" y="52" width="76" height="46" rx="7" fill="none" stroke="rgba(21,0,107,.14)" stroke-width="1.4"/><rect x="72" y="52" width="26" height="46" rx="7" fill="rgba(21,0,107,.07)"/>'+
+  '<path d="M9 58 L60 12 L111 58 Z" fill="url(#'+id+'d)"/><path d="M9 58 L60 12 L111 58 Z" fill="none" stroke="rgba(21,0,107,.16)" stroke-width="1.4" stroke-linejoin="round"/>'+
+  '<path d="M60 12 L111 58 H84 L60 30Z" fill="rgba(21,0,107,.10)"/><path d="M60 12 L9 58 H20 L60 20Z" fill="#fff" opacity=".22"/>'+
+  [24,34,44].map((y,i)=>'<path d="M'+(60-(y-12)*1.06+4)+' '+(y+12)+' H'+(60+(y-12)*1.06-4)+'" stroke="rgba(21,0,107,.10)" stroke-width="1.3" stroke-linecap="round"/>').join('')+
+  '<rect x="6" y="56" width="108" height="5" rx="2.5" fill="rgba(255,255,255,.55)"/>'+
+  '<circle cx="60" cy="38" r="6.4" fill="url(#'+id+'r)"/><circle cx="60" cy="38" r="6.4" fill="none" stroke="#fff" stroke-width="2"/>'+
+  [30,76].map(x=>'<rect x="'+x+'" y="64" width="16" height="16" rx="4" fill="#fff"/><rect x="'+(x+2)+'" y="66" width="12" height="12" rx="2.6" fill="url(#'+id+'r)"/><path d="M'+(x+8)+' 66 V78 M'+(x+2)+' 72 H'+(x+14)+'" stroke="#fff" stroke-width="1.4"/><rect x="'+(x-2)+'" y="80" width="20" height="5" rx="2" fill="#fff"/><circle cx="'+(x+3)+'" cy="82.4" r="2" fill="#f2a7ba"/><circle cx="'+(x+8)+'" cy="82" r="2" fill="#ffd266"/><circle cx="'+(x+13)+'" cy="82.4" r="2" fill="#f2a7ba"/>').join('')+
+  (nacht?'<rect x="26" y="60" width="24" height="24" fill="#ffd98a" opacity=".22"/><rect x="72" y="60" width="24" height="24" fill="#ffd98a" opacity=".22"/>':'')+
+  '<path d="M51 98 V80 a9 9 0 0 1 18 0 V98Z" fill="url(#'+id+'o)"/><path d="M51 98 V80 a9 9 0 0 1 18 0" fill="none" stroke="rgba(21,0,107,.2)" stroke-width="1.2"/><circle cx="65" cy="90" r="1.6" fill="#ffe6a8"/>'+
+  '<ellipse cx="22" cy="95" rx="11" ry="9" fill="url(#'+id+'b)"/><ellipse cx="99" cy="96" rx="10" ry="8" fill="url(#'+id+'b)"/><circle cx="19" cy="91" r="2.3" fill="#f2a7ba"/><circle cx="26" cy="96" r="2.1" fill="#fff"/><circle cx="97" cy="93" r="2.2" fill="#ffd266"/>'+
+  (o.acc||'');
+}
+const HUIS = {
+  vandaag:{muur:['#fff6df','#ffe7b4'],dak:['#f7c25e','#e8a23a']},
+  journal:{muur:['#fbe0e8','#f2cdd7'],dak:['#c9b3d1','#a98fb6'],acc:'<path d="M84 74 h9 M84 78 h9 M84 82 h6" stroke="rgba(21,0,107,.0)"/>'},
+  water:{muur:['#e3faf1','#cdeee0'],dak:['#9edcc2','#72c4a3'],acc:'<path d="M108 76 q-6 8 0 13 q6 -5 0 -13z" fill="#bfe6fa" stroke="#fff" stroke-width="1.4"/>'},
+  lijf:{muur:['#e3faf1','#cdeee0'],dak:['#9edcc2','#72c4a3'],acc:'<path d="M60 8 q-7 -8 -12 -2 q-4 6 12 16 q16 -10 12 -16 q-5 -6 -12 2z" fill="#f2a7ba" stroke="#fff" stroke-width="1.6" transform="translate(0 -4) scale(.5) translate(60 8)"/>'},
+  doelen:{muur:['#efeaf8','#dcd3ee'],dak:['#6d5bb3','#3f2f8f'],acc:'<path d="M60 12 V-2" stroke="#8a6a5a" stroke-width="2"/><path d="M60 -2 L74 3 L60 8Z" fill="#f4b440" transform="translate(0 4)"/>'},
+  geld:{muur:['#fff3d3','#ffe2a0'],dak:['#f6bf58','#dc9628'],acc:'<circle cx="104" cy="88" r="7" fill="#f6c453" stroke="#fff" stroke-width="1.6"/><path d="M104 84 v8" stroke="#c98a1e" stroke-width="1.6"/>'},
+  gezin:{muur:['#ffe6ec','#f9cfd9'],dak:['#f2a7ba','#e07e9c'],acc:'<path d="M20 36 V12" stroke="#fff" stroke-width="1.4"/><ellipse cx="20" cy="9" rx="6" ry="7.5" fill="#f4b440"/><ellipse cx="29" cy="12" rx="5.5" ry="7" fill="#bca8c3"/><path d="M29 19 Q26 28 20 36" stroke="#fff" stroke-width="1.2" fill="none"/>'},
+  plezier:{muur:['#efe2f5','#dcc8e8'],dak:['#bca8c3','#977fae'],acc:'<rect x="104" y="80" width="5" height="12" rx="1" fill="#f2cdd7"/><rect x="109" y="82" width="5" height="10" rx="1" fill="#b1dfcd"/><rect x="113.6" y="79" width="4" height="13" rx="1" fill="#f4b440"/>'},
+  werk:{muur:['#e8f4fb','#cfe6f4'],dak:['#9bcbe6','#6aa9cf'],acc:'<rect x="98" y="86" width="14" height="9" rx="2" fill="#fff" stroke="rgba(21,0,107,.25)" stroke-width="1.2"/><rect x="100" y="88" width="10" height="5" rx="1" fill="#b1dfcd"/>'}
+};
+/* planten die groeien */
+function plantSvg(stap, x, y, kleur){
+  const s=[1,2,3][Math.min(2,Math.max(0,stap))];
+  let g='<path d="M0 0 Q-2 -'+(8+s*7)+' 0 -'+(10+s*9)+'" stroke="#4f9d78" stroke-width="2.6" fill="none" stroke-linecap="round"/>';
+  g+='<path d="M0 -6 q-8 -2 -10 -9 q8 0 10 9z" fill="#6bb48c"/>';
+  if(s>=2) g+='<path d="M0 -12 q8 -2 10 -9 q-8 0 -10 9z" fill="#78c29a"/>';
+  if(s>=3) g+='<g transform="translate(0 -28)">'+[0,72,144,216,288].map(a=>'<ellipse cx="0" cy="-6" rx="4.4" ry="7" fill="'+kleur+'" transform="rotate('+a+')"/>').join('')+'<circle r="3.8" fill="#ffd266"/></g>';
+  else if(s===2) g+='<ellipse cx="0" cy="-26" rx="3.6" ry="5.2" fill="'+kleur+'"/>';
+  return '<g transform="translate('+x+' '+y+')">'+g+'</g>';
+}
+
+/* ---------- het tafereel ---------- */
+const TAFEREEL = [
+  {id:'plezier', x:172, y:290, s:.46, h:'plezier'}, {id:'werk', x:216, y:292, s:.46, h:'werk'},
+  {id:'doelen', x:118, y:306, s:.62, h:'doelen'}, {id:'geld', x:272, y:306, s:.62, h:'geld'},
+  {id:'lijf', x:58, y:344, s:.74, h:'lijf'}, {id:'gezin', x:334, y:346, s:.74, h:'gezin'}
+];
+function bouwTafereel(){
+  const p = PAL[DD]; UID = 0;
+  const nacht = p.nacht, zx=p.zx, zy=p.zy;
+  let s = '<defs>'+
+   '<linearGradient id="hemel" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="'+p.sky[0]+'"/><stop offset=".55" stop-color="'+p.sky[1]+'"/><stop offset="1" stop-color="'+p.sky[2]+'"/></linearGradient>'+
+   '<radialGradient id="zonglow"><stop offset="0" stop-color="'+p.zon+'" stop-opacity=".95"/><stop offset=".35" stop-color="'+p.zon+'" stop-opacity=".35"/><stop offset="1" stop-color="'+p.zon+'" stop-opacity="0"/></radialGradient>'+
+   '<linearGradient id="far" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="'+p.far[0]+'"/><stop offset="1" stop-color="'+p.far[1]+'"/></linearGradient>'+
+   '<linearGradient id="meer" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="'+p.meer[0]+'"/><stop offset="1" stop-color="'+p.meer[1]+'"/></linearGradient>'+
+   '<linearGradient id="mid" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="'+p.mid[0]+'"/><stop offset="1" stop-color="'+p.mid[1]+'"/></linearGradient>'+
+   '<linearGradient id="vor" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="'+p.vor[0]+'"/><stop offset="1" stop-color="'+p.vor[1]+'"/></linearGradient>'+
+   '<linearGradient id="wolkg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="'+(nacht?'#a89bd6':p.glow>=.9?'#ffd9e2':'#e4ecfa')+'"/></linearGradient>'+
+   '<radialGradient id="hl"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>'+
+   '<linearGradient id="mist" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#fff" stop-opacity="'+(nacht?.08:.28)+'"/></linearGradient>'+
+  '</defs>';
+  s += '<rect width="390" height="460" fill="url(#hemel)"/>';
+  if(nacht){ for(let i=0;i<46;i++){ const x=(i*83)%390, y=(i*47)%230; s+='<circle class="ster" style="animation-delay:-'+(i%7*.4)+'s" cx="'+x+'" cy="'+y+'" r="'+(i%5===0?1.9:1.1)+'" fill="#fff" opacity=".9"/>'; } }
+  s += '<circle cx="'+zx+'" cy="'+zy+'" r="'+(nacht?110:150)+'" fill="url(#zonglow)"/>';
+  if(!nacht){ s += '<g class="stralen" opacity="'+(p.glow>=.9?.25:.32)+'">'+Array.from({length:14},(_,i)=>'<path d="M'+zx+' '+zy+' L'+(zx-9)+' '+(zy-190)+' L'+(zx+9)+' '+(zy-190)+'Z" fill="'+p.zon+'" transform="rotate('+(i*360/14)+' '+zx+' '+zy+')" opacity=".5"/>').join('')+'</g>'; }
+  s += nacht
+    ? '<circle cx="'+zx+'" cy="'+zy+'" r="26" fill="#fff6d6"/><circle cx="'+(zx+10)+'" cy="'+(zy-6)+'" r="22" fill="#2b2377"/><circle cx="'+zx+'" cy="'+zy+'" r="26" fill="none" stroke="#fff" stroke-opacity=".3" stroke-width="6"/>'
+    : '<circle cx="'+zx+'" cy="'+zy+'" r="30" fill="'+p.zon+'"/><circle cx="'+(zx-8)+'" cy="'+(zy-8)+'" r="12" fill="#fff" opacity=".4"/>';
+  /* wolken */
+  const wolk = (x,y,sc,d,delay)=>'<g class="wolkje-d" style="animation-duration:'+d+'s;animation-delay:-'+delay+'s"><g transform="translate('+x+' '+y+') scale('+sc+')"><ellipse cx="0" cy="8" rx="46" ry="12" fill="rgba(21,0,107,.06)"/><path d="M-44 8 a16 16 0 0 1 12 -26 a22 22 0 0 1 40 -8 a18 18 0 0 1 30 14 a12 12 0 0 1 -2 20z" fill="url(#wolkg)"/></g></g>';
+  s += wolk(30,70,1.0,120,10)+wolk(-10,130,.7,170,60)+wolk(70,40,.55,150,100);
+  /* verre heuvels + bergen */
+  s += '<path d="M0 250 Q40 170 110 214 Q170 138 240 206 Q300 160 390 226 V300 H0Z" fill="url(#far)" opacity=".95"/>';
+  s += '<path d="M0 250 Q40 170 110 214 Q170 138 240 206 Q300 160 390 226 V300 H0Z" fill="url(#mist)"/>';
+  /* meer */
+  s += '<rect x="0" y="232" width="390" height="70" fill="url(#meer)"/>';
+  s += '<g opacity=".5">'+[240,252,264,276,288].map((y,i)=>'<path class="golf" style="animation-delay:-'+i+'s" d="M-40 '+y+' q10 -3 20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0" fill="none" stroke="#fff" stroke-width="1.6"/>').join('')+'</g>';
+  s += '<ellipse cx="'+zx+'" cy="262" rx="'+(nacht?20:34)+'" ry="26" fill="'+p.zon+'" opacity=".28"/>';
+  /* middenheuvel met bomen en huisjes */
+  s += '<path d="M-10 318 Q70 262 150 292 Q230 254 300 286 Q350 268 400 292 V470 H-10Z" fill="url(#mid)"/>';
+  [[18,306,.9,'bol'],[60,290,.8,'den'],[90,296,.7,'den'],[148,300,.72,'bol'],[200,284,.62,'den'],[246,294,.7,'bol'],[352,292,.8,'den'],[372,300,.9,'bol']].forEach(t=>{ s += boomSvg(t[0],t[1],t[2],p,t[3]); });
+  /* dorpspad */
+  s += '<path d="M120 350 Q170 332 210 346 Q260 360 330 336" stroke="'+(nacht?'#5a7a8c':'#f7ecd6')+'" stroke-width="7" fill="none" stroke-linecap="round" opacity=".75"/>';
+  /* huisjes (tikbaar) */
+  TAFEREEL.forEach((h,i)=>{
+    const w = 120*h.s, hh = 110*h.s;
+    s += '<g class="huis" data-id="'+h.id+'" role="button" tabindex="0" aria-label="'+(NAMEN[h.id]||h.id)+'"><svg x="'+(h.x-w/2)+'" y="'+(h.y-hh)+'" width="'+w+'" height="'+hh+'" viewBox="0 0 120 110" overflow="visible">'+huisSvg(HUIS[h.h], p)+'</svg></g>';
+  });
+  /* voorgrond */
+  s += '<path d="M-10 372 Q80 330 190 366 Q300 396 400 350 V470 H-10Z" fill="url(#vor)"/>';
+  s += '<path d="M-10 372 Q80 330 190 366 Q300 396 400 350" fill="none" stroke="#fff" stroke-opacity=".28" stroke-width="2"/>';
+  [[22,404,1.1,'#f2a7ba',46],[48,412,.8,'#ffffff',36],[330,408,1.1,'#bca8c3',48],[362,402,.85,'#f4b440',38],[300,424,.7,'#f2a7ba',34],[88,430,.7,'#bca8c3',34],[8,440,.9,'#ffd266',40],[378,436,.9,'#ffffff',38]].forEach(f=>{ s += bloemSvg(f[0],f[1],f[2],f[3],f[4]); });
+  /* vlinder en vogels */
+  s += '<g transform="translate(250 372)"><g class="vlinder"><g class="flap"><path d="M0 0 C-3 -9 -13 -10 -12 -3 C-11 2 -4 3 0 0Z" fill="#f2a7ba"/><path d="M0 1 C-3 5 -9 9 -6 11 C-3 12 -1 6 0 1Z" fill="#bca8c3"/><g transform="scale(-1 1)"><path d="M0 0 C-3 -9 -13 -10 -12 -3 C-11 2 -4 3 0 0Z" fill="#f2a7ba"/><path d="M0 1 C-3 5 -9 9 -6 11 C-3 12 -1 6 0 1Z" fill="#bca8c3"/></g></g><rect x="-.9" y="-5" width="1.8" height="12" rx=".9" fill="#15006b"/><path d="M0 -5 q-2 -4 -4 -4 M0 -5 q2 -4 4 -4" stroke="#15006b" stroke-width=".8" fill="none" stroke-linecap="round"/></g></g>';
+  if(!nacht) s += '<path d="M120 120 q4 -5 8 0 q4 -5 8 0" stroke="#fff" stroke-width="1.8" fill="none" opacity=".8"/><path d="M148 104 q3 -4 6 0 q3 -4 6 0" stroke="#fff" stroke-width="1.6" fill="none" opacity=".7"/>';
+  /* Winnie */
+  const slaap = nacht;
+  const ogen = slaap
+    ? '<path d="M740 990 Q790 1030 840 990" fill="none" stroke="#15006b" stroke-width="22" stroke-linecap="round"/><path d="M1100 990 Q1150 1030 1200 990" fill="none" stroke="#15006b" stroke-width="22" stroke-linecap="round"/>'
+    : '<ellipse cx="790" cy="985" rx="36" ry="46" fill="#15006b"/><ellipse cx="1150" cy="985" rx="36" ry="46" fill="#15006b"/><circle cx="802" cy="968" r="11" fill="#fff"/><circle cx="1162" cy="968" r="11" fill="#fff"/>';
+  const mond = slaap ? '<ellipse cx="970" cy="1095" rx="22" ry="16" fill="#15006b"/>'
+    : '<path d="M905 1070 Q970 1150 1035 1070" fill="#15006b" stroke="#15006b" stroke-width="18" stroke-linejoin="round"/><path d="M940 1112 Q970 1128 1000 1112" fill="#f2a7ba"/>';
+  s += '<svg x="115" y="304" width="160" height="94" viewBox="300 380 1700 880" overflow="visible"><defs><linearGradient id="wf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#d7f7eb"/></linearGradient></defs><g class="zweef" id="wlichaam"><path d="'+INNER+'" fill="url(#wf)"/><path d="'+OUTER+' '+INNER+'" fill="#b1dfcd" fill-rule="evenodd"/><circle cx="660" cy="1085" r="46" fill="#f2cdd7" opacity=".9"/><circle cx="1245" cy="1065" r="42" fill="#f2cdd7" opacity=".9"/><g transform="translate(970 1030) scale(1.25) translate(-970 -1030)">'+ogen+mond+'</g></g></svg>';
+  if(nacht) s += '<text x="262" y="330" font-size="20" font-weight="700" fill="#cfc8ee" font-family="Quicksand,sans-serif" class="ster">z</text><text x="276" y="312" font-size="15" font-weight="700" fill="#cfc8ee" font-family="Quicksand,sans-serif" class="ster" style="animation-delay:-1s">z</text>';
+  $('#bg').innerHTML = s;
+  $$('.scene .huis').forEach(g => { g.onclick = () => open(g.dataset.id); g.onkeydown = (e) => { if(e.key==='Enter'||e.key===' '){ e.preventDefault(); open(g.dataset.id); } }; });
+  const w = $('#wlichaam'); if(w) w.parentNode.style.cursor='pointer';
+}
+const NAMEN = {lijf:'Lijf',doelen:'Doelen',geld:'Geld',gezin:'Gezin en huis',plezier:'Plezier en groei',werk:'Werk of bedrijf',dag:'Mijn dag',journal:'Journal',water:'Water'};
+
+function groet(){
+  const nm = S.inst.naam; const kop = {ochtend:'Goeiemorgen'+(nm?', '+nm:'')+'!', dag:nm?'Hoi '+nm+', fijne dag!':'Hoi, fijne dag!', avond:'Goeienavond'+(nm?', '+nm:'')+'!', nacht:'Sssst, slaaptijd'}[DD];
+  $('#groetKop').textContent = kop;
+  const dagen=['zondag','maandag','dinsdag','woensdag','donderdag','vrijdag','zaterdag'], mnd=['januari','februari','maart','april','mei','juni','juli','augustus','september','oktober','november','december'];
+  const n=new Date(); $('#groetSub').textContent = dagen[n.getDay()]+' '+n.getDate()+' '+mnd[n.getMonth()];
+  $('#datum').textContent = n.getDate()+' '+mnd[n.getMonth()];
+  $('#scene').className = 'scene '+DD;
+  $$('#dagdelen button').forEach(b => b.setAttribute('aria-pressed', b.dataset.d===DD));
+}
+
+/* ---------- kaarten ---------- */
+function kaartHuis(id, ruimte, naam, zin, hoogte, extraSvg, badge, klaar, soon){
+  const kl = {lijf:['#e8fbf3','#cdeee0','#b9e3cf'], doelen:['#efeaf9','#ddd3f0','#c9bce6'], geld:['#fff4d9','#ffe7b0','#ffd98a'], gezin:['#ffeaf0','#fad6df','#f4bfce'], plezier:['#f3e8f8','#e2d0ee','#d3bce6'], werk:['#e9f5fc','#cfe6f4','#b6d9ee'], vandaag:['#fff7e2','#ffe9b8','#ffdd91'], journal:['#fdeaf0','#f6d2de','#eebccd'], water:['#e6f7fc','#c9ebf8','#a9dcf2']}[id] || ['#fff','#eee','#ddd'];
+  const grond = {lijf:['#b6e2c9','#8fceae'], doelen:['#c4d9bd','#9ec29a'], geld:['#cfe3b9','#a9cc8c'], gezin:['#c1e3c6','#99cfa3'], plezier:['#c5dcc2','#9ec59d'], werk:['#bfe0cd','#98cbb0'], vandaag:['#bfe3c1','#98cea0'], journal:['#c9e0bf','#a2c997'], water:['#b7e3cf','#8fceb2']}[id] || ['#bfe3c1','#98cea0'];
+  const uid='k'+(UID++);
+  const huis = (id==='vandaag'||id==='journal'||id==='water') ? HUIS[id] : HUIS[id];
+  return '<button class="kaart '+hoogte+(soon?' binnenkort':'')+'" data-id="'+id+'" aria-label="'+naam+'">'+(soon?'<div class="badge">straks</div>':'')+(badge?'<div class="badge'+(klaar?' klaar':'')+'">'+badge+'</div>':'')+
+   '<svg class="il" viewBox="0 0 170 206" preserveAspectRatio="xMidYMin slice"><defs><linearGradient id="'+uid+'s" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="'+kl[0]+'"/><stop offset=".6" stop-color="'+kl[1]+'"/><stop offset="1" stop-color="'+kl[2]+'"/></linearGradient><linearGradient id="'+uid+'g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="'+grond[0]+'"/><stop offset="1" stop-color="'+grond[1]+'"/></linearGradient><radialGradient id="'+uid+'l" cx=".5" cy=".3" r=".6"><stop offset="0" stop-color="#fff" stop-opacity=".75"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient></defs>'+
+   '<rect width="170" height="206" fill="url(#'+uid+'s)"/><rect width="170" height="206" fill="url(#'+uid+'l)"/>'+
+   '<path d="M-10 112 Q50 96 100 106 Q140 98 180 108 V210 H-10Z" fill="url(#'+uid+'g)"/>'+
+   '<g transform="translate(38 24) scale(.82)">'+huisSvg(huis, {glow:0,nacht:false})+'</g>'+(extraSvg||'')+'</svg>'+
+   '<div class="t"><b>'+naam+'</b><span>'+zin+'</span></div></button>';
+}
+function bouwDorp(){
+  UID = 500;
+  const w = waterVandaag(), doel = S.inst.waterDoel, j = !!S.journal[vandaag()];
+  const wStap = w>=doel?2: w>0?1:0;
+  /* Mijn dag: boog met zon */
+  const n=new Date(); const m=n.getHours()+n.getMinutes()/60; const p=Math.min(1,Math.max(0,(m-6)/16));
+  const ax = 20+p*330, ay = 128 - Math.sin(p*Math.PI)*84;
+  const dagKaart = '<button class="kaart breed" data-id="dag" aria-label="Mijn dag" style="background:linear-gradient(#fff7e2,#ffe6ec 60%,#e9e0f6)"><svg class="il" viewBox="0 0 350 168" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="dg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b9e3cf"/><stop offset="1" stop-color="#8fceae"/></linearGradient><radialGradient id="dz"><stop offset="0" stop-color="#ffd27a" stop-opacity=".9"/><stop offset="1" stop-color="#ffd27a" stop-opacity="0"/></radialGradient></defs><path d="M20 128 Q175 -30 330 128" fill="none" stroke="#fff" stroke-width="3" stroke-dasharray="3 7" stroke-linecap="round" opacity=".9"/><circle cx="'+ax+'" cy="'+ay+'" r="34" fill="url(#dz)"/><circle cx="'+ax+'" cy="'+ay+'" r="13" fill="#f4b440"/><circle cx="'+(ax-4)+'" cy="'+(ay-4)+'" r="5" fill="#fff" opacity=".5"/><path d="M-10 130 Q60 108 130 126 Q210 104 270 124 Q320 112 360 126 V170 H-10Z" fill="url(#dg)"/>'+'</svg><div class="t"><b>Mijn dag</b><span>'+(function(){ const vb=volgendeBlok(); return vb ? 'straks '+uurTekst(vb.van)+' · '+esc(vb.t) : 'nu '+String(n.getHours()).padStart(2,'0')+':'+String(n.getMinutes()).padStart(2,'0')+' · tik voor je tijdlijn'; })()+'</span></div></button>';
+  /* water */
+  const watKaart = '<button class="kaart half" data-id="water" aria-label="Water" style="background:linear-gradient(#e9f8fd,#cdeaf6 70%,#b4dcf0)"><div class="badge'+(w>=doel?' klaar':'')+'">'+w+'/'+doel+'</div><svg class="il" viewBox="0 0 170 196" preserveAspectRatio="xMidYMin slice">'+mini(flesInhoud(w,doel,'wk'),40,18,.40)+plantSvg(wStap,150,116,'#bca8c3')+'</svg><div class="t"><b>Water</b><span>'+(w*S.inst.fles/1000).toFixed(2).replace('.',',')+' liter</span></div></button>';
+  /* journal */
+  const streak = journalStreak();
+  const jKaart = '<button class="kaart half" data-id="journal" aria-label="Journal" style="background:linear-gradient(#fdeaf0,#f6d2de 70%,#eebccd)"><div class="badge'+(j?' klaar':'')+'">'+(j?'✓ gedaan':streak+' op rij')+'</div><svg class="il" viewBox="0 0 170 196" preserveAspectRatio="xMidYMin slice">'+boekje(j).replace('translate(18 34) scale(.9)','translate(34 22) scale(.72)')+plantSvg(j?2:0,152,116,'#bca8c3')+'</svg><div class="t"><b>Journal</b><span>'+(j?'vandaag gejournald':'nog niet vandaag')+'</span></div></button>';
+  $('#vandaag').innerHTML = dagKaart + watKaart + jKaart;
+  const soon = (id,zin) => kaartHuis(id,'', NAMEN[id], zin, 'huisje', '', '', false, true);
+  const echt = (id,zin,badge) => kaartHuis(id,'', NAMEN[id], zin, 'huisje', '', badge||'', false, false);
+  $('#huisjes').innerHTML = echt('lijf','fit, slaap, eten, sporten')+echt('doelen','berg, week, visionboard', S.doelen.length?Math.round(totaalVoortgang()*100)+'%':'')+soon('geld','budget en spaarpotjes')+soon('gezin','verjaardagen, kluswiel, Samen')+soon('plezier','boeken, kleuren, reisjes')+soon('werk','taken en focus');
+  $$('.kaart').forEach(b => b.onclick = () => open(b.dataset.id));
+  const dagenData = new Set([...Object.keys(S.water),...Object.keys(S.journal),...Object.keys(S.stappen),...Object.keys(S.slaap),...Object.keys(S.sport)]).size;
+  const lb = S.inst.laatsteBackup, sinds = lb ? Math.round((new Date()-vanKey(lb))/864e5) : 999;
+  $('#backupKaartje').innerHTML = (S.inst.onboard && dagenData>=5 && sinds>=21) ? '<div class="kaartje"><span style="flex:1">Tijd voor een back-up? Dan raak je nooit iets kwijt. 💾</span><button class="knop" id="bkKnop">Maak er een</button></div>' : '';
+  const bk=$('#bkKnop'); if(bk) bk.onclick = () => open('backup');
+}
+function mini(inner, x, y, sc){ return '<g transform="translate('+x+' '+y+') scale('+sc+')">'+inner+'</g>'; }
+
+/* fles (glas met water) */
+function flesInhoud(n, doel, pre){
+  const p = Math.min(1, n/doel), top = 214 - p*170; const id = pre+(UID++);
+  const vorm = 'M77 44 V22 a10 10 0 0 1 10-10 h36 a10 10 0 0 1 10 10 V44 C150 56 164 86 164 128 V232 a26 26 0 0 1-26 26 H72 a26 26 0 0 1-26-26 V128 C46 86 60 56 77 44z';
+  return '<defs><clipPath id="'+id+'c"><path d="'+vorm+'"/></clipPath>'+
+   '<linearGradient id="'+id+'g" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity=".85"/><stop offset=".3" stop-color="#e6f6fd" stop-opacity=".55"/><stop offset="1" stop-color="#bfe3f4" stop-opacity=".7"/></linearGradient>'+
+   '<linearGradient id="'+id+'w" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8fd3ee"/><stop offset="1" stop-color="#4fa6d6"/></linearGradient></defs>'+
+   '<ellipse cx="104" cy="262" rx="66" ry="9" fill="rgba(21,0,107,.14)"/>'+
+   '<g><path d="'+vorm+'" fill="url(#'+id+'g)"/></g>'+
+   '<g clip-path="url(#'+id+'c)"><rect x="0" y="'+top+'" width="220" height="260" fill="url(#'+id+'w)" style="transition:all .6s"/><g style="transition:all .6s" transform="translate(0 '+(top-214)+')"><path class="golf" d="M-60 214 q15 -9 30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 V232 H-60z" fill="#b9e6f8" opacity=".9"/></g>'+
+   (p>0?[0,1,2,3,4,5].map(i=>'<circle class="bel" style="animation-delay:-'+(i*.7)+'s" cx="'+(80+i*14)+'" cy="'+(top+60+i*8)+'" r="'+(2+i%3)+'" fill="#fff" opacity=".7"/>').join(''):'')+'</g>'+
+   '<g><path d="'+vorm+'" fill="none" stroke="#fff" stroke-width="3.4" opacity=".9"/><path d="'+vorm+'" fill="none" stroke="rgba(21,0,107,.22)" stroke-width="1.4"/></g>'+
+   '<rect x="75" y="2" width="60" height="16" rx="7" fill="#f4b440"/><rect x="75" y="2" width="60" height="7" rx="3.5" fill="#fff" opacity=".35"/>'+
+   '<path d="M62 70 C58 92 58 120 60 170" stroke="#fff" stroke-width="7" stroke-linecap="round" fill="none" opacity=".75"/><circle cx="94" cy="52" r="4" fill="#fff" opacity=".8"/>'+
+   [0.25,.5,.75].map(f=>'<path d="M150 '+(214-f*170)+' h10" stroke="rgba(21,0,107,.28)" stroke-width="2" stroke-linecap="round"/>').join('');
+}
+/* notitieboekje */
+function boekje(klaar){
+  const id='rb'+(UID++);
+  const tabs=[['#f2a7ba',26],['#b1dfcd',40],['#f4b440',98],['#bca8c3',110]];
+  const bol=[0,1,2,3,4,5,6].map(i=>'<circle cx="'+(40+i*10)+'" cy="9" r="2.6" fill="'+(klaar&&i<5?['#f2a7ba','#bca8c3','#f4b440','#9edcc2','#f2a7ba'][i]:'#ece8f4')+'"/>').join('');
+  const ogen='<ellipse cx="790" cy="985" rx="36" ry="46" fill="#15006b"/><ellipse cx="1150" cy="985" rx="36" ry="46" fill="#15006b"/><circle cx="802" cy="968" r="11" fill="#fff"/><circle cx="1162" cy="968" r="11" fill="#fff"/>';
+  const mond='<path d="M905 1070 Q970 1150 1035 1070" fill="#15006b" stroke="#15006b" stroke-width="18" stroke-linejoin="round"/><path d="M940 1112 Q970 1128 1000 1112" fill="#f2a7ba"/>';
+  const w='<svg x="30" y="72" width="50" height="26" viewBox="300 380 1700 880" overflow="visible"><defs><linearGradient id="'+id+'w" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#d7f7eb"/></linearGradient></defs><path d="'+INNER+'" fill="url(#'+id+'w)"/><path d="'+OUTER+' '+INNER+'" fill="#b1dfcd" fill-rule="evenodd"/><circle cx="660" cy="1085" r="46" fill="#f2cdd7" opacity=".9"/><circle cx="1245" cy="1065" r="42" fill="#f2cdd7" opacity=".9"/><g transform="translate(970 1030) scale(1.25) translate(-970 -1030)">'+ogen+mond+'</g></svg>';
+  return '<g transform="translate(18 34) scale(.9)"><defs>'+
+   '<linearGradient id="'+id+'c" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#dcd7ea"/><stop offset="1" stop-color="#bdb5d4"/></linearGradient>'+
+   '<linearGradient id="'+id+'s" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#a79fc2"/><stop offset="1" stop-color="#cfc9e2"/></linearGradient></defs>'+
+   '<ellipse cx="68" cy="126" rx="60" ry="8" fill="rgba(21,0,107,.16)"/>'+
+   /* losse bladen en tabbladen achter de band */
+   '<rect x="30" y="-4" width="78" height="24" rx="5" fill="#fff" stroke="rgba(21,0,107,.16)" stroke-width="1.2"/>'+
+   '<rect x="34" y="0" width="70" height="16" rx="3" fill="#fffdf8"/>'+bol+
+   '<rect x="104" y="16" width="16" height="100" rx="3" fill="#fffdf8" stroke="rgba(21,0,107,.14)" stroke-width="1.2"/>'+
+   /* leren omslag */
+   '<rect x="12" y="14" width="102" height="104" rx="8" fill="url(#'+id+'c)"/><rect x="12" y="14" width="102" height="104" rx="8" fill="none" stroke="rgba(21,0,107,.22)" stroke-width="1.4"/>'+
+   '<rect x="12" y="14" width="12" height="104" rx="8" fill="url(#'+id+'s)" opacity=".7"/>'+
+   '<rect x="17" y="19" width="92" height="94" rx="5" fill="none" stroke="#fff" stroke-width="1.3" stroke-dasharray="2.2 2.6" opacity=".8"/>'+
+   '<path d="M22 21 H100" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".3"/>'+
+   '<rect x="34" y="30" width="56" height="30" rx="6" fill="#fff7e2" stroke="rgba(21,0,107,.16)" stroke-width="1.2"/>'+
+   '<text x="62" y="49" font-size="12.5" font-weight="700" text-anchor="middle" fill="#15006b" font-family="Quicksand,sans-serif">Journal</text>'+
+   (klaar?w:'<g opacity=".5">'+w+'</g>')+
+   /* sluitlus met drukknoop */
+   '<rect x="82" y="64" width="46" height="24" rx="8" fill="url(#'+id+'c)" stroke="rgba(21,0,107,.26)" stroke-width="1.4"/>'+
+   '<rect x="86" y="68" width="38" height="16" rx="5" fill="none" stroke="#fff" stroke-width="1.2" stroke-dasharray="2.2 2.6" opacity=".85"/>'+
+   '<circle cx="118" cy="76" r="3" fill="#a79fc2" stroke="rgba(21,0,107,.25)" stroke-width="1"/>'+
+   '</g>';
+}
+
+/* ---------- hulpjes ---------- */
+const z2 = n => String(n).padStart(2,'0');
+const DN = ['Ma','Di','Wo','Do','Vr','Za','Zo'];
+const DNL = ['maandag','dinsdag','woensdag','donderdag','vrijdag','zaterdag','zondag'];
+const MND = ['januari','februari','maart','april','mei','juni','juli','augustus','september','oktober','november','december'];
+const uid = () => Math.random().toString(36).slice(2,9);
+const esc = s => String(s==null?'':s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const nl = (n,d=1) => Number(n).toFixed(d).replace('.',',');
+const dnl = n => Math.round(n).toLocaleString('nl-NL');
+const getal = v => { const n = parseFloat(String(v).replace(',','.')); return isNaN(n) ? null : n; };
+function vanKey(k){ const [y,m,d]=k.split('-').map(Number); return new Date(y,m-1,d); }
+function maandag(d=new Date()){ const x=new Date(d); x.setHours(0,0,0,0); x.setDate(x.getDate()-((x.getDay()+6)%7)); return x; }
+const weekKey = (d=new Date()) => dkey(maandag(d));
+const weekDagen = () => { const ma=maandag(); return [...Array(7)].map((_,i)=>{ const d=new Date(ma); d.setDate(ma.getDate()+i); return d; }); };
+const weekWaarden = (obj) => weekDagen().map(d => (S[obj]||{})[dkey(d)] || 0);
+function verschuif(k, n){ const d=vanKey(k); d.setDate(d.getDate()+n); return dkey(d); }
+function dagNaam(k){
+  const t=vandaag(); if(k===t) return ['Vandaag', DNL[(vanKey(k).getDay()+6)%7]+' '+vanKey(k).getDate()+' '+MND[vanKey(k).getMonth()]];
+  if(k===verschuif(t,1)) return ['Morgen', DNL[(vanKey(k).getDay()+6)%7]+' '+vanKey(k).getDate()+' '+MND[vanKey(k).getMonth()]];
+  if(k===verschuif(t,-1)) return ['Gisteren', DNL[(vanKey(k).getDay()+6)%7]+' '+vanKey(k).getDate()+' '+MND[vanKey(k).getMonth()]];
+  const d=vanKey(k); return [DNL[(d.getDay()+6)%7]+' '+d.getDate(), MND[d.getMonth()]];
+}
+let toastT;
+function toast(t){ let el=$('#toast'); if(!el){ el=document.createElement('div'); el.id='toast'; el.className='toast'; document.body.appendChild(el); } el.textContent=t; el.classList.add('aan'); clearTimeout(toastT); toastT=setTimeout(()=>el.classList.remove('aan'),2600); }
+const VINK = '<svg width="16" height="16" viewBox="0 0 20 20"><path d="M4 10.5l4 4 8-9" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+const vinkKnop = (actie, aan, extra='') => '<button class="cb" data-actie="'+actie+'" '+extra+' aria-pressed="'+!!aan+'">'+VINK+'</button>';
+
+/* Winnie klein, met gezichtje */
+function winnie(x,y,w,h,blij=true){
+  const id='wn'+(UID++);
+  const ogen = blij ? '<ellipse cx="790" cy="985" rx="36" ry="46" fill="#15006b"/><ellipse cx="1150" cy="985" rx="36" ry="46" fill="#15006b"/><circle cx="802" cy="968" r="11" fill="#fff"/><circle cx="1162" cy="968" r="11" fill="#fff"/>' : '<path d="M740 990 Q790 1030 840 990" fill="none" stroke="#15006b" stroke-width="22" stroke-linecap="round"/><path d="M1100 990 Q1150 1030 1200 990" fill="none" stroke="#15006b" stroke-width="22" stroke-linecap="round"/>';
+  const mond = '<path d="M905 1070 Q970 1150 1035 1070" fill="#15006b" stroke="#15006b" stroke-width="18" stroke-linejoin="round"/><path d="M940 1112 Q970 1128 1000 1112" fill="#f2a7ba"/>';
+  return '<svg x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" viewBox="300 380 1700 880" overflow="visible"><defs><linearGradient id="'+id+'" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#d7f7eb"/></linearGradient></defs><path d="'+INNER+'" fill="url(#'+id+')"/><path d="'+OUTER+' '+INNER+'" fill="#b1dfcd" fill-rule="evenodd"/><circle cx="660" cy="1085" r="46" fill="#f2cdd7" opacity=".9"/><circle cx="1245" cy="1065" r="42" fill="#f2cdd7" opacity=".9"/><g transform="translate(970 1030) scale(1.25) translate(-970 -1030)">'+ogen+mond+'</g></svg>';
+}
+
+/* ring en staafjes */
+function ring(p, kleur, midden, sub){
+  const r=54, c=2*Math.PI*r, o=c*(1-Math.min(1,Math.max(0,p)));
+  return '<svg viewBox="0 0 140 140" class="ring"><circle cx="70" cy="70" r="54" fill="none" stroke="#efe9f7" stroke-width="14"/><circle cx="70" cy="70" r="54" fill="none" stroke="'+kleur+'" stroke-width="14" stroke-linecap="round" stroke-dasharray="'+c+'" stroke-dashoffset="'+o+'" transform="rotate(-90 70 70)" style="transition:stroke-dashoffset .6s"/><text x="70" y="'+(sub?72:77)+'" text-anchor="middle" font-size="25" font-weight="700" fill="#15006b" font-family="Quicksand,sans-serif">'+midden+'</text>'+(sub?'<text x="70" y="92" text-anchor="middle" font-size="11.5" font-weight="600" fill="#8a86a0" font-family="Quicksand,sans-serif">'+sub+'</text>':'')+'</svg>';
+}
+function staafjes(vals, doel, kleur, fmt){
+  const wd=(new Date().getDay()+6)%7, max=Math.max(doel||0, ...vals, 1);
+  let s='<svg viewBox="0 0 330 130" style="width:100%;display:block;margin-top:8px">';
+  if(doel){ const y=96-doel/max*80; s+='<path d="M8 '+y+' H322" stroke="#bca8c3" stroke-width="1.6" stroke-dasharray="4 5" opacity=".8"/>'; }
+  vals.forEach((v,i)=>{ const h=v? Math.max(6, v/max*80):0, x=20+i*46; s+='<rect x="'+x+'" y="'+(96-h)+'" width="30" height="'+h+'" rx="9" fill="'+(v?kleur:'#efe9f7')+'" opacity="'+(i===wd?1:.75)+'"/>'+(v===0?'<rect x="'+x+'" y="90" width="30" height="6" rx="3" fill="#efe9f7"/>':'')+(v&&fmt?'<text x="'+(x+15)+'" y="'+(90-h)+'" text-anchor="middle" font-size="10.5" font-weight="700" fill="#57536b" font-family="Quicksand,sans-serif">'+fmt(v)+'</text>':'')+'<text x="'+(x+15)+'" y="116" text-anchor="middle" font-size="12" font-weight="700" fill="'+(i===wd?'#15006b':'#8a86a0')+'" font-family="Quicksand,sans-serif">'+DN[i]+'</text>'; });
+  return s+'</svg>';
+}
+const kop = (titel, sub, terugNaar) => (terugNaar?'<button class="terugknop" data-actie="terug">‹ '+terugNaar+'</button>':'')+'<h2'+(terugNaar?'':' style="margin-top:4px"')+'>'+titel+'</h2>'+(sub?'<p class="sub">'+sub+'</p>':'<div style="height:14px"></div>');
+const stapper = (actie, waarde, onder='', dat='') => '<div class="stap"><button data-actie="'+actie+'" data-d="-1" '+dat+' aria-label="Minder">−</button><b>'+waarde+(onder?'<small>'+onder+'</small>':'')+'</b><button data-actie="'+actie+'" data-d="1" '+dat+' aria-label="Meer">+</button></div>';
+
+/* ---------- binnenscherm: navigatie ---------- */
+const P = {dag:dkey(), doelTab:'berg', sportSoort:'Krachttraining', sportMin:30, blok:null, ob:{stap:1}, doelNieuw:null, wis:false, insp:null};
+const SCHERMEN = {}, NA = {}, ACTIES = {};
+let HUIDIG = null; const STACK = [];
+function teken(top){
+  const sc = $('#blad').scrollTop; UID = 900;
+  $('#bladInhoud').innerHTML = SCHERMEN[HUIDIG.id](HUIDIG.p);
+  if(NA[HUIDIG.id]) NA[HUIDIG.id](HUIDIG.p);
+  $('#blad').scrollTop = top===0 ? 0 : sc;
+}
+function ga(id, p, push){ if(push && HUIDIG) STACK.push(HUIDIG); HUIDIG = {id,p}; teken(0); $('#laag').classList.add('open'); $('#blad').classList.add('open'); }
+function open(id){ if(id==='huisje-soon') return; STACK.length=0; HUIDIG=null; if(!SCHERMEN[id]) { SCHERMEN[id]=schermSoon.bind(null,id); } ga(id,null,false); }
+function terug(){ if(STACK.length){ HUIDIG=STACK.pop(); teken(0); } else sluit(); }
+function sluit(){ if(!S.inst.onboard) return; $('#laag').classList.remove('open'); $('#blad').classList.remove('open'); STACK.length=0; HUIDIG=null; render(); }
+$('#laag').onclick = sluit; $('#sluit').onclick = sluit;
+$('#bladInhoud').addEventListener('click', e => { const el=e.target.closest('[data-actie]'); if(!el) return; const f=ACTIES[el.dataset.actie]; if(f) f(el,e); });
+$('#bladInhoud').addEventListener('change', e => { const el=e.target.closest('[data-change]'); if(!el) return; const f=ACTIES[el.dataset.change]; if(f) f(el,e); });
+ACTIES.terug = () => terug();
+ACTIES.ga = el => ga(el.dataset.id, el.dataset.p ? JSON.parse(el.dataset.p) : null, true);
+
+function schermSoon(id){
+  UID = 900;
+  const huis = HUIS[id] || HUIS.lijf;
+  return kop(NAMEN[id]||'Huisje','Dit huisje wordt gebouwd in de volgende ronde.')+'<div class="vlak" style="text-align:center"><svg viewBox="0 0 120 110" width="190" height="175">'+huisSvg(huis,{glow:0,nacht:false})+'</svg></div>';
+}
+
+/* ---------- WATER ---------- */
+SCHERMEN.water = () => kop('Water','Elke fles is '+S.inst.fles+' ml. Tik als je er één hebt leeggedronken.', STACK.length?'Lijf':'')+'<div class="vlak" style="background:linear-gradient(#f3fbfe,#dff2fa)">'+waterInhoud()+'</div><div class="vlak"><p class="mini-k">Deze week (flesjes)</p>'+staafjes(weekWaarden('water'), S.inst.waterDoel, '#7cc2e6', v=>v)+'</div>';
+function waterInhoud(){
+  const n = waterVandaag(), doel = S.inst.waterDoel, fl = S.inst.fles;
+  return '<svg class="fles" viewBox="0 0 220 280">'+flesInhoud(n,doel,'wb')+'</svg><div class="rij" style="margin-top:8px"><div class="groot">'+n+'<span style="font-size:22px;color:var(--zacht)"> / '+doel+'</span></div></div><p class="klein">'+nl(n*fl/1000,2)+' liter vandaag'+(n>=doel?' · doel gehaald! 🎉':'')+'</p><div class="rij" style="margin-top:14px"><button class="knop lijn" data-actie="water" data-w="-1" aria-label="Eén fles terug">−</button><button class="knop" data-actie="water" data-w="1">Fles leeg 💧</button></div>';
+}
+ACTIES.water = el => { const k=vandaag(), d=Number(el.dataset.w); S.water[k]=Math.max(0,(S.water[k]||0)+d); bewaar(); teken(); if(d>0) springen(); };
+
+/* ---------- JOURNAL ---------- */
+SCHERMEN.journal = () => kop('Journal','Alleen een vinkje. Het echte schrijven doe je gewoon in je eigen journal.')+'<div class="vlak">'+journalInhoud()+'</div>';
+function journalInhoud(){
+  const k = vandaag(), aan = !!S.journal[k], streak = journalStreak();
+  const wd = (new Date().getDay()+6)%7; const ma = maandag();
+  let ket='<svg viewBox="0 0 330 74" style="width:100%;display:block;margin-top:14px"><path d="M14 30 Q165 44 316 30" stroke="#8fcaa8" stroke-width="3" fill="none" stroke-linecap="round"/>';
+  const kl=['#f2a7ba','#bca8c3','#f4b440','#9edcc2','#f2a7ba','#bca8c3','#f4b440'];
+  for(let i=0;i<7;i++){ const d=new Date(ma); d.setDate(ma.getDate()+i); const x=24+i*47, y=30+Math.sin(i/6*Math.PI)*8; const an=S.journal[dkey(d)];
+    ket+= an ? '<g transform="translate('+x+' '+(y+4)+')"><g class="bloem">'+[0,72,144,216,288].map(a=>'<ellipse cx="0" cy="-9" rx="6.4" ry="10" fill="'+kl[i]+'" transform="rotate('+a+')"/>').join('')+'<circle r="5.6" fill="#ffd266"/></g></g>' : '<circle cx="'+x+'" cy="'+(y+4)+'" r="6" fill="#ece8f4"/>';
+    ket+='<text x="'+x+'" y="68" font-size="12" font-weight="700" text-anchor="middle" fill="'+(i===wd?'#15006b':'#8a86a0')+'" font-family="Quicksand,sans-serif">'+DN[i]+'</text>'; }
+  ket+='</svg>';
+  return '<svg viewBox="0 0 170 150" style="width:62%;display:block;margin:0 auto 6px">'+boekje(aan).replace('translate(18 34) scale(.9)','translate(14 12) scale(1)')+'</svg><button class="vink" data-actie="jVink" aria-pressed="'+aan+'"><span class="rondje"><svg width="20" height="20" viewBox="0 0 20 20"><path d="M4 10.5l4 4 8-9" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Ik heb vandaag gejournald</button>'+ket+'<p class="klein">'+(streak>0?streak+(streak===1?' dag':' dagen')+' op rij ✨':'Vandaag is een mooie dag om te beginnen.')+'</p>';
+}
+ACTIES.jVink = () => { const k=vandaag(); if(S.journal[k]) delete S.journal[k]; else { S.journal[k]=1; springen(); } bewaar(); teken(); };
+
+/* ---------- MIJN DAG ---------- */
+const UH = 52, U0 = 6, U1 = 23;
+const KL = [['#e6fbf3','#c8eedd'],['#ffe9b8','#f9d48a'],['#fbdde6','#f2cdd7'],['#ece4f8','#d6c8ea'],['#dff0fb','#bfe0f4']];
+const uurTekst = h => z2(Math.floor(h))+':'+z2(Math.round((h-Math.floor(h))*60));
+function blokkenVoor(k){
+  const wd=(vanKey(k).getDay()+6)%7, uit=[];
+  (S.dag[k]||[]).forEach(b=>uit.push(b));
+  S.vast.forEach(b=>{ if(k<b.vanaf) return; if(b.herhaal==='dag'||(b.herhaal==='werk'&&wd<5)||(b.herhaal==='week'&&wd===b.wd)) uit.push(b); });
+  return uit.sort((a,b)=>a.van-b.van||a.tot-b.tot);
+}
+const isKlaar = (k,id) => !!(S.klaar[k]&&S.klaar[k][id]);
+function banen(bl){
+  const uit=[], lane=new Map(); let groep=[], eind=-1;
+  const sluitGroep=()=>{ const lanes=[]; groep.forEach(b=>{ let i=lanes.findIndex(e=>e<=b.van); if(i<0){ i=lanes.length; lanes.push(0); } lanes[i]=b.tot; lane.set(b,i); }); groep.forEach(b=>uit.push({b,l:lane.get(b),n:lanes.length})); };
+  bl.forEach(b=>{ if(groep.length && b.van>=eind){ sluitGroep(); groep=[]; eind=-1; } groep.push(b); eind=Math.max(eind,b.tot); });
+  if(groep.length) sluitGroep(); return uit;
+}
+function volgendeBlok(){
+  const n=new Date(), m=n.getHours()+n.getMinutes()/60;
+  return blokkenVoor(vandaag()).find(b=>b.tot>m && !isKlaar(vandaag(),b.id));
+}
+SCHERMEN.dag = () => {
+  const k=P.dag, [n1,n2]=dagNaam(k), bl=blokkenVoor(k);
+  let uren=''; for(let u=U0;u<=U1;u++) uren+='<div class="uur" data-actie="blokNieuw" data-u="'+u+'"><em>'+z2(u)+':00</em></div>';
+  const nu=new Date(), m=nu.getHours()+nu.getMinutes()/60;
+  const blokjes = banen(bl).map(({b,l,n}) => {
+    const van=Math.max(b.van,U0), tot=Math.min(b.tot,U1+1), top=(van-U0)*UH+3, h=Math.max(24,(tot-van)*UH-6);
+    const kl=KL[b.kl||0]; const kl2=isKlaar(k,b.id);
+    return '<div class="blokje'+(kl2?' klaar':'')+'" data-actie="blokOpen" data-id="'+b.id+'" role="button" tabindex="0" style="top:'+top+'px;height:'+h+'px;left:calc(6px + '+l+' * (100% - 12px) / '+n+');width:calc((100% - 12px) / '+n+' - 4px);right:auto;background:linear-gradient(#fff0,#fff0),linear-gradient('+kl[0]+','+kl[1]+')"><button class="bv" data-actie="blokVink" data-id="'+b.id+'" aria-label="Afvinken" aria-pressed="'+kl2+'">'+VINK.replace('width="16" height="16"','width="12" height="12"')+'</button><div class="bt">'+esc(b.t)+(h>40?'<small>'+uurTekst(b.van)+' - '+uurTekst(b.tot)+(b.herhaal&&b.herhaal!=='nooit'?' · ↻':'')+'</small>':'')+'</div></div>';
+  }).join('');
+  const nuLijn = (k===vandaag()&&m>=U0&&m<=U1+1) ? '<div class="nu-lijn" style="top:'+((m-U0)*UH)+'px"></div>' : '';
+  return kop('Mijn dag','Tik op een uur om een blokje te zetten, tik op een blokje om het aan te passen.')+
+   '<div class="dagnav"><button data-actie="dagNav" data-d="-1" aria-label="Vorige dag">‹</button><b>'+n1+'<small>'+n2+'</small></b><button data-actie="dagNav" data-d="1" aria-label="Volgende dag">›</button></div>'+
+   (k!==vandaag()?'<div class="rij" style="margin:-4px 0 10px"><button class="chip" data-actie="dagNav" data-d="0">Terug naar vandaag</button></div>':'')+
+   '<div class="vlak"><div class="tijdlijn" style="height:'+((U1-U0+1)*UH)+'px;margin-bottom:6px">'+uren+blokjes+nuLijn+'</div></div>'+
+   '<div class="rij"><button class="knop" data-actie="blokNieuw" data-u="">+ Nieuw blokje</button></div>'+
+   (bl.length===0?'<p class="klein">Nog niks gepland. Een rustige dag mag ook. ☁️</p>':'');
+};
+NA.dag = () => { if(P.dag===vandaag()){ const m=new Date().getHours()+new Date().getMinutes()/60; if(!P.gescrold){ const bl=$('#blad'); const t=$('.tijdlijn'); if(t){ const y=t.getBoundingClientRect().top - bl.getBoundingClientRect().top + bl.scrollTop + Math.max(0,(m-U0-1.5))*UH - 90; bl.scrollTop=Math.max(0,y); } P.gescrold=true; } } };
+ACTIES.dagNav = el => { const d=Number(el.dataset.d); P.dag = d===0 ? vandaag() : verschuif(P.dag,d); P.gescrold=false; teken(0); };
+ACTIES.blokVink = (el,e) => { e.stopPropagation(); const k=P.dag, id=el.dataset.id; S.klaar[k]=S.klaar[k]||{}; if(S.klaar[k][id]) delete S.klaar[k][id]; else { S.klaar[k][id]=1; } bewaar(); teken(); };
+ACTIES.blokNieuw = el => { const u=el.dataset.u!==''?Number(el.dataset.u):Math.min(U1-1,Math.max(U0,new Date().getHours()+1)); P.blok={id:null,t:'',van:u,tot:u+1,kl:0,herhaal:'nooit'}; ga('blok',null,true); };
+ACTIES.blokOpen = el => { const id=el.dataset.id; const b=blokkenVoor(P.dag).find(x=>x.id===id); if(!b) return; P.blok={id:b.id,t:b.t,van:b.van,tot:b.tot,kl:b.kl||0,herhaal:b.herhaal||'nooit',bron:b.bron}; ga('blok',null,true); };
+const tijdOpties = (sel) => { let o=''; for(let h=U0;h<=U1+1;h+=.5) o+='<option value="'+h+'"'+(h===sel?' selected':'')+'>'+uurTekst(h)+'</option>'; return o; };
+SCHERMEN.blok = () => {
+  const b=P.blok;
+  return kop(b.id?'Blokje aanpassen':'Nieuw blokje','',"Mijn dag")+
+   '<div class="vlak"><label class="veld" for="bk-t" style="margin-top:0">Wat ga je doen?</label><input type="text" id="bk-t" value="'+esc(b.t)+'" placeholder="Bijvoorbeeld: Wolkjesochtend" maxlength="60" autocomplete="off">'+
+   '<div style="display:flex;gap:12px"><div style="flex:1"><label class="veld" for="bk-van">Van</label><select id="bk-van" data-change="blokSync">'+tijdOpties(b.van)+'</select></div><div style="flex:1"><label class="veld" for="bk-tot">Tot</label><select id="bk-tot" data-change="blokSync">'+tijdOpties(b.tot)+'</select></div></div>'+
+   '<label class="veld">Kleur</label><div class="kleurtjes">'+KL.map((k,i)=>'<button data-actie="blokKleur" data-i="'+i+'" aria-pressed="'+(b.kl===i)+'" aria-label="Kleur '+(i+1)+'" style="background:linear-gradient('+k[0]+','+k[1]+')"></button>').join('')+'</div>'+
+   '<label class="veld" for="bk-her">Herhalen</label><select id="bk-her" data-change="blokSync"><option value="nooit"'+(b.herhaal==='nooit'?' selected':'')+'>Alleen op deze dag</option><option value="dag"'+(b.herhaal==='dag'?' selected':'')+'>Elke dag</option><option value="werk"'+(b.herhaal==='werk'?' selected':'')+'>Op werkdagen</option><option value="week"'+(b.herhaal==='week'?' selected':'')+'>Elke week op deze dag</option></select></div>'+
+   '<button class="knop groot-ok" data-actie="blokBewaar">Bewaar blokje</button>'+(b.id?'<div class="voet"><button class="tekstknop" data-actie="blokWis">'+(b.herhaal&&b.herhaal!=='nooit'?'Verwijder (alle keren)':'Verwijder blokje')+'</button></div>':'');
+};
+function blokSync(){ const b=P.blok; if(!b) return; const t=$('#bk-t'); if(t) b.t=t.value; b.van=Number($('#bk-van').value); b.tot=Number($('#bk-tot').value); b.herhaal=$('#bk-her').value; }
+ACTIES.blokSync = () => blokSync();
+ACTIES.blokKleur = el => { blokSync(); P.blok.kl=Number(el.dataset.i); teken(); };
+function blokVerwijder(id){ Object.keys(S.dag).forEach(k=>{ S.dag[k]=S.dag[k].filter(x=>x.id!==id); if(!S.dag[k].length) delete S.dag[k]; }); S.vast=S.vast.filter(x=>x.id!==id); Object.keys(S.klaar).forEach(k=>{ if(S.klaar[k]) delete S.klaar[k][id]; }); }
+ACTIES.blokBewaar = () => {
+  blokSync(); const b=P.blok; const t=(b.t||'').trim()||'Blokje'; let tot=b.tot; if(tot<=b.van) tot=b.van+.5;
+  const id=b.id||uid(); const nieuw={id,t,van:b.van,tot,kl:b.kl,herhaal:b.herhaal}; if(b.bron) nieuw.bron=b.bron;
+  const oudKlaar = b.id && isKlaar(P.dag,b.id);
+  if(b.id) blokVerwijder(b.id);
+  if(b.herhaal==='nooit'){ (S.dag[P.dag]=S.dag[P.dag]||[]).push(nieuw); } else { nieuw.vanaf=P.dag; nieuw.wd=(vanKey(P.dag).getDay()+6)%7; S.vast.push(nieuw); }
+  if(oudKlaar){ S.klaar[P.dag]=S.klaar[P.dag]||{}; S.klaar[P.dag][id]=1; }
+  bewaar(); P.blok=null; terug();
+};
+ACTIES.blokWis = () => { blokVerwijder(P.blok.id); bewaar(); P.blok=null; terug(); };
+
+/* ---------- LIJF ---------- */
+function icoon(id){
+  const s = {
+   water:'<path d="M40 14 q-14 22 -14 34 a14 14 0 0 0 28 0 q0 -12 -14 -34z" fill="#8fd3ee"/><path d="M33 46 q0 8 6 10" stroke="#fff" stroke-width="3" stroke-linecap="round" fill="none"/>',
+   slaap:'<path d="M54 14 a24 24 0 1 0 8 40 a20 20 0 0 1 -8 -40z" fill="#f4d98a"/><circle cx="62" cy="22" r="3" fill="#fff"/><circle cx="68" cy="38" r="2" fill="#fff"/>',
+   stappen:'<ellipse cx="32" cy="48" rx="11" ry="16" fill="#bca8c3" transform="rotate(-12 32 48)"/><ellipse cx="32" cy="22" rx="9" ry="7" fill="#bca8c3"/><ellipse cx="56" cy="40" rx="11" ry="16" fill="#d3bce6" transform="rotate(12 56 40)"/><ellipse cx="57" cy="14" rx="8" ry="6" fill="#d3bce6"/>',
+   sporten:'<rect x="14" y="36" width="52" height="8" rx="4" fill="#9aa3c9"/><rect x="10" y="26" width="12" height="28" rx="5" fill="#f2a7ba"/><rect x="58" y="26" width="12" height="28" rx="5" fill="#f2a7ba"/><rect x="4" y="32" width="8" height="16" rx="4" fill="#e58aa3"/><rect x="68" y="32" width="8" height="16" rx="4" fill="#e58aa3"/>',
+   eten:'<circle cx="38" cy="38" r="22" fill="#fff" stroke="#f4b440" stroke-width="5"/><circle cx="38" cy="38" r="12" fill="#ffe9b8"/><rect x="66" y="14" width="4" height="52" rx="2" fill="#bca8c3"/><path d="M12 14 v14 M18 14 v14" stroke="#fff0" /><path d="M72 18 q8 4 0 22 z" fill="#bca8c3"/>',
+   meten:'<rect x="14" y="26" width="52" height="40" rx="12" fill="#b1dfcd"/><path d="M26 40 a14 14 0 0 1 28 0z" fill="#fff"/><path d="M40 40 l6 -9" stroke="#15006b" stroke-width="2.6" stroke-linecap="round"/><circle cx="40" cy="40" r="2.6" fill="#15006b"/>',
+   momentjes:'<path d="M18 36 h38 v6 a18 18 0 0 1 -18 18 a18 18 0 0 1 -20 -18z" fill="#f2cdd7" stroke="#e7a9bb" stroke-width="2"/><path d="M56 40 h6 a7 7 0 0 1 0 14 h-8" fill="none" stroke="#e7a9bb" stroke-width="4" stroke-linecap="round"/><path d="M28 28 q-4 -6 0 -10 M38 28 q-4 -6 0 -12 M48 28 q-4 -6 0 -10" stroke="#bca8c3" stroke-width="3" fill="none" stroke-linecap="round"/>'
+  }[id];
+  return '<svg class="ic" viewBox="0 0 80 78">'+s+'</svg>';
+}
+const TEGEL = {water:['#e6f7fc','#c9ebf8'], slaap:['#efeaf9','#ddd3f0'], stappen:['#f3e8f8','#e2d0ee'], sporten:['#ffeaf0','#fad6df'], eten:['#fff4d9','#ffe7b0'], meten:['#e8fbf3','#cdeee0'], momentjes:['#fdeaf0','#f6d2de']};
+function sportWeek(){ const wk=weekDagen().map(d=>dkey(d)); let n=0; wk.forEach(k=>n+=(S.sport[k]||[]).length); return n; }
+function laatsteMeting(){ return S.meten.length? S.meten[S.meten.length-1] : null; }
+SCHERMEN.lijf = () => {
+  const k=vandaag(), w=waterVandaag(), sl=S.slaap[k], st=S.stappen[k], mo=(S.momentjes[k]||[]).length, lm=laatsteMeting();
+  const wkm=S.menu[weekKey()]||{}; const vandaagEten = wkm[(new Date().getDay()+6)%7];
+  const tegel=(id,naam,zin)=>'<button class="tegel" data-actie="ga" data-id="'+id+'" style="background:linear-gradient('+TEGEL[id][0]+','+TEGEL[id][1]+')">'+icoon(id)+'<b>'+naam+'</b><span>'+zin+'</span></button>';
+  return kop('Lijf','Alles over je lichaam en energie, op één plek.')+'<div class="tegels">'+
+   tegel('water','Water',w+' van '+S.inst.waterDoel+' flesjes')+
+   tegel('slaap','Slaap',sl?nl(sl)+' uur':'nog niet ingevuld')+
+   tegel('stappen','Stappen en wandelen',st?dnl(st)+' stappen':'nog niet ingevuld')+
+   tegel('sporten','Sporten',sportWeek()+' van '+S.inst.sportDoel+' deze week')+
+   tegel('eten','Eten en weekmenu',vandaagEten?esc(vandaagEten):'plan je week')+
+   tegel('meten','Wegen en meten',lm&&lm.kg?nl(lm.kg)+' kg':'nog geen meting')+
+   tegel('momentjes','Momentjes genomen',mo+(mo===1?' vandaag':' vandaag'))+'</div>';
+};
+['water'].forEach(()=>{});
+
+/* --- slaap --- */
+SCHERMEN.slaap = () => {
+  const k=vandaag(), v=S.slaap[k], doel=S.inst.slaapDoel, p=v?v/doel:0;
+  return kop('Slaap','Hoe lang heb je vannacht geslapen?','Lijf')+'<div class="vlak" style="background:linear-gradient(#f6f2fd,#e9e1f7)">'+ring(p,'#f4b440',v?nl(v):'-',v?'uur':'')+
+   '<div style="margin-top:12px">'+stapper('slaapStap', v?nl(v)+' uur':'- uur')+'</div><p class="klein">'+(v? (v>=doel?'Mooi, lekker uitgerust! 🌙':'Doel: '+nl(doel)+' uur. Vannacht maar eerder naar bed? ☁️') : 'Tik op + om te beginnen.')+'</p></div>'+
+   '<div class="vlak"><p class="mini-k">Deze week (uren)</p>'+staafjes(weekWaarden('slaap'), doel, '#bca8c3', v=>nl(v))+'</div>';
+};
+ACTIES.slaapStap = el => { const k=vandaag(); const d=Number(el.dataset.d); let v=S.slaap[k]; if(!v) v=d>0?7.5:7.5; else v=Math.min(14,Math.max(1,v+d*.5)); S.slaap[k]=v; bewaar(); teken(); };
+
+/* --- stappen en wandelen --- */
+SCHERMEN.stappen = () => {
+  const k=vandaag(), st=S.stappen[k]||0, wa=S.wandel[k]||0, doel=S.inst.stapDoel;
+  return kop('Stappen en wandelen','Je telt zelf, dus vul gerust aan het eind van de dag in.','Lijf')+
+   '<div class="vlak" style="background:linear-gradient(#faf3fc,#efdff6)">'+ring(st/doel,'#bca8c3',dnl(st),'van '+dnl(doel))+
+   '<div class="toevoeg"><input type="number" inputmode="numeric" id="st-in" placeholder="Aantal stappen vandaag" min="0"><button class="knop" data-actie="stappenZet">Zet</button></div>'+
+   '<div class="rij" style="margin-top:12px"><button class="chip" data-actie="stappenPlus" data-n="1000">+1.000</button><button class="chip" data-actie="stappenPlus" data-n="2500">+2.500</button><button class="chip" data-actie="stappenPlus" data-n="-1000">-1.000</button></div></div>'+
+   '<div class="vlak"><p class="mini-k" style="text-align:center">Gewandeld vandaag</p>'+stapper('wandelStap', wa+' min','10 minuten per tik')+'</div>'+
+   '<div class="vlak"><p class="mini-k">Stappen deze week</p>'+staafjes(weekWaarden('stappen'), doel, '#d3bce6', v=>(v/1000).toFixed(1).replace('.',',')+'k')+'</div>';
+};
+ACTIES.stappenZet = () => { const n=getal($('#st-in').value); if(n==null||n<0){ toast('Vul een aantal in'); return; } S.stappen[vandaag()]=Math.round(n); bewaar(); teken(); if(n>=S.inst.stapDoel) springen(); };
+ACTIES.stappenPlus = el => { const k=vandaag(); S.stappen[k]=Math.max(0,(S.stappen[k]||0)+Number(el.dataset.n)); bewaar(); teken(); };
+ACTIES.wandelStap = el => { const k=vandaag(); S.wandel[k]=Math.max(0,(S.wandel[k]||0)+Number(el.dataset.d)*10); bewaar(); teken(); };
+
+/* --- sporten --- */
+const SOORTEN = ['Krachttraining','Fitness','Wandelen','Yoga','Hardlopen','Fietsen','Zwemmen','Anders'];
+SCHERMEN.sporten = () => {
+  const n=sportWeek(), doel=S.inst.sportDoel, k=vandaag();
+  let ronde=''; for(let i=0;i<Math.max(doel,n);i++) ronde+='<svg width="44" height="44" viewBox="0 0 44 44" style="margin:0 3px"><circle cx="22" cy="22" r="17" fill="'+(i<n?'#f2a7ba':'#fff')+'" stroke="'+(i<n?'#e58aa3':'#e3dcef')+'" stroke-width="3" '+(i<n?'':'stroke-dasharray="3 5"')+'/>'+(i<n?'<path d="M14 23l6 6 11-12" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>':'')+'</svg>';
+  const lijst = weekDagen().map(d=>({d,l:S.sport[dkey(d)]||[]})).filter(x=>x.l.length).reverse().map(({d,l})=>l.map(s=>'<li><span class="tx"><b>'+esc(s.soort)+'</b> · '+s.min+' min<br><small style="color:var(--zacht)">'+DNL[(d.getDay()+6)%7]+'</small></span><button class="x" data-actie="sportWis" data-k="'+dkey(d)+'" data-id="'+s.id+'" aria-label="Verwijder">✕</button></li>').join('')).join('');
+  return kop('Sporten en trainen','Elke keer telt. Ook een kort rondje.','Lijf')+
+   '<div class="vlak" style="background:linear-gradient(#fff3f6,#fde0e8);text-align:center"><p class="mini-k">Deze week · doel '+doel+'x</p><div class="rij" style="gap:0">'+ronde+'</div><p class="klein">'+(n>=doel?'Doel gehaald! Sterk bezig. 💪':'Nog '+(doel-n)+' te gaan.')+'</p></div>'+
+   '<div class="vlak"><label class="veld" style="margin-top:0">Wat heb je gedaan?</label><div class="chips">'+SOORTEN.map(s=>'<button class="chip" data-actie="sportSoort" data-s="'+s+'" aria-pressed="'+(P.sportSoort===s)+'">'+s+'</button>').join('')+'</div>'+
+   '<label class="veld">Hoe lang?</label>'+stapper('sportMin', P.sportMin+' min')+
+   '<button class="knop groot-ok" data-actie="sportBewaar">Toevoegen aan vandaag</button></div>'+
+   '<div class="vlak"><p class="mini-k">Deze week</p>'+(lijst?'<ul class="lijst">'+lijst+'</ul>':'<p class="leeg">Nog niks deze week.</p>')+'</div>';
+};
+ACTIES.sportSoort = el => { P.sportSoort=el.dataset.s; teken(); };
+ACTIES.sportMin = el => { P.sportMin=Math.min(240,Math.max(5,P.sportMin+Number(el.dataset.d)*5)); teken(); };
+ACTIES.sportBewaar = () => { const k=vandaag(); (S.sport[k]=S.sport[k]||[]).push({id:uid(),soort:P.sportSoort,min:P.sportMin}); bewaar(); teken(); toast('Lekker bezig! 💪'); springen(); };
+ACTIES.sportWis = el => { const k=el.dataset.k; S.sport[k]=(S.sport[k]||[]).filter(x=>x.id!==el.dataset.id); if(!S.sport[k].length) delete S.sport[k]; bewaar(); teken(); };
+
+/* --- eten en weekmenu --- */
+SCHERMEN.eten = () => {
+  const wk=weekKey(), menu=S.menu[wk]||{}, wd=(new Date().getDay()+6)%7;
+  const rijen = weekDagen().map((d,i)=>'<li style="'+(i===wd?'background:linear-gradient(90deg,#fff4d9,#fff);border-radius:14px;padding-left:10px;padding-right:6px':'')+'"><b style="width:30px;color:var(--navy)">'+DN[i]+'</b><input type="text" data-change="menuZet" data-i="'+i+'" value="'+esc(menu[i]||'')+'" placeholder="Wat eten we?" maxlength="60" aria-label="Avondeten '+DNL[i]+'"></li>').join('');
+  const bd = S.boodschappen.map(b=>'<li class="'+(b.klaar?'klaar':'')+'">'+vinkKnop('boodschapVink',b.klaar,'data-id="'+b.id+'"')+'<span class="tx">'+esc(b.t)+'</span><button class="x" data-actie="boodschapWis" data-id="'+b.id+'" aria-label="Verwijder">✕</button></li>').join('');
+  return kop('Eten en weekmenu','Plan je avondeten en zet er meteen de boodschappen bij.','Lijf')+
+   '<div class="vlak" style="background:linear-gradient(#fffaf0,#fff2d6)"><p class="mini-k">Avondeten deze week</p><ul class="lijst">'+rijen+'</ul></div>'+
+   '<div class="vlak"><p class="mini-k">Boodschappen</p>'+(bd?'<ul class="lijst">'+bd+'</ul>':'<p class="leeg">Je lijstje is leeg.</p>')+
+   '<div class="toevoeg"><input type="text" id="bd-in" placeholder="Bijvoorbeeld: bloemkool" maxlength="50" autocomplete="off"><button class="knop" data-actie="boodschapNieuw">+</button></div>'+
+   (S.boodschappen.some(b=>b.klaar)?'<div class="voet"><button class="tekstknop" data-actie="boodschapSchoon">Wis afgevinkte</button></div>':'')+'</div>';
+};
+ACTIES.menuZet = el => { const wk=weekKey(); S.menu[wk]=S.menu[wk]||{}; const v=el.value.trim(); if(v) S.menu[wk][el.dataset.i]=v; else delete S.menu[wk][el.dataset.i]; bewaar(); };
+ACTIES.boodschapNieuw = () => { const t=$('#bd-in').value.trim(); if(!t) return; S.boodschappen.push({id:uid(),t,klaar:false}); bewaar(); teken(); setTimeout(()=>{ const i=$('#bd-in'); if(i) i.focus(); },50); };
+ACTIES.boodschapVink = el => { const b=S.boodschappen.find(x=>x.id===el.dataset.id); if(b){ b.klaar=!b.klaar; bewaar(); teken(); } };
+ACTIES.boodschapWis = el => { S.boodschappen=S.boodschappen.filter(x=>x.id!==el.dataset.id); bewaar(); teken(); };
+ACTIES.boodschapSchoon = () => { S.boodschappen=S.boodschappen.filter(x=>!x.klaar); bewaar(); teken(); };
+
+/* --- wegen en meten --- */
+SCHERMEN.meten = () => {
+  const m=S.meten, laatste=m[m.length-1]; const kgs=m.filter(x=>x.kg);
+  let grafiek='';
+  if(kgs.length>=2){
+    const l=kgs.slice(-14), min=Math.min(...l.map(x=>x.kg))-.6, max=Math.max(...l.map(x=>x.kg))+.6;
+    const pts=l.map((x,i)=>[16+i*(298/(l.length-1)), 14+(1-(x.kg-min)/(max-min))*88]);
+    grafiek='<svg viewBox="0 0 330 124" style="width:100%;display:block;margin-top:6px"><defs><linearGradient id="gk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b1dfcd" stop-opacity=".6"/><stop offset="1" stop-color="#b1dfcd" stop-opacity="0"/></linearGradient></defs><path d="M'+pts.map(p=>p[0]+' '+p[1]).join(' L')+' L'+pts[pts.length-1][0]+' 112 L'+pts[0][0]+' 112Z" fill="url(#gk)"/><path d="M'+pts.map(p=>p[0]+' '+p[1]).join(' L')+'" fill="none" stroke="#6bb48c" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>'+pts.map(p=>'<circle cx="'+p[0]+'" cy="'+p[1]+'" r="4.5" fill="#fff" stroke="#6bb48c" stroke-width="2.6"/>').join('')+'</svg>';
+  }
+  const verschil = kgs.length>=2 ? kgs[kgs.length-1].kg-kgs[0].kg : null;
+  const lijst = m.slice().reverse().slice(0,10).map(x=>'<li><span class="tx"><b>'+(x.kg?nl(x.kg)+' kg':'')+'</b>'+[x.taille?'taille '+nl(x.taille,0)+' cm':'', x.heup?'heup '+nl(x.heup,0)+' cm':'', x.arm?'arm '+nl(x.arm,0)+' cm':''].filter(Boolean).map(t=>' · '+t).join('')+'<br><small style="color:var(--zacht)">'+vanKey(x.d).getDate()+' '+MND[vanKey(x.d).getMonth()]+'</small></span><button class="x" data-actie="metenWis" data-d="'+x.d+'" aria-label="Verwijder">✕</button></li>').join('');
+  return kop('Wegen en meten','Alleen voor jou. Het gaat om de lijn, niet om één dag.','Lijf')+
+   '<div class="vlak" style="background:linear-gradient(#f2fcf8,#dff5ec)"><p class="mini-k">Gewicht</p>'+(kgs.length?'<div class="rij" style="justify-content:flex-start;gap:14px"><div class="groot">'+nl(kgs[kgs.length-1].kg)+'<span style="font-size:20px;color:var(--zacht)"> kg</span></div>'+(verschil!=null?'<span style="font-weight:700;color:var(--navy)">'+(verschil<=0?'':'+')+nl(verschil)+' sinds het begin</span>':'')+'</div>':'<p class="leeg">Nog geen meting. Vul hieronder je eerste in.</p>')+grafiek+'</div>'+
+   '<div class="vlak"><label class="veld" style="margin-top:0">Nieuwe meting van vandaag</label><div style="display:flex;gap:10px"><input type="text" inputmode="decimal" id="mt-kg" placeholder="Gewicht (kg)"><input type="text" inputmode="decimal" id="mt-taille" placeholder="Taille (cm)"></div><div style="display:flex;gap:10px;margin-top:10px"><input type="text" inputmode="decimal" id="mt-heup" placeholder="Heup (cm)"><input type="text" inputmode="decimal" id="mt-arm" placeholder="Bovenarm (cm)"></div><button class="knop groot-ok" data-actie="metenBewaar">Bewaar meting</button><p class="klein">Je mag ook maar één ding invullen.</p></div>'+
+   '<div class="vlak"><p class="mini-k">Eerdere metingen</p>'+(lijst?'<ul class="lijst">'+lijst+'</ul>':'<p class="leeg">Hier verschijnt je lijstje.</p>')+'</div>';
+};
+ACTIES.metenBewaar = () => {
+  const kg=getal($('#mt-kg').value), taille=getal($('#mt-taille').value), heup=getal($('#mt-heup').value), arm=getal($('#mt-arm').value);
+  if(kg==null&&taille==null&&heup==null&&arm==null){ toast('Vul minstens één ding in'); return; }
+  const d=vandaag(); S.meten=S.meten.filter(x=>x.d!==d); const o={id:uid(),d}; if(kg!=null) o.kg=kg; if(taille!=null) o.taille=taille; if(heup!=null) o.heup=heup; if(arm!=null) o.arm=arm; S.meten.push(o); S.meten.sort((a,b)=>a.d<b.d?-1:1); bewaar(); teken(); toast('Opgeslagen ✨');
+};
+ACTIES.metenWis = el => { S.meten=S.meten.filter(x=>x.d!==el.dataset.d); bewaar(); teken(); };
+
+/* --- momentjes --- */
+const MOMENTEN = ['☕ Thee of koffie','🛁 Bad of douche','📖 Lezen','🚶 Even naar buiten','🎨 Kleuren','😌 Gewoon zitten'];
+SCHERMEN.momentjes = () => {
+  const k=vandaag(), l=S.momentjes[k]||[]; const week=weekWaarden0();
+  let bloemen=''; week.forEach((n,i)=>{ bloemen+='<div style="text-align:center;flex:1"><svg width="36" height="36" viewBox="-18 -18 36 36">'+(n?[0,72,144,216,288].map(a=>'<ellipse cx="0" cy="-8" rx="5.4" ry="8.6" fill="#f2a7ba" transform="rotate('+a+')"/>').join('')+'<circle r="5" fill="#ffd266"/>':'<circle r="6" fill="#ece8f4"/>')+'</svg><div style="font-size:12px;font-weight:700;color:'+(i===(new Date().getDay()+6)%7?'#15006b':'#8a86a0')+'">'+DN[i]+'</div></div>'; });
+  return kop('Momentjes genomen','Een momentje voor jezelf telt ook. Echt waar.','Lijf')+
+   '<div class="vlak" style="background:linear-gradient(#fff6f8,#fde3ea)"><div class="rij" style="margin-bottom:4px">'+winnie(0,0,0,0).slice(0,0)+'<div class="groot">'+l.length+'</div></div><p class="klein" style="margin-top:2px">'+(l.length?'momentje'+(l.length===1?'':'s')+' vandaag. Goed bezig!':'Nog geen momentje vandaag.')+'</p>'+
+   '<label class="veld">Wat deed je voor jezelf?</label><div class="chips">'+MOMENTEN.map((m,i)=>'<button class="chip" data-actie="momentKies" data-i="'+i+'">'+m+'</button>').join('')+'</div>'+
+   '<div class="toevoeg"><input type="text" id="mo-in" placeholder="Of iets anders..." maxlength="50" autocomplete="off"><button class="knop" data-actie="momentNieuw">+</button></div></div>'+
+   '<div class="vlak"><p class="mini-k">Vandaag</p>'+(l.length?'<ul class="lijst">'+l.map(m=>'<li><span class="tx">'+esc(m.t)+'</span><button class="x" data-actie="momentWis" data-id="'+m.id+'" aria-label="Verwijder">✕</button></li>').join('')+'</ul>':'<p class="leeg">Hier verschijnen je momentjes.</p>')+'</div>'+
+   '<div class="vlak"><p class="mini-k">Deze week</p><div style="display:flex">'+bloemen+'</div></div>';
+};
+const weekWaarden0 = () => weekDagen().map(d=>(S.momentjes[dkey(d)]||[]).length);
+function momentToevoegen(t){ const k=vandaag(); (S.momentjes[k]=S.momentjes[k]||[]).push({id:uid(),t}); bewaar(); teken(); toast('Fijn! Een momentje voor jou ☁️'); springen(); }
+ACTIES.momentKies = el => momentToevoegen(MOMENTEN[Number(el.dataset.i)]);
+ACTIES.momentNieuw = () => { const t=$('#mo-in').value.trim(); momentToevoegen(t||'Een momentje'); };
+ACTIES.momentWis = el => { const k=vandaag(); S.momentjes[k]=(S.momentjes[k]||[]).filter(x=>x.id!==el.dataset.id); if(!S.momentjes[k].length) delete S.momentjes[k]; bewaar(); teken(); };
+
+/* ---------- DOELEN ---------- */
+function doelVoortgang(g){ if(g.stappen.length) return g.stappen.filter(s=>s.k).length/g.stappen.length; return g.klaar?1:0; }
+function totaalVoortgang(){ if(!S.doelen.length) return 0; return S.doelen.reduce((a,g)=>a+doelVoortgang(g),0)/S.doelen.length; }
+function bergSvg(p){
+  const pts=[[40,167],[88,138],[136,107],[176,82],[212,59],[244,39]];
+  const seg=p*(pts.length-1), i=Math.min(pts.length-2,Math.floor(seg)), f=seg-i;
+  const x=pts[i][0]+(pts[i+1][0]-pts[i][0])*f, y=pts[i][1]+(pts[i+1][1]-pts[i][1])*f;
+  return '<svg viewBox="0 0 340 200" style="width:100%;display:block;border-radius:22px"><defs><linearGradient id="bh" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#cfe6fb"/><stop offset=".6" stop-color="#f6e6f3"/><stop offset="1" stop-color="#fdf3ea"/></linearGradient><linearGradient id="bm" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#b9e3cf"/><stop offset="1" stop-color="#7cc2a0"/></linearGradient><linearGradient id="bs" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8fceae"/><stop offset="1" stop-color="#6bb48c"/></linearGradient></defs>'+
+   '<rect width="340" height="200" fill="url(#bh)"/><circle cx="48" cy="40" r="20" fill="#ffe27a" opacity=".9"/><circle cx="48" cy="40" r="34" fill="#ffe27a" opacity=".25"/>'+
+   '<path d="M-10 186 L70 96 L116 140 L190 70 L262 150 L330 100 L360 186Z" fill="#d6cbee"/>'+
+   '<path d="M10 186 L250 34 L340 186Z" fill="url(#bm)"/><path d="M250 34 L340 186 L262 186 L238 130 Z" fill="#5fae8a" opacity=".35"/>'+
+   '<path d="M250 34 L228 54 L240 60 L250 52 L260 62 L270 56Z" fill="#fff"/>'+
+   '<path d="M-10 186 Q90 164 190 180 T360 176 V200 H-10Z" fill="url(#bs)"/>'+
+   '<g transform="translate(300 170) scale(.8)"><path d="M0 0 L-9 -26 L9 -26Z" fill="#6bb48c"/><path d="M0 -14 L-11 -38 L11 -38Z" fill="#7cc2a0"/></g><g transform="translate(60 182) scale(.7)"><path d="M0 0 L-9 -26 L9 -26Z" fill="#5fae8a"/><path d="M0 -14 L-11 -38 L11 -38Z" fill="#7cc2a0"/></g>'+
+   '<path d="M'+pts.map(q=>q[0]+' '+q[1]).join(' L')+'" fill="none" stroke="#fff" stroke-width="3" stroke-dasharray="2 7" stroke-linecap="round" opacity=".95"/>'+
+   '<path d="M250 36 V8" stroke="#8a6a3a" stroke-width="2.6" stroke-linecap="round"/><path d="M250 8 L276 15 L250 23Z" fill="#f4b440"/>'+
+   '<g class="zweef">'+winnie((x-26).toFixed(1),(y-27).toFixed(1),52,27)+'</g></svg>';
+}
+SCHERMEN.doelen = () => {
+  const tabs='<div class="seg" role="tablist">'+[['berg','Berg'],['week','Deze week'],['visie','Visionboard']].map(([i,n])=>'<button data-actie="doelTab" data-t="'+i+'" aria-pressed="'+(P.doelTab===i)+'">'+n+'</button>').join('')+'</div>';
+  return kop('Doelen','Stap voor stap naar boven.')+tabs+({berg:doelBerg, week:doelWeek, visie:doelVisie}[P.doelTab])();
+};
+ACTIES.doelTab = el => { P.doelTab=el.dataset.t; teken(0); };
+function doelBerg(){
+  const tot=totaalVoortgang();
+  const kaarten = S.doelen.map(g=>{ const p=doelVoortgang(g); return '<button class="vlak" data-actie="ga" data-id="doel" data-p=\'"'+g.id+'"\' style="display:block;width:100%;border:0;text-align:left"><div style="display:flex;align-items:center;gap:12px;margin-bottom:10px"><span style="font-size:28px">'+g.emoji+'</span><b style="flex:1;color:var(--navy);font-size:16.5px;line-height:1.2">'+esc(g.naam)+'</b><span style="font-weight:700;color:var(--navy)">'+Math.round(p*100)+'%</span></div><div class="balk"><i style="width:'+Math.round(p*100)+'%"></i></div><p class="mini-k" style="margin:8px 0 0">'+(g.stappen.length?g.stappen.filter(s=>s.k).length+' van '+g.stappen.length+' stappen':'Tik om stappen toe te voegen')+'</p></button>'; }).join('');
+  return '<div class="vlak" style="padding:10px">'+bergSvg(tot)+'<p class="klein" style="margin-top:8px">'+(S.doelen.length?Math.round(tot*100)+'% van je jaardoelen. Winnie klimt mee! ☁️':'Zet je eerste doel op de berg, dan gaat Winnie klimmen.')+'</p></div>'+
+   (kaarten||'')+'<div class="rij"><button class="knop" data-actie="doelNieuw">+ Nieuw jaardoel</button></div>';
+}
+function doelWeek(){
+  const wk=weekKey(), l=S.weekdoelen[wk]||[]; const klaar=l.filter(x=>x.k).length;
+  const vorige=S.weekdoelen[weekKey(new Date(maandag().getTime()-864e5*3))]||[]; const open=vorige.filter(x=>!x.k);
+  return '<div class="vlak" style="background:linear-gradient(#f6f2fd,#e9e1f7);text-align:center">'+ring(l.length?klaar/l.length:0,'#bca8c3',klaar+'/'+l.length,'deze week')+'<p class="klein">'+(l.length&&klaar===l.length?'Alles gedaan, wat een week! 🎉':'Kies maar een paar dingen die er echt toe doen.')+'</p></div>'+
+   '<div class="vlak">'+(l.length?'<ul class="lijst">'+l.map(x=>'<li class="'+(x.k?'klaar':'')+'">'+vinkKnop('weekVink',x.k,'data-id="'+x.id+'"')+'<span class="tx">'+esc(x.t)+'</span><button class="x" data-actie="weekWis" data-id="'+x.id+'" aria-label="Verwijder">✕</button></li>').join('')+'</ul>':'<p class="leeg">Nog geen weekdoelen.</p>')+
+   '<div class="toevoeg"><input type="text" id="wk-in" placeholder="Bijvoorbeeld: 3x sporten" maxlength="60" autocomplete="off"><button class="knop" data-actie="weekNieuw">+</button></div></div>'+
+   (open.length&&!l.length?'<div class="melding">Vorige week bleven er '+open.length+' over. <button class="tekstknop" data-actie="weekMeenemen">Neem ze mee</button></div>':'');
+}
+ACTIES.weekNieuw = () => { const t=$('#wk-in').value.trim(); if(!t) return; const wk=weekKey(); (S.weekdoelen[wk]=S.weekdoelen[wk]||[]).push({id:uid(),t,k:false}); bewaar(); teken(); setTimeout(()=>{ const i=$('#wk-in'); if(i) i.focus(); },50); };
+ACTIES.weekVink = el => { const l=S.weekdoelen[weekKey()]||[]; const x=l.find(y=>y.id===el.dataset.id); if(x){ x.k=!x.k; bewaar(); teken(); if(x.k) springen(); } };
+ACTIES.weekWis = el => { const wk=weekKey(); S.weekdoelen[wk]=(S.weekdoelen[wk]||[]).filter(x=>x.id!==el.dataset.id); bewaar(); teken(); };
+ACTIES.weekMeenemen = () => { const vorige=S.weekdoelen[weekKey(new Date(maandag().getTime()-864e5*3))]||[]; S.weekdoelen[weekKey()]=vorige.filter(x=>!x.k).map(x=>({id:uid(),t:x.t,k:false})); bewaar(); teken(); };
+const EMOJIS = ['🏔️','💪','💰','🏡','📚','✈️','🎨','🌱','💼','❤️'];
+ACTIES.doelNieuw = () => { P.doelNieuw={naam:'',emoji:'🏔️',stappen:''}; ga('doelNieuw',null,true); };
+SCHERMEN.doelNieuw = () => { const g=P.doelNieuw;
+  return kop('Nieuw jaardoel','Wat wil je dit jaar bereiken?','Doelen')+'<div class="vlak"><label class="veld" style="margin-top:0" for="dn-naam">Jouw doel</label><input type="text" id="dn-naam" value="'+esc(g.naam)+'" placeholder="Bijvoorbeeld: Elke week sporten" maxlength="70" autocomplete="off">'+
+   '<label class="veld">Kies een plaatje</label><div class="chips">'+EMOJIS.map(e=>'<button class="chip" data-actie="dnEmoji" data-e="'+e+'" aria-pressed="'+(g.emoji===e)+'" style="font-size:20px;padding:6px 12px">'+e+'</button>').join('')+'</div>'+
+   '<label class="veld" for="dn-st">Stappen onderweg (één per regel, mag leeg)</label><textarea id="dn-st" rows="4" placeholder="Sportschema kiezen&#10;Eerste maand volhouden&#10;Drie maanden volhouden">'+esc(g.stappen)+'</textarea></div><button class="knop groot-ok" data-actie="dnBewaar">Zet op de berg</button>'; };
+function dnSync(){ const g=P.doelNieuw; if(!g) return; const a=$('#dn-naam'), b=$('#dn-st'); if(a) g.naam=a.value; if(b) g.stappen=b.value; }
+ACTIES.dnEmoji = el => { dnSync(); P.doelNieuw.emoji=el.dataset.e; teken(); };
+ACTIES.dnBewaar = () => { dnSync(); const g=P.doelNieuw; if(!g.naam.trim()){ toast('Geef je doel een naam'); return; } S.doelen.push({id:uid(),naam:g.naam.trim(),emoji:g.emoji,klaar:false,stappen:g.stappen.split('\n').map(t=>t.trim()).filter(Boolean).map(t=>({id:uid(),t,k:false}))}); bewaar(); P.doelNieuw=null; terug(); toast('Op de berg gezet! ⛰️'); };
+const vindDoel = id => S.doelen.find(g=>g.id===id);
+SCHERMEN.doel = (id) => { const g=vindDoel(id); if(!g) return kop('Doel','','Doelen')+'<p class="leeg">Dit doel bestaat niet meer.</p>'; const p=doelVoortgang(g);
+  return kop(g.emoji+' '+esc(g.naam),'', 'Doelen')+'<div class="vlak"><div style="display:flex;align-items:center;gap:12px"><div class="balk" style="flex:1"><i style="width:'+Math.round(p*100)+'%"></i></div><b style="color:var(--navy)">'+Math.round(p*100)+'%</b></div></div>'+
+   '<div class="vlak"><p class="mini-k">Stappen</p>'+(g.stappen.length?'<ul class="lijst">'+g.stappen.map(s=>'<li class="'+(s.k?'klaar':'')+'">'+vinkKnop('stapVink',s.k,'data-g="'+g.id+'" data-id="'+s.id+'"')+'<span class="tx">'+esc(s.t)+'</span><button class="x" data-actie="stapWis" data-g="'+g.id+'" data-id="'+s.id+'" aria-label="Verwijder">✕</button></li>').join('')+'</ul>':'<p class="leeg">Nog geen stappen. Voeg er een paar toe, of vink het hele doel af als het klaar is.</p>')+
+   '<div class="toevoeg"><input type="text" id="sp-in" placeholder="Nieuwe stap" maxlength="70" autocomplete="off"><button class="knop" data-actie="stapNieuw" data-g="'+g.id+'">+</button></div></div>'+
+   (g.stappen.length?'':'<button class="vink" data-actie="doelKlaar" data-g="'+g.id+'" aria-pressed="'+!!g.klaar+'"><span class="rondje"><svg width="20" height="20" viewBox="0 0 20 20"><path d="M4 10.5l4 4 8-9" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Dit doel is gehaald</button>')+
+   '<div class="voet"><button class="tekstknop" data-actie="doelWis" data-g="'+g.id+'">Verwijder dit doel</button></div>'; };
+ACTIES.stapNieuw = el => { const g=vindDoel(el.dataset.g), t=$('#sp-in').value.trim(); if(!g||!t) return; g.stappen.push({id:uid(),t,k:false}); bewaar(); teken(); setTimeout(()=>{ const i=$('#sp-in'); if(i) i.focus(); },50); };
+ACTIES.stapVink = el => { const g=vindDoel(el.dataset.g); const s=g&&g.stappen.find(x=>x.id===el.dataset.id); if(s){ s.k=!s.k; bewaar(); teken(); if(s.k) springen(); } };
+ACTIES.stapWis = el => { const g=vindDoel(el.dataset.g); if(g){ g.stappen=g.stappen.filter(x=>x.id!==el.dataset.id); bewaar(); teken(); } };
+ACTIES.doelKlaar = el => { const g=vindDoel(el.dataset.g); if(g){ g.klaar=!g.klaar; bewaar(); teken(); if(g.klaar) springen(); } };
+ACTIES.doelWis = el => { if(!P.wis){ P.wis=true; el.textContent='Zeker weten? Tik nog een keer'; setTimeout(()=>{ P.wis=false; if(el.isConnected) el.textContent='Verwijder dit doel'; },3000); return; } P.wis=false; S.doelen=S.doelen.filter(g=>g.id!==el.dataset.g); bewaar(); terug(); };
+
+/* visionboard */
+const VK = ['#fdeaf0','#e8fbf3','#fff4d9','#efeaf9','#e6f7fc'];
+function doelVisie(){
+  const k=S.visie.map(v=>v.type==='tekst'?'<div class="vkaart" style="background:'+v.kl+'"><button class="x" data-actie="visieWis" data-id="'+v.id+'" aria-label="Verwijder">✕</button><div class="vtekst">'+esc(v.t)+'</div></div>':'<div class="vkaart"><button class="x" data-actie="visieWis" data-id="'+v.id+'" aria-label="Verwijder">✕</button><img src="'+v.src+'" alt="'+esc(v.t||'Visionboard foto')+'"><input type="text" data-change="visieTekst" data-id="'+v.id+'" value="'+esc(v.t||'')+'" placeholder="Schrijf er iets bij..." maxlength="60"></div>').join('');
+  return '<div class="rij" style="margin-bottom:14px"><label class="knop" style="cursor:pointer">+ Foto<input type="file" accept="image/*" data-change="visieFoto" style="display:none"></label><button class="knop lijn" data-actie="visieTekstNieuw">+ Tekstkaartje</button></div>'+
+   (S.visie.length?'<div class="visie">'+k+'</div>':'<div class="vlak"><p class="leeg">Hier komt je visionboard: foto\'s en woorden van hoe je jaar eruit mag zien. Voeg je eerste toe.</p></div>')+
+   '<p class="klein">Foto\'s blijven op je eigen telefoon.</p>';
+}
+ACTIES.visieTekstNieuw = () => { P.visieTekst=true; teken(); const t=$('#vt-in'); if(t) t.focus(); };
+ACTIES.visieWis = el => { S.visie=S.visie.filter(v=>v.id!==el.dataset.id); bewaar(); teken(); };
+ACTIES.visieTekst = el => { const v=S.visie.find(x=>x.id===el.dataset.id); if(v){ v.t=el.value; bewaar(); } };
+ACTIES.visieFoto = (el) => {
+  const f=el.files&&el.files[0]; if(!f) return;
+  const r=new FileReader();
+  r.onload = () => { const im=new Image(); im.onload = () => {
+    const max=720, sc=Math.min(1,max/Math.max(im.width,im.height)); const c=document.createElement('canvas'); c.width=Math.round(im.width*sc); c.height=Math.round(im.height*sc); c.getContext('2d').drawImage(im,0,0,c.width,c.height);
+    const src=c.toDataURL('image/jpeg',.72); S.visie.unshift({id:uid(),type:'foto',src,t:''}); if(bewaar()===false){ S.visie.shift(); toast('Je opslag is vol. Verwijder eerst een foto.'); } else { teken(); toast('Toegevoegd aan je visionboard ✨'); }
+  }; im.onerror=()=>toast('Deze foto kan ik niet openen'); im.src=r.result; };
+  r.readAsDataURL(f);
+};
+
+/* tekstkaartje-invoer: simpel via een eigen blokje bovenaan de visie */
+const doelVisieOrigineel = doelVisie;
+doelVisie = function(){
+  let extra='';
+  if(P.visieTekst) extra='<div class="vlak"><label class="veld" style="margin-top:0" for="vt-in">Woorden voor je jaar</label><input type="text" id="vt-in" placeholder="Bijvoorbeeld: Rust in mijn hoofd" maxlength="50" autocomplete="off"><div class="rij" style="margin-top:12px"><button class="knop" data-actie="visieTekstBewaar">Toevoegen</button><button class="tekstknop" data-actie="visieTekstAnnuleer">Annuleren</button></div></div>';
+  return extra+doelVisieOrigineel();
+};
+ACTIES.visieTekstBewaar = () => { const t=$('#vt-in').value.trim(); if(!t) return; S.visie.unshift({id:uid(),type:'tekst',t,kl:VK[S.visie.length%VK.length]}); P.visieTekst=false; bewaar(); teken(); };
+ACTIES.visieTekstAnnuleer = () => { P.visieTekst=false; teken(); };
+
+/* ---------- ONBOARDING ---------- */
+function stippen(n,t){ return '<div class="stippen">'+[1,2,3].map(i=>'<i class="'+(i===n?'aan':'')+'"></i>').join('')+'</div>'; }
+SCHERMEN.welkom = () => {
+  const o=P.ob; const w=(s)=>'<svg viewBox="0 0 220 120" style="width:62%;display:block;margin:0 auto 4px"><ellipse cx="110" cy="106" rx="62" ry="7" fill="rgba(21,0,107,.1)"/><g class="zweef">'+winnie(20,8,180,94)+'</g></svg>';
+  if(o.stap===1) return '<div class="welkom">'+stippen(1)+w()+'<h2>Hoi, ik ben Winnie!</h2><p class="sub" style="margin-bottom:6px">Welkom in Wolkjesdorpje. Elk plekje van je leven krijgt hier een eigen huisje. Hoe mag ik jou noemen?</p><input type="text" id="ob-naam" value="'+esc(S.inst.naam)+'" placeholder="Jouw naam" maxlength="30" autocomplete="given-name" style="text-align:center"><button class="knop groot-ok" data-actie="obVerder">Verder</button></div>';
+  if(o.stap===2) return '<div class="welkom">'+stippen(2)+'<h2>Even jouw dagdoelen</h2><p class="sub">Dit kun je later altijd aanpassen.</p></div>'+
+    '<div class="vlak"><label class="veld" style="margin-top:0">Hoe groot is jouw waterfles?</label><div class="chips">'+[330,500,750,1000].map(n=>'<button class="chip" data-actie="obFles" data-n="'+n+'" aria-pressed="'+(S.inst.fles===n)+'">'+n+' ml</button>').join('')+'</div>'+
+    '<label class="veld">Hoeveel flesjes per dag?</label>'+stapper('obWater', S.inst.waterDoel+' flesjes', '= '+nl(S.inst.waterDoel*S.inst.fles/1000,2)+' liter')+
+    '<label class="veld">Stappendoel</label><div class="chips">'+[6000,8000,10000].map(n=>'<button class="chip" data-actie="obStappen" data-n="'+n+'" aria-pressed="'+(S.inst.stapDoel===n)+'">'+dnl(n)+'</button>').join('')+'</div>'+
+    '<label class="veld">Slaapdoel</label>'+stapper('obSlaap', nl(S.inst.slaapDoel)+' uur')+'</div><button class="knop groot-ok" data-actie="obVerder">Verder</button>';
+  return '<div class="welkom">'+stippen(3)+w()+'<h2>Je dorpje staat klaar'+(S.inst.naam?', '+esc(S.inst.naam):'')+'!</h2><p class="sub">Tik op een huisje om binnen te kijken. Alles blijft op jouw telefoon. Maak af en toe een back-up in de instellingen, dan raak je nooit iets kwijt.</p><button class="knop groot-ok" data-actie="obKlaar">Naar het dorp ☁️</button></div>';
+};
+ACTIES.obVerder = () => { if(P.ob.stap===1){ S.inst.naam=($('#ob-naam').value||'').trim(); } P.ob.stap++; bewaar(); teken(0); };
+ACTIES.obFles = el => { S.inst.fles=Number(el.dataset.n); bewaar(); teken(); };
+ACTIES.obWater = el => { S.inst.waterDoel=Math.min(12,Math.max(1,S.inst.waterDoel+Number(el.dataset.d))); bewaar(); teken(); };
+ACTIES.obStappen = el => { S.inst.stapDoel=Number(el.dataset.n); bewaar(); teken(); };
+ACTIES.obSlaap = el => { S.inst.slaapDoel=Math.min(11,Math.max(5,S.inst.slaapDoel+Number(el.dataset.d)*.5)); bewaar(); teken(); };
+ACTIES.obKlaar = () => { S.inst.onboard=true; bewaar(); sluit(); };
+
+/* ---------- INSTELLINGEN en BACK-UP ---------- */
+SCHERMEN.instellingen = () => {
+  const i=S.inst, lb=i.laatsteBackup?(vanKey(i.laatsteBackup).getDate()+' '+MND[vanKey(i.laatsteBackup).getMonth()]):null;
+  return kop('Instellingen','Hier maak je het dorpje van jou.', STACK.length?'Terug':'')+
+   '<div class="vlak"><label class="veld" style="margin-top:0" for="in-naam">Jouw naam</label><input type="text" id="in-naam" data-change="instNaam" value="'+esc(i.naam)+'" maxlength="30" autocomplete="given-name">'+
+   '<label class="veld">Waterfles</label><div class="chips">'+[330,500,750,1000].map(n=>'<button class="chip" data-actie="obFles" data-n="'+n+'" aria-pressed="'+(i.fles===n)+'">'+n+' ml</button>').join('')+'</div>'+
+   '<label class="veld">Flesjes per dag</label>'+stapper('obWater', i.waterDoel)+
+   '<label class="veld">Stappendoel</label><div class="chips">'+[6000,8000,10000,12000].map(n=>'<button class="chip" data-actie="obStappen" data-n="'+n+'" aria-pressed="'+(i.stapDoel===n)+'">'+dnl(n)+'</button>').join('')+'</div>'+
+   '<label class="veld">Slaapdoel</label>'+stapper('obSlaap', nl(i.slaapDoel)+' uur')+
+   '<label class="veld">Sporten per week</label>'+stapper('instSport', i.sportDoel+'x')+'</div>'+
+   '<div class="vlak"><p class="mini-k">Back-up</p><p style="margin:0 0 12px;color:var(--navy);font-weight:600;font-size:14.5px">Alles staat op deze telefoon. Een back-up is een code die je ergens veilig bewaart.'+(lb?' Laatste back-up: '+lb+'.':' Je hebt nog geen back-up gemaakt.')+'</p><div class="rij"><button class="knop" data-actie="ga" data-id="backup">Back-up maken</button><button class="knop lijn" data-actie="ga" data-id="terugzet">Terugzetten</button></div></div>'+
+   '<div class="voet"><button class="tekstknop" data-actie="obOpnieuw">Uitleg van Winnie opnieuw</button></div><p class="klein">Wolkjesdorpje · '+APP_VERSIE+'</p>';
+};
+ACTIES.instNaam = el => { S.inst.naam=el.value.trim(); bewaar(); };
+ACTIES.instSport = el => { S.inst.sportDoel=Math.min(10,Math.max(1,S.inst.sportDoel+Number(el.dataset.d))); bewaar(); teken(); };
+ACTIES.obOpnieuw = () => { S.inst.onboard=false; P.ob={stap:1}; bewaar(); STACK.length=0; ga('welkom',null,false); };
+
+function backupTekst(){
+  const alles={app:'wolkjesdorpje', versie:2, gemaakt:new Date().toISOString(), S};
+  const bytes=new TextEncoder().encode(JSON.stringify(alles)); let bin=''; const stuk=8192; for(let i=0;i<bytes.length;i+=stuk) bin+=String.fromCharCode.apply(null,bytes.subarray(i,i+stuk));
+  return 'WOLKJESDORP1:'+btoa(bin);
+}
+function leesBackup(t){
+  t=(t||'').trim(); const m=t.match(/WOLKJESDORP1:\s*([A-Za-z0-9+\/=\s]+)/); if(m) t=m[1]; else throw new Error('geen code');
+  const bin=atob(t.replace(/\s+/g,'')); const json=JSON.parse(new TextDecoder().decode(Uint8Array.from(bin,c=>c.charCodeAt(0))));
+  if(json.app!=='wolkjesdorpje'||!json.S) throw new Error('geen dorp'); return json;
+}
+SCHERMEN.backup = () => { const t=backupTekst();
+  return kop('Je back-up','Kopieer de code en bewaar hem ergens veilig, bijvoorbeeld in je notities of in een mailtje aan jezelf. Wil je ook je foto\'s bewaren? Kies dan het bestand met foto\'s.',STACK.length?'Terug':'')+
+   '<div class="vlak"><textarea id="bk-tekst" rows="5" readonly style="font-size:12px;word-break:break-all">'+t+'</textarea><div class="melding" id="bk-hint" hidden>Kopiëren lukt hier niet automatisch. Houd je vinger op de code, kies Selecteer alles en daarna Kopieer.</div><div class="rij" style="margin-top:12px"><button class="knop" data-actie="bkKopieer">Kopieer</button><button class="knop lijn" data-actie="bkBestand">Bestand (zonder foto\'s)</button></div><div class="rij" style="margin-top:10px"><button class="knop lijn" data-actie="bkJson">Bestand mét foto\'s</button></div></div>'; };
+ACTIES.bkKopieer = async () => {
+  const ta=$('#bk-tekst'), t=ta.value; let ok=false; ta.removeAttribute('readonly'); ta.focus(); ta.select(); try{ ta.setSelectionRange(0,t.length); }catch(e){} try{ ok=document.execCommand('copy'); }catch(e){} try{ await navigator.clipboard.writeText(t); ok=true; }catch(e){} ta.setAttribute('readonly','');
+  if(ok){ S.inst.laatsteBackup=dkey(); bewaar(); toast('Gekopieerd! Plak hem nu ergens veilig. 💾'); $('#bk-hint').hidden=true; } else { $('#bk-hint').hidden=false; ta.focus(); ta.select(); }
+};
+ACTIES.bkBestand = () => { const a=document.createElement('a'); a.href=URL.createObjectURL(new Blob([$('#bk-tekst').value],{type:'text/plain'})); a.download='wolkjesdorpje-backup_'+dkey()+'.txt'; document.body.appendChild(a); a.click(); a.remove(); S.inst.laatsteBackup=dkey(); bewaar(); toast('Bestand bewaard 💾'); };
+ACTIES.bkJson = async () => {
+  S.inst.laatsteBackup=dkey(); bewaar(); let fotos={}; try{ fotos=await alleFotos(); }catch(e){}
+  const data=JSON.stringify({app:'wolkjesdorpje',versie:2,gemaakt:new Date().toISOString(),S,fotos});
+  const f=new File([data],'wolkjesdorpje-backup-met-fotos_'+dkey()+'.json',{type:'application/json'});
+  if(navigator.canShare&&navigator.canShare({files:[f]})){ try{ await navigator.share({files:[f]}); }catch(e){} }
+  else { const a=document.createElement('a'); a.href=URL.createObjectURL(f); a.download=f.name; document.body.appendChild(a); a.click(); a.remove(); }
+  toast('Back-up mét foto\'s bewaard 💾');
+};
+SCHERMEN.terugzet = () => kop('Back-up terugzetten','Let op: een Wolkjesdorpje-back-up vervangt wat er nu staat. Een back-up van Fitwolkje wordt er juist bij gevoegd, dan blijft je dorpje zoals het is.',STACK.length?'Terug':'')+
+  '<div class="vlak"><button class="knop lijn" data-actie="bkPlak" style="width:100%">Plak uit klembord</button><textarea id="bk-in" rows="5" placeholder="WOLKJESDORP1:... of FITWOLKJE1:..." style="font-size:12px;margin-top:12px"></textarea><p class="klein" style="margin-top:12px">Of kies je back-upbestand (.txt of .json):</p><input type="file" accept=".txt,.json,text/plain,application/json" data-change="bkFile" aria-label="Kies back-upbestand"><div class="melding waarsch" id="bk-fout" hidden></div><button class="knop groot-ok" data-actie="bkOk">Terugzetten</button></div>';
+ACTIES.bkPlak = async () => { try{ $('#bk-in').value = await navigator.clipboard.readText(); }catch(e){ $('#bk-in').focus(); toast('Houd je vinger in het vak en kies Plak.'); } };
+ACTIES.bkFile = async el => { const f=el.files[0]; if(f) $('#bk-in').value = await f.text(); };
+const FIT_IDX=[1000,3000,5000,7000,9000,10500];
+async function importFit(o){
+  const d=o.data, f=S.fit;
+  f.start=f.start||d.start||vandaag(); if(!f.metenStart) f.metenStart='2026-12-13';
+  Object.keys(d.dagen||{}).forEach(k=>{ const x=d.dagen[k];
+    f.dagen[k]={eten:x.eten||{},kleur:x.kleur||null,ziek:!!x.ziek,wandel:x.wandel||null,cal:x.cal||null,win:x.win||'',zondag:!!x.zondag};
+    const n=(x.water||[]).filter(Boolean).length; if(n) S.water[k]=Math.max(S.water[k]||0,n);
+    if(x.stappen!=null) S.stappen[k]=Math.max(S.stappen[k]||0,FIT_IDX[x.stappen]||0);
+    if(x.gewicht!=null) metUpsert(k,{kg:x.gewicht}); });
+  Object.keys(d.metingen||{}).forEach(k=>{ const m=d.metingen[k], v={}; if(m.borsten!=null) v.borst=m.borsten; if(m.heupen!=null) v.heup=m.heupen; ['taille','buik','been','arm'].forEach(i=>{ if(m[i]!=null) v[i]=m[i]; }); metUpsert(k,v); });
+  Object.keys(d.trainingen||{}).forEach(key=>{ const k=key.slice(0,10); (S.sport[k]=S.sport[k]||[]).push({id:uid(),soort:'Training',min:30}); });
+  (d.vast||[]).forEach(v=>{ if(!f.vast.some(x=>x.naam===v.naam&&x.moment===v.moment)) f.vast.push(v); });
+  (d.spiegel||[]).forEach(s=>{ if(!f.spiegel.some(x=>x.d===s.d&&x.t===s.t)) f.spiegel.push(s); });
+  (d.trofee||[]).forEach(s=>{ if(!f.trofee.some(x=>x.d===s.d&&x.t===s.t)) f.trofee.push(s); });
+  Object.assign(f.review,d.review||{}); Object.assign(f.fotoPunten,d.fotoPunten||{});
+  if(d.beloningen&&d.beloningen.length){ f.beloningen=d.beloningen.slice(); }
+  (d.gekocht||[]).forEach(a=>{ if(!f.gekocht.includes(a)) f.gekocht.push(a); }); (d.aan||[]).forEach(a=>{ if(!f.aan.includes(a)) f.aan.push(a); });
+  f.uitgegeven=d.uitgegeven||0; if(d.startgewicht!=null) f.startgewicht=d.startgewicht; if(d.profiel) f.profiel=d.profiel; f.doelGevierd=!!d.doelGevierd; if(d.spiegelVolgende) f.spiegelVolgende=d.spiegelVolgende;
+  if(d.droom && !f.dromen.some(x=>x.naam===d.droom.naam)) f.dromen.push(d.droom);
+  f.gevierd=kilos();
+  for(const [k,v] of Object.entries(o.fotos||{})) if(String(v).startsWith('data:image/')) await fotoDoe('readwrite', s=>s.put(v,k));
+  S.fit.profielLater=true; bewaar();
+}
+ACTIES.bkOk = async () => {
+  const txt=($('#bk-in').value||'').trim(), fout=$('#bk-fout');
+  const toon=t=>{ fout.hidden=false; fout.textContent=t; };
+  try{
+    if(txt.includes('WOLKJESDORP1:')){ const json=leesBackup(txt); zetDorp(json.S); }
+    else if(txt.startsWith('FITWOLKJE1:')){ const d=JSON.parse(decodeURIComponent(escape(atob(txt.slice(11).replace(/\s+/g,''))))); if(!d.dagen) throw 0; await importFit({data:d,fotos:{}}); }
+    else { const o=JSON.parse(txt);
+      if(o.app==='wolkjesdorpje'&&o.S){ zetDorp(o.S); for(const [k,v] of Object.entries(o.fotos||{})) if(String(v).startsWith('data:image/')) await fotoDoe('readwrite', s=>s.put(v,k)); }
+      else if(o.app==='fitwolkje'&&o.data&&o.data.dagen) await importFit(o);
+      else throw 0; }
+  }catch(e){ toon(txt.includes('WOLKJESDORP1')?'De code is niet helemaal compleet. Kopieer hem nog een keer, van begin tot eind.':'Dit is geen back-up van Wolkjesdorpje of Fitwolkje. Controleer of je de hele code hebt geplakt.'); return; }
+  STACK.length=0; sluit(); toast('Welkom terug'+(S.inst.naam?', '+S.inst.naam:'')+'! Het staat er weer. ☁️');
+};
+function zetDorp(nieuw){ S=Object.assign(JSON.parse(JSON.stringify(STANDAARD)), nieuw); S.inst=Object.assign({},STANDAARD.inst,nieuw.inst); S.fit=Object.assign(JSON.parse(JSON.stringify(STANDAARD.fit)),nieuw.fit||{}); bewaar(); }
+
+/* =====================================================================
+   FIT-REIS (Fitwolkje, nu een onderdeel van het Lijf-huisje)
+   ===================================================================== */
+const MATEN = [['borst','Borsten'],['taille','Taille'],['buik','Buik'],['heup','Heupen'],['been','Bovenbeen'],['arm','Bovenarm']];
+const POSES = [['voor','Voorkant'],['zij','Zijkant'],['achter','Achterkant']];
+const MOMENTEN_E = ['Ochtend','Middag','Avond','Tussendoor'];
+const FDAGEN = ['ma','di','wo','do','vr','za','zo'];
+const PT = {weeg:10, maaltijd:5, water:10, wandel:15, stappen:10, cal:5, win:10, vol:15, training:20, trainweek:25, meting:25, foto:25, spiegel:10, kilo:50};
+const FDOELEN = ['Meer energie','Sterker worden','Lekkerder in mijn kleren','Fitter meedoen thuis','Trots op mezelf','Beter in mijn vel'];
+const KLEURTJES = {groen:['Groen','#b1dfcd'], oranje:['Oranje','#f4b440'], rood:['Rood','#f2cdd7'], ziek:['Ziek','#bca8c3']};
+const BLAADJES = [['Training','🏋️‍♀️','#bca8c3'],['Wandelen','🚶‍♀️','#8fd0b6'],['Water','💧','#9d93cc'],['Calorieën','🍽️','#f4b440'],['Eiwit bij ontbijt','🥚','#e79db1'],['Fruit','🍎','#f2b8a0'],['Winmomentje','⭐','#f9d77e']];
+const kom = n => String(Math.round(n*10)/10).replace('.',',');
+const euro = n => '€'+String(Math.round(n*100)/100).replace('.',',');
+const mooi = (k,o) => vanKey(k).toLocaleDateString('nl-NL', o || {day:'numeric',month:'long'});
+const klok = () => { const d=new Date(); return z2(d.getHours())+':'+z2(d.getMinutes()); };
+const wkDagen = m => [0,1,2,3,4,5,6].map(i=>verschuif(m,i));
+const wkMa = k => dkey(maandag(vanKey(k)));
+const wdVan = k => (vanKey(k).getDay()+6)%7;
+const verschilDagen = (a,b) => Math.round((vanKey(a)-vanKey(b))/864e5);
+
+/* ---- data ---- */
+const fdag = k => (S.fit.dagen[k] = S.fit.dagen[k] || {eten:{}, kleur:null, ziek:false, wandel:null, cal:null, win:'', zondag:false});
+const fkijk = k => S.fit.dagen[k] || {eten:{}, kleur:null, ziek:false, wandel:null, cal:null, win:'', zondag:false};
+const metEntry = k => S.meten.find(x=>x.d===k);
+const gew = k => { const e=metEntry(k); return e && e.kg!=null ? e.kg : null; };
+const wandelGedaan = k => !!((S.wandel[k]||0)>0 || fkijk(k).wandel);
+const trainDag = k => (S.sport[k]||[]).filter(s=>s.soort!=='Wandelen');
+const maaltijdKlaar = m => !!(m && (m.wat || m.soort || m.e || m.f || m.v));
+const heeftFruit = d => Object.values(d.eten||{}).some(m=>m.f);
+const heeftMaten = e => MATEN.some(([id])=>e[id]!=null);
+function onderdelen(k){
+  const d=fkijk(k); if(d.ziek) return [];
+  if(d.kleur==='rood') return [!!(d.eten[0]&&d.eten[0].e), heeftFruit(d), !!d.win];
+  return [gew(k)!=null, maaltijdKlaar(d.eten[0]), maaltijdKlaar(d.eten[1]), maaltijdKlaar(d.eten[2]), (S.water[k]||0)>=S.inst.waterDoel, wandelGedaan(k), (S.stappen[k]||0)>0, !!d.cal, !!d.win];
+}
+function ietsGedaan(k){ const d=fkijk(k); return gew(k)!=null || Object.values(d.eten).some(maaltijdKlaar) || (S.water[k]||0)>0 || wandelGedaan(k) || (S.stappen[k]||0)>0 || !!d.cal || !!d.win || trainDag(k).length>0; }
+function dagPunten(k){
+  const d=fkijk(k); let n=0;
+  if(gew(k)!=null) n+=PT.weeg;
+  n += [0,1,2,3].filter(i=>maaltijdKlaar(d.eten[i])).length*PT.maaltijd + Math.min(PT.water, (S.water[k]||0)*5);
+  if(wandelGedaan(k)) n+=PT.wandel; if((S.stappen[k]||0)>0) n+=PT.stappen; if(d.cal) n+=PT.cal; if(d.win) n+=PT.win;
+  const o=onderdelen(k); if(o.length && o.every(Boolean)) n+=PT.vol;
+  return n;
+}
+function trainIn(m){ const uit=[]; wkDagen(m).forEach(k=>trainDag(k).forEach(s=>uit.push({k,id:s.id}))); return uit; }
+function trainWeken(){ const w={}; Object.keys(S.sport).forEach(k=>{ const n=trainDag(k).length; if(n) w[wkMa(k)]=(w[wkMa(k)]||0)+n; }); return Object.values(w).filter(n=>n>=3).length; }
+function trainTotaal(){ return Object.keys(S.sport).reduce((a,k)=>a+trainDag(k).length,0); }
+function kilos(){
+  const sg=S.fit.startgewicht; const w=S.meten.filter(x=>x.kg!=null).map(x=>x.kg);
+  if(sg==null || !w.length) return 0; return Math.max(0, Math.floor(sg-Math.min(...w)+1e-6));
+}
+function fitPunten(){
+  const f=S.fit; let n=Object.keys(f.dagen).concat(Object.keys(S.water),Object.keys(S.stappen)).filter((k,i,a)=>a.indexOf(k)===i).reduce((a,k)=>a+dagPunten(k),0);
+  n += S.meten.filter(heeftMaten).length*PT.meting + Object.keys(f.fotoPunten).length*PT.foto + trainTotaal()*PT.training + trainWeken()*PT.trainweek + f.spiegel.length*PT.spiegel + kilos()*PT.kilo;
+  return Math.max(0, n - f.uitgegeven);
+}
+function reeks(){
+  let k=vandaag(), n=0; if(!ietsGedaan(k) && !fkijk(k).ziek) k=verschuif(k,-1);
+  for(let i=0;i<2000;i++){ if(ietsGedaan(k)) n++; else if(!fkijk(k).ziek) break; k=verschuif(k,-1); }
+  return n;
+}
+const slot = (k,stap) => { const s=S.fit.metenStart; if(!s || k<s) return null; return verschuif(s, Math.floor(verschilDagen(k,s)/stap)*stap); };
+const volgende = (k,stap) => { const s=S.fit.metenStart; if(!s || k<s) return s||k; return verschuif(slot(k,stap),stap); };
+function meetNodig(){ const s=slot(vandaag(),14); return !!s && !S.meten.some(e=>heeftMaten(e)&&e.d>=s); }
+function fotoNodig(){ const s=slot(vandaag(),28); return !!s && !Object.keys(S.fit.fotoPunten).some(k=>k>=s); }
+function fitStart(){ const f=S.fit; if(!f.start){ f.start=vandaag(); f.spiegelVolgende=verschuif(f.start,3); if(!f.metenStart) f.metenStart=f.start; bewaar(); } }
+function droomCijfers(d){ const k=Math.min(kilos(),d.doelKilo), echt=Math.min(d.overgemaakt||0,k); return {k, verdiend:k*d.perKilo, totaal:d.doelKilo*d.perKilo, echt, pct:d.doelKilo?k/d.doelKilo:0}; }
+
+/* ---- Winnie, helemaal (met sportkastje) ---- */
+const ACC = {
+  schoenen:{naam:'Sportschoentjes', prijs:100, svg:'<g stroke="#15006b" stroke-width="18" stroke-linejoin="round"><path d="M640 1640h190q20 80 130 100v50H640z" fill="#f4b440"/><path d="M1100 1640h190q20 80 130 100v50h-320z" fill="#f4b440"/><path d="M640 1755h320M1100 1755h320" stroke="#fff" stroke-width="28"/></g>'},
+  bidon:{naam:'Bidon', prijs:80, svg:'<g stroke="#15006b" stroke-width="18" stroke-linejoin="round"><rect x="1700" y="1210" width="170" height="320" rx="55" fill="#bca8c3"/><rect x="1735" y="1135" width="100" height="75" rx="20" fill="#f4b440"/><path d="M1705 1330h160" stroke="#fff" stroke-width="34"/></g>'},
+  medaille:{naam:'Medaille', prijs:150, svg:'<g stroke="#15006b" stroke-width="16" stroke-linejoin="round"><path d="M850 1240l120 170 120-170h-80l-40 70-40-70z" fill="#f2cdd7"/><circle cx="970" cy="1470" r="90" fill="#f4b440"/><path d="M970 1420l17 35 38 5-28 27 7 38-34-18-34 18 7-38-28-27 38-5z" fill="#fff" stroke="none"/></g>'},
+  zonnebril:{naam:'Zonnebril', prijs:120, svg:'<g fill="#15006b" stroke="#f4b440" stroke-width="22"><rect x="685" y="915" width="230" height="150" rx="65"/><rect x="1030" y="915" width="230" height="150" rx="65"/><path d="M915 965q55-35 115 0" fill="none"/></g>'},
+  goudband:{naam:'Gouden zweetband', prijs:200, svg:''},
+  mauveband:{naam:'Lila zweetband', prijs:200, svg:''}
+};
+function winnieVol(o={}){
+  const id='wf'+(UID++), aan=o.aan||S.fit.aan, vul=o.vul||0, y=660+760*(1-vul);
+  const band=aan.includes('goudband')?'#f4b440':aan.includes('mauveband')?'#bca8c3':'#f2cdd7';
+  const ogen=o.slaap?'<path d="M740 990q50 40 100 0M1100 990q50 40 100 0" fill="none" stroke="#15006b" stroke-width="22" stroke-linecap="round"/>':'<ellipse cx="790" cy="985" rx="36" ry="46" fill="#15006b"/><ellipse cx="1150" cy="985" rx="36" ry="46" fill="#15006b"/><circle cx="802" cy="968" r="11" fill="#fff"/><circle cx="1162" cy="968" r="11" fill="#fff"/>';
+  const mond=o.slaap?'<ellipse cx="970" cy="1095" rx="22" ry="16" fill="#15006b"/>':'<path d="M905 1070q65 80 130 0z" fill="#15006b" stroke="#15006b" stroke-width="18" stroke-linejoin="round"/><path d="M940 1112q30 16 60 0" fill="#f2a7ba"/>';
+  return '<svg viewBox="60 180 1940 1660" style="'+(o.stijl||'width:100%')+';overflow:visible" role="img" aria-label="Winnie"><defs><clipPath id="'+id+'i"><path d="'+INNER+'"/></clipPath><clipPath id="'+id+'u"><path d="'+OUTER+'"/></clipPath></defs><g>'+
+   '<path d="'+INNER+'" fill="#fff"/><rect x="300" y="'+y+'" width="1500" height="'+(760*vul+40)+'" fill="'+(o.roze?'#f8e1e7':'#d7f7eb')+'" clip-path="url(#'+id+'i)"/>'+
+   '<path d="'+OUTER+' '+INNER+'" fill="'+(o.roze?'#f2cdd7':'#b1dfcd')+'" fill-rule="evenodd"/>'+
+   '<g clip-path="url(#'+id+'u)" fill="none"><path d="M0 900Q970 650 2000 890" stroke="#15006b" stroke-width="150"/><path d="M0 900Q970 650 2000 890" stroke="'+band+'" stroke-width="122"/></g>'+
+   '<circle cx="660" cy="1085" r="46" fill="#f2cdd7"/><circle cx="1245" cy="1065" r="42" fill="#f2cdd7"/>'+
+   '<g transform="translate(970 1030) scale(1.25) translate(-970 -1030)">'+ogen+mond+'</g>'+
+   aan.map(a=>(ACC[a]&&!(o.slaap&&a==='zonnebril'))?ACC[a].svg:'').join('')+'</g></svg>';
+}
+
+/* ---- feest en confetti ---- */
+function confetti(){ const c=['#f4b440','#f2cdd7','#b1dfcd','#bca8c3','#15006b']; for(let i=0;i<60;i++){ const e=document.createElement('i'); e.className='confetti'; e.style.left=Math.random()*100+'vw'; e.style.background=c[i%5]; e.style.animationDelay=(Math.random()*.6)+'s'; e.style.animationDuration=(1.8+Math.random()*1.4)+'s'; document.body.appendChild(e); setTimeout(()=>e.remove(),4200); } }
+function feest(titel, tekst){
+  confetti(); let el=$('#feestlaag'); if(!el){ el=document.createElement('div'); el.id='feestlaag'; el.className='feestlaag'; document.body.appendChild(el); }
+  UID=700; el.innerHTML='<div class="feestkaart">'+winnieVol({vul:1,stijl:'width:200px;display:block;margin:0 auto'})+'<h2 style="margin-top:6px">'+esc(titel)+'</h2><p style="margin:6px 0 16px;color:var(--zacht);font-weight:600">'+esc(tekst)+'</p><button class="knop" id="feestOk">Joepie!</button></div>';
+  el.hidden=false; $('#feestOk').onclick=()=>{ el.hidden=true; el.innerHTML=''; };
+}
+let FV=null;
+function fitFeest(){
+  const o=onderdelen(vandaag()), vol=o.length>0&&o.every(Boolean), d=fkijk(vandaag());
+  if(FV===false && vol) feest(d.kleur==='rood'?'Mini-dag gehaald!':'Alles gedaan!', d.kleur==='rood'?'Op een rode dag is dit ENORM. 15 punten extra.':'Winnie maakt een vreugdesprongetje. 15 punten extra.');
+  FV=vol;
+}
+function tekstWinnie(k){
+  const d=fkijk(k);
+  if(d.ziek) return 'Lekker uitzieken. Ik pas op je reeks, beloofd. 💗';
+  const eerder=Object.keys(S.fit.dagen).concat(Object.keys(S.water)).filter(x=>x<k&&ietsGedaan(x)).sort().pop();
+  if(!ietsGedaan(k) && eerder && verschilDagen(k,eerder)>=3) return 'Daar ben je weer! Wat fijn. Niks inhalen, gewoon vandaag. ☁️';
+  const o=onderdelen(k);
+  if(o.length && o.every(Boolean)) return 'Helemaal vol! Wat ben je goed bezig. ✨';
+  if(d.kleur==='rood') return 'Zachte dag. Drie kleine dingetjes zijn MEER dan genoeg. 💗';
+  if(ietsGedaan(k)) return 'Goed bezig! Stapje voor stapje. 😊';
+  return 'Hoi! Fijn dat je er bent. Eén tikje is al een begin.';
+}
+function dagKleurKl(k){ const d=fkijk(k); return d.ziek?'#bca8c3':d.kleur==='groen'?'#6bb48c':d.kleur==='oranje'?'#f4b440':d.kleur==='rood'?'#e58aa3':null; }
+function fitBadge(){
+  const k=vandaag(); const o=onderdelen(k), n=o.filter(Boolean).length, kl=dagKleurKl(k);
+  if(!S.fit.start && !ietsGedaan(k)) return '';
+  return (kl?'<i style="color:'+kl+';font-style:normal">●</i> ':'')+(fkijk(k).ziek?'ziek':n+'/'+o.length);
+}
+const pt = (n,klaar,extra='') => '<span class="pt'+(klaar?' klaar':'')+'">'+(klaar?'✓ ':'+')+n+extra+'</span>';
+const keuzes = (actie, opties, aan, n, extra='') => '<div class="keuzes" style="--n:'+n+'">'+opties.map((o,i)=>'<button class="keuze" data-actie="'+actie+'" data-i="'+i+'" '+extra+' aria-pressed="'+!!aan(i)+'">'+o+'</button>').join('')+'</div>';
+const fa = fn => (el,e) => { const r=fn(el,e); if(r===false) return; bewaar(); teken(); fitFeest(); };
+
+/* ---- Mijn dag: koppeling ---- */
+function blokAfvinken(bron){
+  const k=vandaag(); const b=blokkenVoor(k).find(x=>(Array.isArray(bron)?bron.includes(x.bron):x.bron===bron)&&!isKlaar(k,x.id));
+  if(b){ S.klaar[k]=S.klaar[k]||{}; S.klaar[k][b.id]=1; }
+}
+function bronSync(k,id,aan){
+  const b=blokkenVoor(k).find(x=>x.id===id); if(!b||!b.bron) return;
+  if(b.bron==='wandel'||b.bron==='loopband'){ const d=fdag(k); if(aan){ if(!wandelGedaan(k)){ d.wandel=b.bron==='loopband'?'loopband':'buiten'; d.viaBlok=id; } } else if(d.viaBlok===id){ d.wandel=null; delete d.viaBlok; } }
+  if(b.bron==='training'){ S.sport[k]=(S.sport[k]||[]).filter(s=>s.blokId!==id); if(aan) S.sport[k].push({id:uid(),soort:'Training',min:Math.max(10,Math.round((b.tot-b.van)*60)),blokId:id}); if(!S.sport[k].length) delete S.sport[k]; }
+}
+const _blokVink = ACTIES.blokVink;
+ACTIES.blokVink = (el,e) => {
+  const k=P.dag, id=el.dataset.id, was=isKlaar(k,id); _blokVink(el,e);
+  bronSync(k,id,!was); bewaar();
+  const b=blokkenVoor(k).find(x=>x.id===id);
+  if(!was && b && b.bron==='meet'){ P.fitTab='groei'; ga('fitMeten',null,true); return; }
+  if(!was && b && b.bron==='foto'){ P.fitTab='groei'; ga('fit',null,true); return; }
+  teken();
+};
+const BRONNEN = {wandel:['🌳 Wandelen buiten',1], loopband:['🏃‍♀️ Wandelen op de loopband',1], training:['💪 Training',2], meet:['📏 Meetmomentje',3], foto:['📸 Fotomomentje',4]};
+const _dagScherm = SCHERMEN.dag;
+SCHERMEN.dag = () => {
+  let h=_dagScherm(); const k=P.dag, d=fkijk(k), kl=dagKleurKl(k);
+  let hint='';
+  if(S.fit.start || kl){
+    hint='<div class="fitstrook" data-actie="ga" data-id="fit"><span class="bolletje" style="background:'+(kl||'#e3dcef')+'"></span><span class="tx">'+(d.ziek?'Fit-dag: ziek, lekker rusten':kl?'Fit-dag: '+KLEURTJES[d.kleur][0].toLowerCase()+(d.kleur==='rood'?'. Een mini-dag is genoeg: eiwit bij het ontbijt, fruit en een winmomentje.':''):'Fit-dag: nog geen kleur gekozen')+'</span><button class="chip" data-actie="fitPlanOpen" data-s="wandel">+ Fit plannen</button></div>';
+  } else hint='<div class="rij" style="margin:-6px 0 10px"><button class="chip" data-actie="fitPlanOpen" data-s="wandel">+ Wandeling of training plannen</button></div>';
+  return h.replace('</p>','</p>'+hint);
+};
+ACTIES.fitPlanOpen = el => {
+  const nu=new Date(); const u=Math.min(U1-1,Math.max(U0,nu.getHours()+1));
+  P.plan={soort:el.dataset.s||'wandel', dag:(HUIDIG&&HUIDIG.id==='dag')?P.dag:vandaag(), van:u, duur:.5, herhaal:'nooit'}; ga('fitPlan',null,true);
+};
+SCHERMEN.fitPlan = () => {
+  const p=P.plan, dagen=[0,1,2,3,4,5,6].map(i=>verschuif(vandaag(),i));
+  return kop('Plan in Mijn dag','Wat je hier plant, verschijnt als blokje in Mijn dag. Vink je het af, dan telt het ook in je fit-reis.','Terug')+
+   '<div class="vlak"><label class="veld" style="margin-top:0">Wat ga je doen?</label><div class="chips">'+Object.entries(BRONNEN).map(([id,[n]])=>'<button class="chip" data-actie="planSoort" data-s="'+id+'" aria-pressed="'+(p.soort===id)+'">'+n+'</button>').join('')+'</div>'+
+   '<label class="veld">Welke dag?</label><div class="chips">'+dagen.map(k=>'<button class="chip" data-actie="planDag" data-k="'+k+'" aria-pressed="'+(p.dag===k)+'">'+(k===vandaag()?'Vandaag':k===verschuif(vandaag(),1)?'Morgen':DN[wdVan(k)]+' '+vanKey(k).getDate())+'</button>').join('')+'</div>'+
+   '<label class="veld">Hoe laat?</label>'+stapper('planVan', uurTekst(p.van))+
+   '<label class="veld">Hoe lang?</label>'+stapper('planDuur', Math.round(p.duur*60)+' min','30 minuten per stap')+
+   '<label class="veld">Herhalen?</label><div class="chips"><button class="chip" data-actie="planHerhaal" data-h="nooit" aria-pressed="'+(p.herhaal==='nooit')+'">Alleen deze keer</button><button class="chip" data-actie="planHerhaal" data-h="week" aria-pressed="'+(p.herhaal==='week')+'">Elke week op deze dag</button></div>'+
+   '<button class="knop groot-ok" data-actie="planBewaar">Zet in Mijn dag</button></div>';
+};
+ACTIES.planSoort = el => { P.plan.soort=el.dataset.s; teken(); };
+ACTIES.planDag = el => { P.plan.dag=el.dataset.k; teken(); };
+ACTIES.planVan = el => { P.plan.van=Math.min(U1-.5,Math.max(U0,P.plan.van+Number(el.dataset.d)*.5)); teken(); };
+ACTIES.planDuur = el => { P.plan.duur=Math.min(4,Math.max(.5,P.plan.duur+Number(el.dataset.d)*.5)); teken(); };
+ACTIES.planHerhaal = el => { P.plan.herhaal=el.dataset.h; teken(); };
+ACTIES.planBewaar = () => {
+  const p=P.plan, nm=BRONNEN[p.soort][0]; const b={id:uid(),t:nm,van:p.van,tot:p.van+p.duur,kl:BRONNEN[p.soort][1],herhaal:p.herhaal,bron:p.soort};
+  if(p.herhaal==='nooit') (S.dag[p.dag]=S.dag[p.dag]||[]).push(b); else { b.vanaf=p.dag; b.wd=wdVan(p.dag); S.vast.push(b); }
+  bewaar(); P.dag=p.dag; P.gescrold=false; STACK.length=0; HUIDIG=null; ga('dag',null,false); toast('Staat in je dag ✨');
+};
+
+/* ---- foto's ---- */
+function fdb(){ return new Promise((ok,nee)=>{ const r=indexedDB.open('wolkjesdorpje-fotos',1); r.onupgradeneeded=()=>r.result.createObjectStore('f'); r.onsuccess=()=>ok(r.result); r.onerror=()=>nee(r.error); }); }
+async function fotoDoe(mode, fn){ const d=await fdb(); return new Promise((ok,nee)=>{ const t=d.transaction('f',mode); const uit=fn(t.objectStore('f')); t.oncomplete=()=>ok(uit.result); t.onerror=()=>nee(t.error); t.onabort=()=>nee(t.error); }); }
+async function alleFotos(){ const d=await fdb(); return new Promise((ok,nee)=>{ const uit={}; const c=d.transaction('f').objectStore('f').openCursor(); c.onsuccess=()=>{ const x=c.result; if(x){ uit[x.key]=x.value; x.continue(); } else ok(uit); }; c.onerror=()=>nee(c.error); }); }
+function verklein(file){ return new Promise((ok,nee)=>{ const url=URL.createObjectURL(file), img=new Image(); img.onload=()=>{ const s=Math.min(1,1200/Math.max(img.width,img.height)); const c=document.createElement('canvas'); c.width=Math.round(img.width*s); c.height=Math.round(img.height*s); c.getContext('2d').drawImage(img,0,0,c.width,c.height); URL.revokeObjectURL(url); ok(c.toDataURL('image/jpeg',.82)); }; img.onerror=nee; img.src=url; }); }
+let fotoDatum=null;
+async function galerij(){
+  const el=$('#galerij'); if(!el) return;
+  let f={}; try{ f=await alleFotos(); }catch(e){ el.innerHTML='<p class="klein">De foto-opslag lukt niet in deze browser.</p>'; return; }
+  if(!$('#galerij')) return;
+  const pose=P.fitPose||'voor', rechts=P.fitRechts;
+  const alle=[...new Set(Object.keys(f).map(k=>k.split('|')[0]))].sort();
+  const laatste=alle[alle.length-1], sl=slot(vandaag(),28);
+  const set=laatste && verschilDagen(vandaag(),laatste)<7 && (!sl||laatste>=sl) ? laatste : vandaag(); fotoDatum=set;
+  const metPose=alle.filter(d=>f[d+'|'+pose]);
+  const eerste=metPose[0], r=(rechts&&metPose.includes(rechts))?rechts:metPose[metPose.length-1];
+  el.innerHTML='<p class="klein" style="text-align:left">Foto\'s toevoegen voor '+mooi(set)+'</p><div class="keuzes" style="--n:3">'+POSES.map(([id,n])=>'<label class="keuze wissel" '+(f[set+'|'+id]?'style="background:#d7f7eb;border-color:var(--navy)"':'')+'>'+(f[set+'|'+id]?'✅ ':'+ ')+n+'<input type="file" accept="image/*" data-change="fitFoto" data-pose="'+id+'" aria-label="Foto '+n+'"></label>').join('')+'</div>'+
+   '<p class="mini-k" style="margin-top:14px">Start naast nu</p><div class="keuzes" style="--n:3">'+POSES.map(([id,n])=>'<button class="keuze" data-actie="fitPose" data-i="'+id+'" aria-pressed="'+(pose===id)+'">'+n+'</button>').join('')+'</div>'+
+   '<div class="fotos"><div>'+(eerste?'<img src="'+f[eerste+'|'+pose]+'" alt="Startfoto"><span class="klein">Start · '+mooi(eerste)+'</span>':'<div class="leeg fotoleeg">Hier komt je startfoto</div>')+'</div><div>'+(r&&r!==eerste?'<img src="'+f[r+'|'+pose]+'" alt="Foto van nu"><span class="klein">'+mooi(r)+'</span>':'<div class="leeg fotoleeg">Hier komt je volgende foto</div>')+'</div></div>'+
+   (metPose.length>2?'<label class="veld">Rechts laten zien</label><select data-change="fitRechts">'+metPose.slice(1).map(d=>'<option value="'+d+'" '+(d===r?'selected':'')+'>'+mooi(d,{day:'numeric',month:'long',year:'numeric'})+'</option>').join('')+'</select>':'')+
+   (f[set+'|'+pose]?'<button class="tekstknop" data-actie="fitFotoWeg">Foto '+POSES.find(p=>p[0]===pose)[1].toLowerCase()+' van '+mooi(set)+' verwijderen</button>':'');
+}
+ACTIES.fitPose = el => { P.fitPose=el.dataset.i; galerij(); };
+ACTIES.fitRechts = el => { P.fitRechts=el.value; galerij(); };
+ACTIES.fitFoto = async el => {
+  const f=el.files&&el.files[0]; if(!f) return;
+  try{ const url=await verklein(f); await fotoDoe('readwrite', s=>s.put(url, fotoDatum+'|'+el.dataset.pose)); P.fitPose=el.dataset.pose; const eerste=!S.fit.fotoPunten[fotoDatum]; S.fit.fotoPunten[fotoDatum]=true; bewaar(); await galerij(); if(eerste) feest('Foto bewaard!','Wat dapper en leuk. 25 punten.'); }
+  catch(err){ toast('Deze foto lukt niet. Probeer een andere.'); }
+};
+ACTIES.fitFotoWeg = () => { P.fitFotoWis=true; teken(); };
+ACTIES.fitFotoWegJa = async () => { P.fitFotoWis=false; const pose=P.fitPose||'voor'; try{ await fotoDoe('readwrite', s=>s.delete(fotoDatum+'|'+pose)); const f=await alleFotos(); if(!Object.keys(f).some(k=>k.startsWith(fotoDatum+'|'))){ delete S.fit.fotoPunten[fotoDatum]; bewaar(); } }catch(e){} teken(); };
+ACTIES.fitFotoWegNee = () => { P.fitFotoWis=false; teken(); };
+
+/* ---- weekbloem ---- */
+function weekCijfers(m){
+  const ks=wkDagen(m), ziek=ks.filter(k=>fkijk(k).ziek).length, doel=Math.min(5,7-ziek);
+  const tel=f=>ks.reduce((a,k)=>a+Number(f(k)),0);
+  const waarden=[trainIn(m).length, tel(k=>wandelGedaan(k)), tel(k=>(S.water[k]||0)>=S.inst.waterDoel), tel(k=>{const c=fkijk(k).cal; return c==='ja'?1:c==='bijna'?.5:0;}), tel(k=>!!(fkijk(k).eten[0]&&fkijk(k).eten[0].e)), tel(k=>heeftFruit(fkijk(k))), tel(k=>!!fkijk(k).win)];
+  return waarden.map((v,i)=>{ const van=i===0?3:doel; return {v,van,deel:van?Math.min(1,v/van):0}; });
+}
+function bloem(m, groot){
+  const c=weekCijfers(m), alles=c.every(x=>x.deel>=1), id='bl'+(UID++);
+  const blad='M0 -18C-34 -40 -34 -100 0 -104C34 -100 34 -40 0 -18Z';
+  return '<svg viewBox="-135 -135 270 270" style="width:100%" role="img" aria-label="Weekbloem">'+c.map((x,i)=>{ const [,e,kl]=BLAADJES[i], hoek=i*360/7, r=x.deel?34+70*x.deel:0;
+    return '<g transform="rotate('+hoek+')"><clipPath id="'+id+'-'+i+'"><path d="'+blad+'"/></clipPath><path d="'+blad+'" fill="#fff"/><circle r="'+r+'" fill="'+kl+'" clip-path="url(#'+id+'-'+i+')"/><path d="'+blad+'" fill="none" stroke="'+kl+'" stroke-width="'+(groot?3:6)+'"/>'+(groot?'<text transform="translate(0 -120) rotate('+(-hoek)+')" font-size="19" text-anchor="middle" dominant-baseline="central">'+e+'</text>':'')+'</g>'; }).join('')+
+   '<circle r="34" fill="'+(alles?'#ffe7ae':'#d7f7eb')+'" stroke="#b1dfcd" stroke-width="5"/><g transform="scale(.084) translate(-950 -1045)"><circle cx="660" cy="1085" r="52" fill="#f2cdd7"/><circle cx="1245" cy="1065" r="48" fill="#f2cdd7"/><g transform="translate(970 1030) scale(1.25) translate(-970 -1030)"><ellipse cx="790" cy="985" rx="36" ry="46" fill="#15006b"/><ellipse cx="1150" cy="985" rx="36" ry="46" fill="#15006b"/><circle cx="802" cy="968" r="12" fill="#fff"/><circle cx="1162" cy="968" r="12" fill="#fff"/><path d="M905 1070q65 80 130 0z" fill="#15006b" stroke="#15006b" stroke-width="18" stroke-linejoin="round"/><path d="M940 1112q30 16 60 0" fill="#f2a7ba"/></g></g></svg>';
+}
+const weekNaam = m => m===wkMa(vandaag()) ? 'Deze week' : mooi(m,{day:'numeric',month:'short'})+' t/m '+mooi(verschuif(m,6),{day:'numeric',month:'short'});
+function weekDetail(m){
+  const c=weekCijfers(m), sterk=BLAADJES.filter((_,i)=>c[i].deel>=1).map(b=>b[0].toLowerCase());
+  return '<div style="max-width:270px;width:100%;margin:0 auto">'+bloem(m,true)+'</div>'+(sterk.length?'<p style="text-align:center;font-weight:700;color:var(--navy)">✨ Vol: '+sterk.join(', ')+'</p>':'')+
+   '<ul class="lijst">'+BLAADJES.map(([n,e,kl],i)=>'<li><span class="stip" style="background:'+kl+'"></span><span class="tx">'+e+' '+n+'</span><b style="color:var(--navy)">'+(c[i].v>c[i].van?kom(c[i].v)+(i?' dagen':' keer'):kom(c[i].v)+' van '+c[i].van)+(c[i].deel>=1?' ✓':'')+'</b></li>').join('')+'</ul>';
+}
+function weektuin(){
+  const bronnen=[S.fit.start,...Object.keys(S.fit.dagen),...Object.keys(S.sport),...Object.keys(S.water)].filter(Boolean).sort();
+  const begin=bronnen.length?wkMa(bronnen[0]):vandaag(); const weken=[];
+  for(let m=verschuif(wkMa(vandaag()),-7); m>=begin && weken.length<52; m=verschuif(m,-7)) weken.push(m);
+  return weken.length?'<div class="tuin">'+weken.map(m=>'<button data-actie="ga" data-id="fitWeek" data-p=\'"'+m+'"\'>'+bloem(m)+'<small>'+mooi(m,{day:'numeric',month:'short'})+'</small></button>').join('')+'</div><p class="klein">Tik op een bloem om die week terug te kijken.</p>':'<p class="klein">Na deze week verschijnt hier je eerste bloem in het tuintje.</p>';
+}
+SCHERMEN.fitWeek = m => kop(weekNaam(m),'','Terug')+'<div class="vlak">'+weekDetail(m)+'</div>';
+
+/* ---- droompotjes ---- */
+const VORMEN = {
+  fles:{naam:'Flesje', top:36, vorm:t=>'<rect x="22" y="36" width="76" height="110" rx="18" '+t+'/>', deco:'<rect x="48" y="6" width="24" height="16" rx="4" fill="#f4b440" stroke="#15006b" stroke-width="3"/><rect x="52" y="22" width="16" height="14" fill="#bca8c3" stroke="#15006b" stroke-width="3"/>'},
+  tas:{naam:'Shoppingtas', top:56, vorm:t=>'<rect x="22" y="56" width="76" height="90" rx="12" '+t+'/>', deco:'<path d="M44 58V46a16 16 0 0 1 32 0v12" fill="none" stroke="#15006b" stroke-width="4" stroke-linecap="round"/>'},
+  cadeau:{naam:'Cadeau', top:56, vorm:t=>'<rect x="18" y="56" width="84" height="90" rx="10" '+t+'/>', deco:'<path d="M60 56v90M18 82h84" stroke="#f4b440" stroke-width="9"/><path d="M60 56c-8-26-30-18-22-8 4 5 14 6 22 8zM60 56c8-26 30-18 22-8-4 5-14 6-22 8z" fill="#f4b440" stroke="#15006b" stroke-width="3"/>'},
+  hart:{naam:'Hartje', top:54, vorm:t=>'<path d="M60 148C20 118 14 84 28 66c12-14 28-10 32 4 4-14 20-18 32-4 14 18 8 52-32 82z" '+t+'/>', deco:''}
+};
+function flesje(pct, soort){
+  const v=VORMEN[soort]||VORMEN.fles, y=148-(148-v.top)*pct, id='fl'+(UID++);
+  return '<svg viewBox="0 0 120 170" style="width:120px;display:block;margin:0 auto" role="img" aria-label="Je droompotje vult zich"><defs><clipPath id="'+id+'">'+v.vorm('')+'</clipPath></defs>'+v.vorm('fill="#fff"')+'<rect x="10" y="'+y+'" width="100" height="130" fill="#f2cdd7" clip-path="url(#'+id+')"/>'+v.vorm('fill="none" stroke="#15006b" stroke-width="4"')+v.deco+'<text x="60" y="165" text-anchor="middle" font-size="13" fill="#15006b" font-weight="700">'+Math.round(pct*100)+'%</text></svg>';
+}
+function droomKaart(d,i){
+  const c=droomCijfers(d), klaar=c.k>=d.doelKilo;
+  return '<div class="vlak"><h3 class="fh">'+esc(d.naam)+'</h3>'+flesje(c.pct,d.vorm)+
+   '<div class="stats"><div><b>'+euro(c.verdiend)+'</b><span class="klein">verdiend</span></div><div><b>'+euro(c.totaal)+'</b><span class="klein">doel</span></div></div>'+
+   '<p class="klein">'+(klaar?'Gehaald! Je droom mag het huis in. 🎉':'Nog '+(d.doelKilo-c.k)+' kilo te gaan, '+euro(d.perKilo)+' per kilo.')+'</p>'+
+   '<div class="item"><span><b>Echt in je potje gezet</b><br><span class="klein" style="text-align:left">'+euro(c.echt*d.perKilo)+' van '+euro(c.verdiend)+'</span></span><span class="rij" style="flex-wrap:nowrap"><button class="chip" data-actie="fitDroomMin" data-i="'+i+'">−</button><button class="knop lijn" data-actie="fitDroomPlus" data-i="'+i+'" '+(c.echt>=c.k?'disabled style="opacity:.4"':'')+'>+ '+euro(d.perKilo)+'</button></span></div>'+
+   '<div class="voet" style="margin-top:6px"><button class="tekstknop" data-actie="fitDroomOpen" data-i="'+i+'">Aanpassen</button></div></div>';
+}
+ACTIES.fitDroomPlus = fa(el => { const d=S.fit.dromen[+el.dataset.i], c=droomCijfers(d); if(c.echt<c.k) d.overgemaakt=c.echt+1; });
+ACTIES.fitDroomMin = fa(el => { const d=S.fit.dromen[+el.dataset.i]; if(d.overgemaakt>0) d.overgemaakt--; });
+ACTIES.fitDroomOpen = el => { const i=el.dataset.i; const d=i===''||i==null?null:S.fit.dromen[+i]; P.fitDr={i:d?+i:-1, vorm:d?d.vorm:'fles'}; ga('fitDroom',null,true); };
+SCHERMEN.fitDroom = () => {
+  const x=P.fitDr, d=x.i>=0?S.fit.dromen[x.i]:{};
+  const doelStd=(S.fit.startgewicht!=null && S.fit.profiel && S.fit.profiel.streef!=null && S.fit.startgewicht>S.fit.profiel.streef)?Math.floor(S.fit.startgewicht-S.fit.profiel.streef):'';
+  return kop(x.i>=0?'Droompotje aanpassen':'Nieuw droompotje','Spaar voor iets moois: bij elke hele kilo die eraf gaat, gaat er een bedrag in je potje.','Terug')+
+   '<div class="vlak"><label class="veld" style="margin-top:0" for="dr-naam">Waar spaar je voor?</label><input type="text" id="dr-naam" value="'+esc(d.naam||'')+'" placeholder="Mijn droomluchtje" maxlength="40">'+
+   '<label class="veld" for="dr-euro">Bedrag per kilo in euro</label><input type="text" inputmode="decimal" id="dr-euro" value="'+(d.perKilo!=null?kom(d.perKilo):'')+'" placeholder="20">'+
+   '<label class="veld" for="dr-kilo">Hoeveel kilo wil je afvallen?</label><input type="text" inputmode="numeric" id="dr-kilo" value="'+(d.doelKilo||doelStd)+'" placeholder="20">'+
+   '<label class="veld">Welk plaatje vult zich?</label><div class="chips">'+Object.entries(VORMEN).map(([id,v])=>'<button class="chip" data-actie="fitDroomVorm" data-v="'+id+'" aria-pressed="'+(x.vorm===id)+'">'+v.naam+'</button>').join('')+'</div>'+
+   '<button class="knop groot-ok" data-actie="fitDroomBewaar">Bewaar</button>'+(x.i>=0?'<div class="voet"><button class="tekstknop" data-actie="fitDroomWeg">Droompotje weghalen</button></div>':'')+'</div>';
+};
+ACTIES.fitDroomVorm = el => { P.fitDr.naam=$('#dr-naam').value; P.fitDr.e=$('#dr-euro').value; P.fitDr.k=$('#dr-kilo').value; P.fitDr.vorm=el.dataset.v; const v=el.dataset.v; document.querySelectorAll('[data-actie=fitDroomVorm]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===v)); };
+ACTIES.fitDroomBewaar = () => {
+  const naam=$('#dr-naam').value.trim(), e=getal($('#dr-euro').value), kg=Math.round(getal($('#dr-kilo').value)||0);
+  if(!naam||!e||e<=0||kg<1){ toast('Vul een naam, een bedrag per kilo en het aantal kilo in.'); return; }
+  const x=P.fitDr, oud=x.i>=0?S.fit.dromen[x.i]:null; const nieuw={naam,perKilo:e,doelKilo:kg,vorm:x.vorm,overgemaakt:oud?oud.overgemaakt||0:0};
+  if(oud) S.fit.dromen[x.i]=nieuw; else S.fit.dromen.push(nieuw); bewaar(); terug();
+};
+ACTIES.fitDroomWeg = () => { S.fit.dromen.splice(P.fitDr.i,1); bewaar(); terug(); };
+
+/* ---- profiel (start, streef, waarom, steunbriefje) ---- */
+function fitWLees(){ const W=P.fitW; if(!W||!$('#w-start')) return; W.start=$('#w-start').value; W.streef=$('#w-streef').value; W.eigen=$('#w-eigen').value; W.waarom=$('#w-waarom').value; W.steun=$('#w-steun').value; }
+ACTIES.fitProfielOpen = () => { const p=S.fit.profiel||{}; P.fitW={start:S.fit.startgewicht!=null?kom(S.fit.startgewicht):'', streef:p.streef!=null?kom(p.streef):'', doelen:[...(p.doelen||[])], eigen:p.eigen||'', waarom:p.waarom||'', steun:p.steun||''}; ga('fitProfiel',null,true); };
+SCHERMEN.fitProfiel = () => {
+  const W=P.fitW;
+  return kop('Mijn profiel','Alleen voor jou. Weet je het nog niet? Laat gerust leeg of kom er later op terug.','Terug')+
+   '<div class="vlak"><p class="mini-k">Waar sta je en waar wil je heen?</p><div style="display:flex;gap:10px"><div style="flex:1"><label class="veld" style="margin-top:0" for="w-start">Startgewicht (kg)</label><input type="text" inputmode="decimal" id="w-start" value="'+esc(W.start)+'"></div><div style="flex:1"><label class="veld" style="margin-top:0" for="w-streef">Streefgewicht (kg)</label><input type="text" inputmode="decimal" id="w-streef" value="'+esc(W.streef)+'"></div></div></div>'+
+   '<div class="vlak"><p class="mini-k">Wat wil je voelen of kunnen?</p><div class="chips">'+FDOELEN.map((d,i)=>'<button class="chip" data-actie="fitWDoel" data-i="'+i+'" aria-pressed="'+W.doelen.includes(d)+'">'+d+'</button>').join('')+'</div><label class="veld" for="w-eigen">Of in je eigen woorden</label><input type="text" id="w-eigen" value="'+esc(W.eigen)+'" placeholder="Zonder puffen de trap op"></div>'+
+   '<div class="vlak"><p class="mini-k">Waarom wil je dit?</p><textarea id="w-waarom" rows="3" placeholder="Omdat ik...">'+esc(W.waarom)+'</textarea></div>'+
+   '<div class="vlak"><p class="mini-k">Een briefje voor een lastige dag</p><textarea id="w-steun" rows="3" placeholder="Hé, één klein dingetje is genoeg...">'+esc(W.steun)+'</textarea><p class="klein">Dit laat ik je zien op een rode dag.</p></div>'+
+   '<button class="knop groot-ok" data-actie="fitWBewaar">Bewaar</button>';
+};
+ACTIES.fitWDoel = el => { fitWLees(); const d=FDOELEN[+el.dataset.i], W=P.fitW; W.doelen=W.doelen.includes(d)?W.doelen.filter(x=>x!==d):[...W.doelen,d]; teken(); };
+ACTIES.fitWBewaar = () => {
+  fitWLees(); const W=P.fitW, ok=w=>w!=null&&w>30&&w<300;
+  const start=getal(W.start), streef=getal(W.streef);
+  if((W.start.trim()&&!ok(start))||(W.streef.trim()&&!ok(streef))){ toast('Kijk even naar je gewicht, dat getal lijkt niet te kloppen.'); return; }
+  const oud=S.fit.profiel||{}, eerste=!oud.ingevuld;
+  if(start!==S.fit.startgewicht && (start!=null||true)){ S.fit.startgewicht=start; S.fit.gevierd=kilos(); }
+  S.fit.profiel={streef,doelen:W.doelen,eigen:W.eigen.trim(),waarom:W.waarom.trim(),steun:W.steun.trim(),ingevuld:true,sinds:oud.sinds||vandaag()};
+  if(oud.streef!==streef) S.fit.doelGevierd=false; fitStart(); bewaar(); terug(); if(eerste) feest('Jouw profiel staat!','Je vindt het altijd terug bij Meer. We doen dit samen, stapje voor stapje.');
+};
+function profielKaart(){
+  const p=S.fit.profiel||{}, start=S.fit.startgewicht, streef=p.streef, laatste=S.meten.filter(x=>x.kg!=null).slice(-1)[0], nuKg=laatste?laatste.kg:start;
+  const wil=[...(p.doelen||[]),p.eigen].filter(Boolean);
+  const pct=start!=null&&streef!=null&&start>streef&&nuKg!=null?Math.max(0,Math.min(100,Math.round((start-nuKg)/(start-streef)*100))):null;
+  const regel=(k,t)=>t?'<div style="margin-top:10px"><p class="mini-k">'+k+'</p><p style="margin:0;white-space:pre-wrap;color:var(--navy);font-weight:600">'+esc(t)+'</p></div>':'';
+  const getallen=[['Start',start],['Nu',nuKg],['Streef',streef]].filter(x=>x[1]!=null);
+  return '<h3 class="fh">Mijn waarom</h3>'+(getallen.length?'<div class="stats" style="grid-template-columns:repeat('+getallen.length+',1fr)">'+getallen.map(([n,v])=>'<div><b>'+kom(v)+'</b><span class="klein">'+n+'</span></div>').join('')+'</div>':'')+(pct!=null?'<div class="balk"><i style="width:'+pct+'%"></i></div>':'')+
+   regel('Dit wil ik',wil.join(' · '))+regel('Omdat',p.waarom)+regel('Voor een lastige dag',p.steun)+
+   (!wil.length&&!p.waarom&&!p.steun&&!getallen.length?'<p class="leeg">Nog leeg. Vul het in wanneer jij er zin in hebt.</p>':'')+
+   '<div class="voet" style="margin-top:8px"><button class="tekstknop" data-actie="fitProfielOpen">Bekijken en aanpassen</button></div>';
+}
+
+/* ---- meten ---- */
+SCHERMEN.fitMeten = () => {
+  const vd=metEntry(vandaag())||{}, vorige=S.meten.filter(heeftMaten).slice(-1)[0]||{};
+  return kop('Meetmomentje','Helemaal rondom, in centimeters. Overslaan mag.','Terug')+'<div class="vlak">'+MATEN.map(([id,n],i)=>'<label class="veld" style="margin-top:'+(i?14:0)+'px" for="mt-'+id+'">'+n+'</label><input type="text" inputmode="decimal" id="mt-'+id+'" value="'+(vd[id]!=null?kom(vd[id]):'')+'" placeholder="'+(vorige[id]!=null?'vorige keer '+kom(vorige[id]):'cm')+'">').join('')+'<button class="knop groot-ok" data-actie="fitMeetBewaar">Bewaar</button></div>';
+};
+ACTIES.fitMeetBewaar = () => {
+  const m={}; MATEN.forEach(([id])=>{ const v=getal($('#mt-'+id).value); if(v!=null) m[id]=v; });
+  if(!Object.keys(m).length){ terug(); return; }
+  metUpsert(vandaag(), m); blokAfvinken('meet'); fitStart(); bewaar(); terug(); feest('Gemeten!','Je was er weer voor jezelf. 25 punten.');
+};
+function metUpsert(k, vel){ let e=metEntry(k); if(!e){ e={id:uid(),d:k}; S.meten.push(e); S.meten.sort((a,b)=>a.d<b.d?-1:1); } Object.assign(e,vel); return e; }
+function weeglijn(){
+  const w=S.meten.filter(x=>x.kg!=null).slice(-90);
+  if(w.length<2) return '<p class="klein">Na twee weegmomentjes verschijnt hier je lijntje.</p>';
+  const gem=w.map(e=>{ const r=w.filter(x=>verschilDagen(e.d,x.d)>=0&&verschilDagen(e.d,x.d)<7).map(x=>x.kg); return r.reduce((a,b)=>a+b)/r.length; });
+  const lo=Math.floor(Math.min(...w.map(x=>x.kg))-.5), hi=Math.ceil(Math.max(...w.map(x=>x.kg))+.5), span=verschilDagen(w[w.length-1].d,w[0].d)||1;
+  const x=k=>34+verschilDagen(k,w[0].d)/span*280, y=v=>10+(hi-v)/(hi-lo)*130;
+  return '<svg viewBox="0 0 320 170" style="width:100%" role="img" aria-label="Grafiek van je gewicht"><g font-size="10" fill="#66627c"><text x="0" y="14">'+hi+'</text><text x="0" y="143">'+lo+'</text><text x="34" y="164">'+mooi(w[0].d)+'</text><text x="314" y="164" text-anchor="end">'+mooi(w[w.length-1].d)+'</text></g><path d="M34 10H314M34 140H314" stroke="#ece8f4"/>'+w.map(e=>'<circle cx="'+x(e.d)+'" cy="'+y(e.kg)+'" r="3" fill="#bca8c3"/>').join('')+'<polyline points="'+w.map((e,i)=>x(e.d)+','+y(gem[i])).join(' ')+'" fill="none" stroke="#15006b" stroke-width="3" stroke-linejoin="round"/></svg><p class="klein">Stipjes zijn je dagen, de lijn is je weekgemiddelde.</p>';
+}
+
+/* =====================================================================
+   SCHERMEN van de Fit-reis
+   ===================================================================== */
+P.fitTab='vandaag'; P.fitOpen=null; P.fitNieuw={moment:0,dagen:[],soort:'lijf',e:false,f:false,v:false,naam:''};
+const FTABS=[['vandaag','Vandaag'],['eten','Eten'],['bewegen','Bewegen'],['groei','Groei'],['meer','Meer']];
+function fitKop(){
+  const k=vandaag(), d=fkijk(k), o=onderdelen(k), n=o.filter(Boolean).length;
+  return '<div class="vlak fitkop"><div class="fitwolk">'+winnieVol({vul:o.length?n/o.length:0, slaap:!!d.ziek, roze:d.ziek||d.kleur==='rood', stijl:'width:100%'})+'</div><div class="fitpraat"><p class="ballonnetje">'+tekstWinnie(k)+'</p></div>'+
+   '<div class="stats"><div><b>'+(d.ziek?'💤':n+'/'+o.length)+'</b><span class="klein">vandaag</span></div><div><b>'+reeks()+'</b><span class="klein">dagen op rij</span></div><button data-actie="fitTab" data-t="meer"><b>'+fitPunten()+'</b><span class="klein">punten</span></button></div></div>';
+}
+SCHERMEN.fit = () => {
+  fitStart(); UID=900;
+  const tabs='<div class="seg s5" role="tablist">'+FTABS.map(([i,n])=>'<button data-actie="fitTab" data-t="'+i+'" aria-pressed="'+(P.fitTab===i)+'">'+n+'</button>').join('')+'</div>';
+  return kop('Mijn fit-reis','Eén klein tikje is al een begin.','Lijf')+fitKop()+tabs+({vandaag:fitVandaag,eten:fitEten,bewegen:fitBewegen,groei:fitGroei,meer:fitMeer}[P.fitTab])();
+};
+NA.fit = () => { if(P.fitTab==='groei') galerij(); if(FV===null){ const o=onderdelen(vandaag()); FV=o.length>0&&o.every(Boolean); } };
+ACTIES.fitTab = el => { P.fitTab=el.dataset.t; P.fitOpen=null; teken(0); };
+
+/* --- Vandaag --- */
+function maaltijdSub(i,d){
+  const m=d.eten[i], v=S.fit.vast.find(x=>x.moment===i && x.dagen.includes(wdVan(vandaag())));
+  if(maaltijdKlaar(m)) return (m.tijd?m.tijd+' · ':'')+(m.wat||'Ingevuld');
+  return v?v.naam+' (vaste kost)':'Nog niks ingevuld';
+}
+function fitVandaag(){
+  const k=vandaag(), d=fkijk(k), o=onderdelen(k), w=S.water[k]||0, wd=S.inst.waterDoel, st=S.stappen[k]||0;
+  let h='';
+  if(!(S.fit.profiel&&S.fit.profiel.ingevuld) && !S.fit.profielLater) h+='<div class="vlak" style="background:linear-gradient(#fff6f8,#fde3ea)"><h3 class="fh">Zullen we even kennismaken?</h3><p class="klein" style="text-align:left">Vier kleine vraagjes: waar sta je, wat wil je voelen, je waarom en een briefje voor een lastige dag. Alles mag je overslaan.</p><div class="rij" style="margin-top:10px"><button class="knop" data-actie="fitProfielOpen">Ja, gezellig</button><button class="tekstknop" data-actie="fitProfielLater">Nu even niet</button></div></div>';
+  h+='<div class="vlak"><h3 class="fh">Hoe is je energie?</h3>'+'<div class="keuzes" style="--n:4">'+Object.entries(KLEURTJES).map(([id,[n,c]])=>'<button class="keuze" data-actie="fitKleur" data-i="'+id+'" aria-pressed="'+(id==='ziek'?!!d.ziek:(!d.ziek&&d.kleur===id))+'"><span class="bol" style="background:'+c+'"></span>'+n+'</button>').join('')+'</div></div>';
+  if(d.kleur==='rood'&&!d.ziek) h+='<div class="vlak" style="background:#fff0f3"><h3 class="fh">Je mini-dag</h3>'+['Eiwit bij je ontbijt','Een stuk fruit','1 winmomentje'].map((t,i)=>'<p class="mini">'+(o[i]?'✅':'⚪')+' '+t+'</p>').join('')+'<p class="klein" style="text-align:left">De rest hoeft niet. Wandelen mag als bonus.</p>'+(S.fit.profiel&&S.fit.profiel.steun?'<p style="font-weight:700;color:var(--navy);white-space:pre-wrap">💌 Van jezelf: '+esc(S.fit.profiel.steun)+'</p>':'')+'</div>';
+  const mn=meetNodig(), fn=fotoNodig();
+  if((mn||fn)&&!d.ziek) h+='<div class="vlak" style="background:#fff8ea"><h3 class="fh">'+(mn&&fn?'Meet- en fotodag!':mn?'Meetmomentje!':'Fotomomentje!')+'</h3><p class="klein" style="text-align:left">Komt het nu niet uit? Dit kaartje wacht gezellig op je.</p><div class="rij" style="justify-content:flex-start;margin-top:8px">'+(mn?'<button class="knop" data-actie="ga" data-id="fitMeten">Meten</button>':'')+(fn?'<button class="knop" data-actie="fitNaarFoto">Foto</button>':'')+'<button class="chip" data-actie="fitPlanOpen" data-s="'+(mn?'meet':'foto')+'">Plan in Mijn dag</button></div></div>';
+  if(wdVan(k)===6 && !d.ziek && !d.zondag) h+='<div class="vlak"><h3 class="fh">Zondagmomentje, 5 minuutjes</h3><p class="klein" style="text-align:left">Zet je vaste kost klaar en bedenk wanneer je 3 trainingen een plekje krijgen.</p><div class="rij" style="justify-content:flex-start;margin-top:8px"><button class="knop" data-actie="fitTab" data-t="eten">Vaste kost</button><button class="chip" data-actie="fitPlanOpen" data-s="training">Training plannen</button><button class="tekstknop" data-actie="fitZondag">Klaar</button></div></div>';
+  /* wegen */
+  const g=gew(k);
+  h+='<div class="vlak"><h3 class="fh metpt">Weegmomentje '+pt(PT.weeg,g!=null)+'</h3>'+(P.fitWeegCheck!=null?'<div class="melding waarsch">Je vulde '+kom(P.fitWeegCheck.w)+' kg in, de vorige keer was het '+kom(P.fitWeegCheck.v)+' kg. Klopt dit?<div class="rij" style="margin-top:8px"><button class="knop" data-actie="fitWeegJa">Ja, klopt</button><button class="knop lijn" data-actie="fitWeegNee">Aanpassen</button></div></div>':'')+
+   '<div class="toevoeg"><input type="text" inputmode="decimal" id="fit-kg" aria-label="Gewicht in kilo" placeholder="kg" value="'+(g!=null?kom(g):'')+'"><button class="knop" data-actie="fitWeeg">Bewaar</button></div>'+(g!=null?'<p class="klein">Genoteerd. Je was er, en dat telt.</p>':'')+'</div>';
+  /* eten */
+  h+='<div class="vlak"><h3 class="fh">Eten</h3><p class="klein" style="text-align:left;margin:0 0 8px">Tik een maaltijd open en vul hem daar in.</p>'+MOMENTEN_E.map((naam,i)=>{
+    const m=d.eten[i]||{}, isOpen=P.fitOpen===i, v=S.fit.vast.find(x=>x.moment===i&&x.dagen.includes(wdVan(k))), snel=v&&!maaltijdKlaar(m)&&!isOpen;
+    return '<div class="maaltijd'+(isOpen?' open':'')+'"><button class="mkop" data-actie="fitOpen" data-i="'+i+'" aria-expanded="'+isOpen+'"><span>'+naam+'<small>'+esc(maaltijdSub(i,d))+'</small></span><span class="rij" style="flex-wrap:nowrap;gap:6px">'+pt(PT.maaltijd,maaltijdKlaar(m))+'<span class="chip">'+(isOpen?'Klaar':maaltijdKlaar(m)?'Bekijk':'Invullen')+'</span></span></button>'+
+     (snel?'<div class="keuzes" style="--n:2;margin:8px 0 0"><button class="knop" data-actie="fitGegeten" data-i="'+i+'">Jep, gegeten</button><button class="knop lijn" data-actie="fitOpen" data-i="'+i+'">Toch iets anders</button></div>':'')+
+     (isOpen?'<div style="display:flex;gap:8px;margin-top:10px"><input type="time" aria-label="Hoe laat" data-change="fitMveld" data-v="tijd" data-m="'+i+'" value="'+esc(m.tijd||'')+'" style="max-width:150px"><input type="text" aria-label="Wat at je" placeholder="Wat at je?" data-change="fitMveld" data-v="wat" data-m="'+i+'" value="'+esc(m.wat||'')+'"></div>'+
+      keuzes('fitSoort',['💪 Voor mijn lijf','💛 Voor mijn ziel'],j=>m.soort===['lijf','ziel'][j],2,'data-m="'+i+'"')+keuzes('fitStof',['Eiwit','Fruit','Vezels'],j=>!!m[['e','f','v'][j]],3,'data-m="'+i+'"'):'')+'</div>';
+  }).join('')+'</div>';
+  /* water */
+  h+='<div class="vlak"><h3 class="fh metpt">Water '+pt(PT.water,w>=wd,' max')+'</h3><p class="klein" style="text-align:left;margin:0 0 8px">'+wd+' flesjes van '+S.inst.fles+' ml. Dit is hetzelfde water als in het waterhuisje.</p><div class="keuzes" style="--n:'+Math.min(4,wd)+'">'+[...Array(wd)].map((_,i)=>'<button class="keuze" data-actie="fitWater" data-i="'+i+'" aria-pressed="'+(w>i)+'">💧 Fles '+(i+1)+'</button>').join('')+'</div></div>';
+  /* wandelen */
+  h+='<div class="vlak"><h3 class="fh metpt">Even wandelen '+pt(PT.wandel,wandelGedaan(k))+'</h3><p class="klein" style="text-align:left;margin:0 0 8px">'+(d.ziek?'Vandaag niet, lekker liggen.':d.kleur==='rood'?'Hoeft niet, mag als bonus.':d.kleur==='oranje'?'Een klein rondje is ook goed.':'Buiten of op de loopband?')+'</p>'+keuzes('fitWandel',['🌳 Buiten','🏃‍♀️ Loopband'],i=>d.wandel===['buiten','loopband'][i],2)+
+   '<div class="item"><span><b>Stappen vandaag</b> '+pt(PT.stappen,st>0)+'<br><span class="klein" style="text-align:left">'+(st?dnl(st)+' van '+dnl(S.inst.stapDoel):'nog niet ingevuld')+'</span></span><button class="chip" data-actie="ga" data-id="stappen">Invullen</button></div>'+
+   '<div class="rij" style="justify-content:flex-start;margin-top:8px"><button class="chip" data-actie="fitPlanOpen" data-s="wandel">+ Plan een wandeling in Mijn dag</button></div></div>';
+  /* cal en win */
+  h+='<div class="vlak"><h3 class="fh metpt">Binnen je calorieën? '+pt(PT.cal,!!d.cal)+'</h3>'+keuzes('fitCal',['Ja','Bijna','Nee'],i=>d.cal===['ja','bijna','nee'][i],3)+(d.cal?'<p class="klein">Fijn dat je erbij stilstond.</p>':'')+'</div>';
+  h+='<div class="vlak"><h3 class="fh metpt">Winmomentje '+pt(PT.win,!!d.win)+'</h3><p class="klein" style="text-align:left;margin:0 0 8px">Wat ging er lekker?</p><input type="text" id="fit-win" aria-label="Winmomentje" placeholder="Hoe klein ook, het telt" value="'+esc(d.win||'')+'" maxlength="120"><button class="knop" data-actie="fitWin" style="margin-top:10px">Vier het</button></div>';
+  if(S.fit.spiegelVolgende && k>=S.fit.spiegelVolgende && !d.ziek) h+='<div class="vlak" style="background:#fbeaef"><h3 class="fh">Psst, spiegelmomentje</h3><p style="font-weight:700;color:var(--navy);margin:0 0 8px">Wat zie je dat je mooi vindt?</p><input type="text" id="fit-spiegel" aria-label="Wat zie je dat je mooi vindt" maxlength="120"><div class="rij" style="margin-top:10px"><button class="knop" data-actie="fitSpiegel">In het potje</button><button class="tekstknop" data-actie="fitSpiegelLater">Nu even niet</button></div></div>';
+  return h;
+}
+ACTIES.fitProfielLater = fa(() => { S.fit.profielLater=true; });
+ACTIES.fitNaarFoto = () => { P.fitTab='groei'; teken(0); setTimeout(()=>{ const e=$('#fotokaart'); if(e) e.scrollIntoView(); },60); };
+ACTIES.fitZondag = fa(() => { fdag(vandaag()).zondag=true; });
+ACTIES.fitKleur = fa(el => { const d=fdag(vandaag()), i=el.dataset.i; if(i==='ziek') d.ziek=!d.ziek; else { d.kleur=i; d.ziek=false; } });
+ACTIES.fitOpen = el => { const i=+el.dataset.i; P.fitOpen=P.fitOpen===i?null:i; teken(); };
+function zetMaaltijd(i){ const d=fdag(vandaag()); return d.eten[i]||(d.eten[i]={}); }
+ACTIES.fitGegeten = fa(el => { const i=+el.dataset.i, v=S.fit.vast.find(x=>x.moment===i&&x.dagen.includes(wdVan(vandaag()))); if(v) Object.assign(zetMaaltijd(i),{tijd:klok(),wat:v.naam,soort:v.soort,e:v.e,f:v.f,v:v.v}); });
+ACTIES.fitSoort = fa(el => { const m=zetMaaltijd(+el.dataset.m); m.soort=['lijf','ziel'][+el.dataset.i]; m.tijd=m.tijd||klok(); });
+ACTIES.fitStof = fa(el => { const m=zetMaaltijd(+el.dataset.m), s=['e','f','v'][+el.dataset.i]; m[s]=!m[s]; m.tijd=m.tijd||klok(); });
+ACTIES.fitMveld = el => { const m=zetMaaltijd(+el.dataset.m); m[el.dataset.v]=el.value; if(el.dataset.v==='wat'&&el.value&&!m.tijd){ m.tijd=klok(); const t=document.querySelector('[data-v=tijd][data-m="'+el.dataset.m+'"]'); if(t) t.value=m.tijd; } bewaar(); };
+ACTIES.fitWater = fa(el => { const k=vandaag(), i=+el.dataset.i, n=S.water[k]||0; S.water[k]=(n===i+1)?i:i+1; if(S.water[k]===0) delete S.water[k]; });
+ACTIES.fitWandel = fa(el => { const d=fdag(vandaag()), v=['buiten','loopband'][+el.dataset.i]; d.wandel=d.wandel===v?null:v; delete d.viaBlok; if(d.wandel) blokAfvinken(['wandel','loopband']); });
+ACTIES.fitCal = fa(el => { fdag(vandaag()).cal=['ja','bijna','nee'][+el.dataset.i]; });
+ACTIES.fitWin = fa(() => { const t=$('#fit-win').value.trim(); fdag(vandaag()).win=t; if(t) confetti(); });
+ACTIES.fitSpiegel = () => { const t=$('#fit-spiegel').value.trim(); if(!t) return; S.fit.spiegel.push({d:vandaag(),t}); S.fit.spiegelVolgende=verschuif(vandaag(),5+Math.floor(Math.random()*5)); bewaar(); teken(); feest('Wat mooi!','Bewaard in je spiegelpotje.'); };
+ACTIES.fitSpiegelLater = fa(() => { S.fit.spiegelVolgende=verschuif(vandaag(),3+Math.floor(Math.random()*4)); });
+ACTIES.fitSpiegelNu = () => { S.fit.spiegelVolgende=vandaag(); bewaar(); P.fitTab='vandaag'; teken(0); };
+function fitWeegOpslaan(w){
+  metUpsert(vandaag(),{kg:w}); if(S.fit.startgewicht==null) S.fit.startgewicht=w;
+  const k=kilos(), nieuw=k>S.fit.gevierd; S.fit.gevierd=k; fitStart(); bewaar(); P.fitWeegCheck=null; teken();
+  if(nieuw){ FV=null; const dr=S.fit.dromen.filter(d=>k<=d.doelKilo); feest(k===1?'De eerste kilo is eraf!':k+' kilo eraf!','Joepie, dit mag gevierd worden. 50 punten per kilo voor je spaarpot.'+(dr.length?' En '+dr.map(d=>euro(d.perKilo)+' erbij voor '+d.naam).join(' en ')+'!':'')); }
+  else fitFeest();
+  const streef=S.fit.profiel&&S.fit.profiel.streef;
+  if(streef!=null && S.fit.startgewicht>streef && w<=streef && !S.fit.doelGevierd){ S.fit.doelGevierd=true; bewaar(); FV=null; feest('Je streefgewicht!','Kijk nou wat je gedaan hebt. Dit is een GROOT feest.'); }
+}
+ACTIES.fitWeeg = () => {
+  const w=getal($('#fit-kg').value); if(w==null||w<30||w>300){ toast('Vul even je gewicht in kilo in.'); return; }
+  const vorige=S.meten.filter(x=>x.kg!=null&&x.d!==vandaag()).slice(-1)[0];
+  if(vorige && Math.abs(w-vorige.kg)>4){ P.fitWeegCheck={w,v:vorige.kg}; teken(); return; }
+  fitWeegOpslaan(w);
+};
+ACTIES.fitWeegJa = () => fitWeegOpslaan(P.fitWeegCheck.w);
+ACTIES.fitWeegNee = () => { P.fitWeegCheck=null; teken(); };
+
+/* --- Eten --- */
+function fitEten(){
+  const week=wkDagen(wkMa(vandaag())).flatMap(k=>Object.values(fkijk(k).eten)), lijf=week.filter(m=>m.soort==='lijf').length, ziel=week.filter(m=>m.soort==='ziel').length, t=lijf+ziel, pct=t?Math.round(lijf/t*100):0, n=P.fitNieuw;
+  return '<div class="vlak"><h3 class="fh">Jouw 80/20 deze week</h3>'+(t?'<div class="balk"><i style="width:'+pct+'%"></i></div><p style="margin:8px 0 0;color:var(--navy);font-weight:700">💪 '+pct+'% lijf · 💛 '+(100-pct)+'% ziel</p><p class="klein" style="text-align:left">Soulfood hoort er gewoon bij.</p>':'<p class="klein" style="text-align:left">Vul bij een maaltijd lijf of ziel in, dan verschijnt hier je balkje.</p>')+'</div>'+
+   '<div class="vlak"><h3 class="fh">Mijn vaste kost</h3>'+(S.fit.vast.length?'<ul class="lijst">'+S.fit.vast.map((v,i)=>'<li><span class="tx"><b>'+esc(v.naam)+'</b><br><small style="color:var(--zacht)">'+MOMENTEN_E[v.moment]+' · '+v.dagen.map(x=>FDAGEN[x]).join(', ')+'</small></span><button class="x" data-actie="fitVastWeg" data-i="'+i+'" aria-label="Verwijder">✕</button></li>').join('')+'</ul>':'<p class="klein" style="text-align:left">Nog leeg. Zet hieronder je eerste vaste maaltijd erin.</p>')+'</div>'+
+   '<div class="vlak"><h3 class="fh">Nieuwe vaste maaltijd</h3><input type="text" id="v-naam" placeholder="Bijvoorbeeld: kwark met fruit" aria-label="Naam" value="'+esc(n.naam)+'" data-change="fitVNaam" maxlength="60">'+
+   '<p class="mini-k" style="margin-top:12px">Wanneer?</p>'+keuzes('fitVMoment',MOMENTEN_E,i=>n.moment===i,2)+'<p class="mini-k" style="margin-top:12px">Op welke dagen?</p>'+keuzes('fitVDag',FDAGEN,i=>n.dagen.includes(i),7)+
+   '<div style="height:10px"></div>'+keuzes('fitVSoort',['💪 Voor mijn lijf','💛 Voor mijn ziel'],i=>n.soort===['lijf','ziel'][i],2)+keuzes('fitVStof',['Eiwit','Fruit','Vezels'],i=>n[['e','f','v'][i]],3)+
+   '<button class="knop groot-ok" data-actie="fitVBewaar">Bewaar</button></div>'+
+   '<div class="vlak" style="text-align:center"><p class="klein" style="margin:0 0 10px">Je weekmenu en boodschappenlijstje staan in het eten-huisje.</p><button class="knop lijn" data-actie="ga" data-id="eten">Naar weekmenu en boodschappen</button></div>';
+}
+ACTIES.fitVNaam = el => { P.fitNieuw.naam=el.value; };
+ACTIES.fitVMoment = el => { P.fitNieuw.naam=($('#v-naam')||{}).value||P.fitNieuw.naam; P.fitNieuw.moment=+el.dataset.i; teken(); };
+ACTIES.fitVDag = el => { P.fitNieuw.naam=($('#v-naam')||{}).value||P.fitNieuw.naam; const n=+el.dataset.i, a=P.fitNieuw.dagen; P.fitNieuw.dagen=a.includes(n)?a.filter(x=>x!==n):[...a,n].sort(); teken(); };
+ACTIES.fitVSoort = el => { P.fitNieuw.naam=($('#v-naam')||{}).value||P.fitNieuw.naam; P.fitNieuw.soort=['lijf','ziel'][+el.dataset.i]; teken(); };
+ACTIES.fitVStof = el => { P.fitNieuw.naam=($('#v-naam')||{}).value||P.fitNieuw.naam; const s=['e','f','v'][+el.dataset.i]; P.fitNieuw[s]=!P.fitNieuw[s]; teken(); };
+ACTIES.fitVBewaar = () => { const n=P.fitNieuw; n.naam=($('#v-naam')||{}).value||n.naam; if(!n.naam.trim()||!n.dagen.length){ toast('Geef je maaltijd een naam en tik minstens één dag aan.'); return; } S.fit.vast.push({...n,naam:n.naam.trim()}); P.fitNieuw={moment:0,dagen:[],soort:'lijf',e:false,f:false,v:false,naam:''}; bewaar(); teken(); toast('Bewaard ✨'); };
+ACTIES.fitVastWeg = fa(el => { S.fit.vast.splice(+el.dataset.i,1); });
+
+/* --- Bewegen --- */
+function fitBewegen(){
+  const m=wkMa(vandaag()), gedaan=trainIn(m), rondjes=Math.max(3,gedaan.length), totaal=trainTotaal();
+  return '<div class="vlak" style="text-align:center;background:linear-gradient(#fff3f6,#fde0e8)"><h3 class="fh metpt">Training deze week '+pt(PT.training,gedaan.length>=3,' per keer')+'</h3><p class="klein">Getraind? Tik een rondje aan. Maandag beginnen ze weer leeg.</p>'+
+   (P.fitTrainWis?'<div class="melding waarsch">Vinkje weghalen?<div class="rij" style="margin-top:8px"><button class="knop" data-actie="fitTrainWegJa">Ja, haal weg</button><button class="tekstknop" data-actie="fitTrainWegNee">Laat staan</button></div></div>':'')+
+   '<div class="rondjes">'+[...Array(rondjes)].map((_,i)=>{ const t=gedaan[i]; return '<button class="rond2'+(t?' vol':'')+'" data-actie="fitTrain" data-k="'+(t?t.k:'')+'" data-id="'+(t?t.id:'')+'" aria-pressed="'+!!t+'" aria-label="Training '+(i+1)+'">'+(t?'💪<small>'+DN[wdVan(t.k)]+'</small>':(i+1))+'</button>'; }).join('')+'</div>'+
+   (gedaan.length>=3?'<p style="font-weight:700;color:var(--navy)">'+gedaan.length+' keer getraind. Sterke mama!</p><button class="tekstknop" data-actie="fitTrain" data-k="">+ Nog een extra keer</button>':'<p class="klein">3 vol? Dan '+PT.trainweek+' punten extra.</p>')+
+   '<p style="font-weight:700;color:var(--navy);margin:6px 0 0">'+(totaal?'Al '+totaal+' keer getraind!':'Je eerste training staat te wachten.')+'</p>'+
+   '<div class="rij" style="margin-top:12px"><button class="chip" data-actie="fitPlanOpen" data-s="training">+ Training plannen in Mijn dag</button></div></div>'+
+   '<div class="vlak"><h3 class="fh">Wandelen deze week</h3><ul class="lijst">'+wkDagen(m).map(k=>{ const d=fkijk(k), st=S.stappen[k], wa=S.wandel[k]; return '<li><span class="tx">'+DNL[wdVan(k)]+'</span><span class="klein" style="margin:0">'+(d.wandel==='buiten'?'🌳 buiten ':d.wandel==='loopband'?'🏃‍♀️ loopband ':'')+(wa?wa+' min ':'')+(st?dnl(st)+' stappen':'')+'</span></li>'; }).join('')+'</ul><div class="rij" style="margin-top:10px"><button class="chip" data-actie="ga" data-id="stappen">Stappen en wandelen</button><button class="chip" data-actie="ga" data-id="sporten">Alle sporten</button></div></div>';
+}
+ACTIES.fitTrain = el => {
+  if(el.dataset.id){ P.fitTrainWis={k:el.dataset.k,id:el.dataset.id}; teken(); return; }
+  const k=vandaag(); (S.sport[k]=S.sport[k]||[]).push({id:uid(),soort:'Training',min:30}); blokAfvinken('training'); fitStart(); bewaar(); teken();
+  if(trainIn(wkMa(k)).length===3) feest('3 van de 3!','Wat een sterke week. '+(PT.training+PT.trainweek)+' punten erbij.'); else feest('Training gedaan!','Sterker dan gisteren. '+PT.training+' punten.');
+};
+ACTIES.fitTrainWegJa = () => { const w=P.fitTrainWis; S.sport[w.k]=(S.sport[w.k]||[]).filter(s=>s.id!==w.id); if(!S.sport[w.k].length) delete S.sport[w.k]; P.fitTrainWis=null; bewaar(); teken(); };
+ACTIES.fitTrainWegNee = () => { P.fitTrainWis=null; teken(); };
+
+/* --- Groei --- */
+function fitGroei(){
+  const m=wkMa(vandaag()), rv=S.fit.review[m]||{};
+  const ms=S.meten.filter(heeftMaten), eerste=ms[0]||{}, laatste=ms[ms.length-1]||{};
+  const wins=Object.keys(S.fit.dagen).filter(k=>S.fit.dagen[k].win).sort().reverse().slice(0,10);
+  const kg=S.meten.filter(x=>x.kg!=null);
+  return '<div class="vlak">'+profielKaart()+'</div>'+S.fit.dromen.map(droomKaart).join('')+
+   '<div class="vlak"><h3 class="fh">Mijn weeglijntje</h3>'+(kg.length?'<p style="margin:0 0 4px;color:var(--navy);font-weight:700">Nu '+nl(kg[kg.length-1].kg)+' kg</p>':'')+weeglijn()+(kilos()?'<p style="font-weight:700;color:var(--navy)">🎉 '+kilos()+' kilo gevierd</p>':'')+'</div>'+
+   '<div class="vlak"><h3 class="fh">Mijn maten</h3><p class="klein" style="text-align:left;margin:0 0 8px">Volgende meetmomentje: '+(meetNodig()?'nu, als het uitkomt':mooi(volgende(vandaag(),14)))+'</p>'+
+   (ms.length?'<table class="maten"><tr><th>cm</th><th>Start</th><th>Nu</th><th>Verschil</th></tr>'+MATEN.map(([id,n])=>{ const a=eerste[id], b=laatste[id], v=a!=null&&b!=null?Math.round((b-a)*10)/10:null; return '<tr><td>'+n+'</td><td>'+(a!=null?kom(a):'')+'</td><td>'+(b!=null?kom(b):'')+'</td><td>'+(v==null?'':(v>0?'+':'')+kom(v))+'</td></tr>'; }).join('')+'</table>':'')+
+   '<div class="rij" style="margin-top:12px"><button class="knop" data-actie="ga" data-id="fitMeten">Nu meten</button><button class="chip" data-actie="fitPlanOpen" data-s="meet">Plan in Mijn dag</button></div></div>'+
+   '<div class="vlak" id="fotokaart"><h3 class="fh">Mijn foto\'s</h3><p class="klein" style="text-align:left;margin:0 0 8px">Volgende fotomomentje: '+(fotoNodig()?'nu, als het uitkomt':mooi(volgende(vandaag(),28)))+'. Maak de foto eerst met je camera en kies hem hier. Bewaar het origineel ook zelf.</p>'+
+   (P.fitFotoWis?'<div class="melding waarsch">Deze foto verwijderen? Hij verdwijnt uit het dorpje, je origineel blijft in je Foto\'s-app.<div class="rij" style="margin-top:8px"><button class="knop" data-actie="fitFotoWegJa">Ja, verwijderen</button><button class="knop lijn" data-actie="fitFotoWegNee">Nee, bewaren</button></div></div>':'')+'<div id="galerij"></div></div>'+
+   '<div class="vlak"><h3 class="fh">Mijn weekbloem</h3><p class="klein" style="text-align:left;margin:0 0 6px">Training is vol bij 3 keer, de rest bij 5 dagen. Perfect hoeft niet.</p>'+weekDetail(m)+'<label class="veld">Wat ging lekker?</label><textarea rows="2" data-change="fitReview" data-v="goed">'+esc(rv.goed||'')+'</textarea><label class="veld">Wat maak ik volgende week makkelijker?</label><textarea rows="2" data-change="fitReview" data-v="makkelijk">'+esc(rv.makkelijk||'')+'</textarea></div>'+
+   '<div class="vlak"><h3 class="fh">Mijn weektuintje</h3>'+weektuin()+'</div>'+
+   '<div class="vlak"><h3 class="fh">Wins zonder weegschaal</h3><div class="toevoeg"><input type="text" id="fit-trofee" placeholder="Broek zit lekkerder!" aria-label="Nieuwe win" maxlength="100"><button class="knop" data-actie="fitTrofee">Erbij</button></div><ul class="lijst" style="margin-top:6px">'+S.fit.trofee.slice().reverse().map(t=>'<li><span class="tx">🏆 '+esc(t.t)+'</span><small style="color:var(--zacht)">'+mooi(t.d)+'</small></li>').join('')+wins.map(k=>'<li><span class="tx">⭐ '+esc(S.fit.dagen[k].win)+'</span><small style="color:var(--zacht)">'+mooi(k)+'</small></li>').join('')+'</ul></div>'+
+   '<div class="vlak" style="background:#fbeaef"><h3 class="fh">Mijn spiegelpotje</h3>'+(S.fit.spiegel.length?'<ul class="lijst">'+S.fit.spiegel.slice().reverse().map(t=>'<li><span class="tx">💗 '+esc(t.t)+'</span><small style="color:var(--zacht)">'+mooi(t.d)+'</small></li>').join('')+'</ul>':'<p class="klein" style="text-align:left">Hier verzamel je wat je mooi vindt.</p>')+'<div class="voet" style="margin-top:8px"><button class="tekstknop" data-actie="fitSpiegelNu">Nu een spiegelmomentje</button></div></div>';
+}
+ACTIES.fitReview = el => { const m=wkMa(vandaag()); (S.fit.review[m]=S.fit.review[m]||{})[el.dataset.v]=el.value; bewaar(); };
+ACTIES.fitTrofee = fa(() => { const t=$('#fit-trofee').value.trim(); if(!t) return false; S.fit.trofee.push({d:vandaag(),t}); confetti(); });
+
+/* --- Meer --- */
+function fitMeer(){
+  const saldo=fitPunten(), f=S.fit;
+  return '<div class="vlak"><h3 class="fh">Spaarpot: '+saldo+' punten</h3>'+(f.beloningen.length?'<ul class="lijst">'+f.beloningen.map((b,i)=>'<li><span class="tx">'+esc(b.naam)+'<br><small style="color:var(--zacht)">'+b.prijs+' punten</small></span><button class="x" data-actie="fitBelWeg" data-i="'+i+'" aria-label="Verwijder">✕</button><button class="knop lijn" style="padding:8px 12px;'+(saldo<b.prijs?'opacity:.4':'')+'" data-actie="fitBelKoop" data-i="'+i+'" '+(saldo<b.prijs?'disabled':'')+'>Verzilver</button></li>').join('')+'</ul>':'<p class="klein" style="text-align:left">Nog geen beloningen. Bedenk er een!</p>')+
+   '<div class="toevoeg"><input type="text" id="fb-naam" placeholder="Eigen beloning" aria-label="Eigen beloning" maxlength="50"><input type="text" inputmode="numeric" id="fb-prijs" placeholder="punten" aria-label="Aantal punten" style="max-width:100px"><button class="knop" data-actie="fitBelBij">+</button></div>'+
+   '<p class="klein" style="text-align:left">Punten krijg je voor invullen en er zijn. Verzilveren kost je punten, daarna begin je weer te sparen.</p></div>'+
+   '<div class="vlak"><h3 class="fh">Mijn droompotjes</h3>'+(f.dromen.length?'<ul class="lijst">'+f.dromen.map((d,i)=>'<li><span class="tx"><b>'+esc(d.naam)+'</b><br><small style="color:var(--zacht)">'+euro(d.perKilo)+' per kilo, '+d.doelKilo+' kilo</small></span><button class="chip" data-actie="fitDroomOpen" data-i="'+i+'">Aanpassen</button></li>').join('')+'</ul>':'<p class="klein" style="text-align:left">Spaar voor iets moois: bij elke hele kilo die eraf gaat, gaat er een bedrag in je potje. Het mag een droom zijn die je anders nooit zou kopen.</p>')+'<button class="knop groot-ok" data-actie="fitDroomOpen" data-i="">+ Droompotje maken</button></div>'+
+   '<div class="vlak"><h3 class="fh">Winnie\'s sportkastje</h3>'+winnieVol({vul:1,stijl:'width:190px;display:block;margin:0 auto'})+'<p class="klein">Zo staat het Winnie. Wat je koopt blijft van jou, wisselen mag altijd.</p><div class="kast">'+Object.entries(ACC).map(([id,a])=>{ const van=f.gekocht.includes(id), aan=f.aan.includes(id), teWeinig=!van&&saldo<a.prijs; return '<div class="spulletje'+(aan?' aan':'')+'">'+winnieVol({vul:1,aan:[id],stijl:'width:100%'})+'<b>'+a.naam+'</b><span class="klein" style="margin:0">'+(van?(aan?'nu aan':'van jou'):a.prijs+' punten')+'</span><button class="knop '+(van?'lijn':'')+'" style="padding:8px 10px;font-size:13px;margin-top:6px;'+(teWeinig?'opacity:.4':'')+'" data-actie="fitAcc" data-i="'+id+'" '+(teWeinig?'disabled':'')+'>'+(van?(aan?'Uit':'Aan'):'Koop')+'</button></div>'; }).join('')+'</div></div>'+
+   '<div class="vlak"><h3 class="fh">Mijn profiel</h3><p class="klein" style="text-align:left">Je start, je streefpunt en je waarom.</p><button class="knop" data-actie="fitProfielOpen">Bekijken en aanpassen</button></div>'+
+   '<div class="vlak"><h3 class="fh">Back-up</h3><p class="klein" style="text-align:left">Alles staat alleen op dit apparaat. '+(S.inst.laatsteBackup?'Laatste back-up: '+mooi(S.inst.laatsteBackup)+'.':'')+'</p><div class="rij" style="justify-content:flex-start"><button class="knop" data-actie="ga" data-id="backup">Back-up maken</button><button class="knop lijn" data-actie="ga" data-id="terugzet">Terugzetten</button></div></div>'+
+   '<div class="vlak"><h3 class="fh">Zo werkt het</h3><p style="margin:0 0 8px;color:var(--navy);font-weight:600">Niks moet. Je krijgt punten voor invullen en er zijn, wat het getal ook zegt.</p><p style="margin:0 0 8px;color:var(--navy);font-weight:600">Elke hele kilo onder je start is een feestje.</p><p style="margin:0;color:var(--navy);font-weight:600">Wat je plant in Mijn dag, zie je daar terug als blokje. Vink je het af, dan telt het ook hier.</p></div>';
+}
+ACTIES.fitBelBij = fa(() => { const n=$('#fb-naam').value.trim(), p=Math.round(getal($('#fb-prijs').value)||0); if(!n||p<=0){ toast('Geef je beloning een naam en een aantal punten.'); return false; } S.fit.beloningen.push({naam:n,prijs:p}); });
+ACTIES.fitBelWeg = fa(el => { S.fit.beloningen.splice(+el.dataset.i,1); });
+ACTIES.fitBelKoop = el => { const b=S.fit.beloningen[+el.dataset.i]; if(!b||fitPunten()<b.prijs) return; S.fit.uitgegeven+=b.prijs; bewaar(); teken(); feest('Geniet ervan!',b.naam+', dat heb je verdiend.'); };
+ACTIES.fitAcc = fa(el => { const i=el.dataset.i, f=S.fit; if(!f.gekocht.includes(i)){ if(fitPunten()<ACC[i].prijs) return false; f.uitgegeven+=ACC[i].prijs; f.gekocht.push(i); f.aan.push(i); } else f.aan=f.aan.includes(i)?f.aan.filter(x=>x!==i):[...f.aan,i]; if(f.aan.includes(i)&&i.endsWith('band')) f.aan=f.aan.filter(x=>!x.endsWith('band')||x===i); });
+
+/* ---- Lijf: grote Fit-kaart bovenaan ---- */
+function fitKaartHtml(){
+  const k=vandaag(), o=onderdelen(k), n=o.filter(Boolean).length, d=fkijk(k), kl=dagKleurKl(k);
+  const zin=!S.fit.start&&!ietsGedaan(k)?'Een zachte start, op jouw tempo':(d.ziek?'Lekker uitzieken':n+' van '+o.length+' vandaag')+' · '+fitPunten()+' punten';
+  return '<button class="fitkaart" data-actie="ga" data-id="fit"><span class="fkw">'+winnieVol({vul:o.length?n/o.length:0,slaap:!!d.ziek,roze:d.ziek||d.kleur==='rood',stijl:'width:100%'})+'</span><span class="fkt"><b>Mijn fit-reis</b><span>'+zin+'</span></span>'+(kl?'<i class="fkbol" style="background:'+kl+'"></i>':'')+'</button>';
+}
+const _lijfScherm = SCHERMEN.lijf;
+SCHERMEN.lijf = () => _lijfScherm().replace('<div class="tegels">', fitKaartHtml()+'<div class="tegels">');
+
+/* ---- wegen en meten: alle zes de maten, samengevoegd per dag ---- */
+const _metenScherm = SCHERMEN.meten;
+SCHERMEN.meten = () => {
+  let h=_metenScherm();
+  h=h.replace('<div style="display:flex;gap:10px;margin-top:10px"><input type="text" inputmode="decimal" id="mt-heup" placeholder="Heup (cm)"><input type="text" inputmode="decimal" id="mt-arm" placeholder="Bovenarm (cm)"></div>',
+   '<div style="display:flex;gap:10px;margin-top:10px"><input type="text" inputmode="decimal" id="mt-heup" placeholder="Heup (cm)"><input type="text" inputmode="decimal" id="mt-arm" placeholder="Bovenarm (cm)"></div><div style="display:flex;gap:10px;margin-top:10px"><input type="text" inputmode="decimal" id="mt-borst" placeholder="Borsten (cm)"><input type="text" inputmode="decimal" id="mt-buik" placeholder="Buik (cm)"></div><div style="display:flex;gap:10px;margin-top:10px"><input type="text" inputmode="decimal" id="mt-been" placeholder="Bovenbeen (cm)"></div>');
+  return h;
+};
+ACTIES.metenBewaar = () => {
+  const kg=getal($('#mt-kg').value), v={}; MATEN.forEach(([id])=>{ const el=$('#mt-'+id); const x=el?getal(el.value):null; if(x!=null) v[id]=x; });
+  if(kg==null && !Object.keys(v).length){ toast('Vul minstens één ding in'); return; }
+  if(kg!=null){ v.kg=kg; if(S.fit.startgewicht==null) S.fit.startgewicht=kg; }
+  metUpsert(vandaag(), v); bewaar(); teken(); toast('Opgeslagen ✨');
+};
+
+/* ---- Wolkjesdorpje-badge en dagkleur in het dorp ---- */
+const _bouwDorp = bouwDorp;
+bouwDorp = function(){
+  _bouwDorp();
+  const kaart=$('.kaart[data-id="lijf"]'); if(!kaart) return;
+  const b=fitBadge(); if(!b) return; let e=kaart.querySelector('.badge'); if(!e){ e=document.createElement('div'); e.className='badge'; kaart.insertBefore(e,kaart.firstChild); } e.innerHTML=b;
+};
+
+/* ---------- dagelijks ---------- */
+function springen(){ const g=$('#wlichaam'); if(!g) return; g.classList.remove('zweef'); g.classList.add('spring'); setTimeout(()=>{ g.classList.remove('spring'); g.classList.add('zweef'); },750); }
+$('#scene').addEventListener('click', e => { if(e.target.closest('.huis')||e.target.closest('.dagdelen')||e.target.closest('.tandwiel')) return; const r=$('#scene').getBoundingClientRect(); const x=e.clientX-r.left, y=e.clientY-r.top; if(y>300&&x>110&&x<290){ springen(); const n=S.inst.naam; const z=['Hoi'+(n?' '+n:'')+'! Ik woon hier in het dorpje. ☁️','Tik maar op een huisje, ik wacht wel.','Wat gezellig dat je er bent!']; $('#ballon').textContent=z[Math.floor(Math.random()*z.length)]; } });
+$('#tandwiel').onclick = () => open('instellingen');
+$$('#dagdelen button').forEach(b => b.onclick = () => { DD=b.dataset.d; render(); });
+function render(){ groet(); bouwTafereel(); bouwDorp(); }
+render();
+if(!S.inst.onboard){ P.ob={stap:1}; ga('welkom',null,false); }
+setInterval(() => { if(!$('#blad').classList.contains('open')){ const u=new Date().getHours(); const nieuw=u<6||u>=22?'nacht':u<11?'ochtend':u<18?'dag':'avond'; bouwDorp(); } }, 60000);
+
+/* ---------- automatisch updaten ---------- */
+let updateBezig=false;
+async function zoekUpdate(){
+  if(updateBezig||location.protocol==='file:') return;
+  try{
+    const r=await fetch(location.pathname+'?check='+Date.now(),{cache:'no-store'}); if(!r.ok) return;
+    const m=(await r.text()).match(/const APP_VERSIE = '([^']+)'/); if(!m||m[1]===APP_VERSIE) return;
+    let al=''; try{ al=sessionStorage.getItem('dorp-update')||''; }catch(e){} if(al===m[1]) return;
+    try{ sessionStorage.setItem('dorp-update',m[1]); }catch(e){}
+    updateBezig=true; setTimeout(()=>location.replace(location.pathname+'?v='+encodeURIComponent(m[1])+location.hash),300);
+  }catch(e){}
+}
+document.addEventListener('visibilitychange',()=>{ if(document.visibilityState==='visible'){ zoekUpdate(); if(!$('#blad').classList.contains('open')) render(); } });
+(function(){ let v=null; try{ v=localStorage.getItem('dorp-versie'); localStorage.setItem('dorp-versie',APP_VERSIE); }catch(e){ return; } if(v&&v!==APP_VERSIE) setTimeout(()=>toast('Wolkjesdorpje is bijgewerkt ☁️✨'),1200); })();
+zoekUpdate();
+
+</script>
+</body>
+</html>
