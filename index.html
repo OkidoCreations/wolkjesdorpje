@@ -254,6 +254,16 @@ table.maten th:first-child,table.maten td:first-child{text-align:left}
 .feestlaag{position:fixed;inset:0;background:rgba(21,0,107,.45);z-index:60;display:grid;place-items:center;padding:24px}
 .feestlaag[hidden]{display:none}
 .feestkaart{background:#fff;border-radius:30px;padding:20px 22px 22px;max-width:340px;width:100%;text-align:center;box-shadow:0 20px 50px rgba(21,0,107,.3)}
+/* ===== ronde 2: geld en gezin ===== */
+.catrij{display:grid;grid-template-columns:14px 1fr 96px 28px;gap:8px;align-items:center;margin:8px 0}
+.catrij input{padding:9px 10px!important;font-size:14px}
+.balk{margin-top:6px}
+.chip .x{padding:0;display:inline-grid;place-items:center;font-size:12px;border-radius:50%;background:rgba(21,0,107,.08)}
+.chip[aria-pressed=true] .x{color:#fff;background:rgba(255,255,255,.2)}
+.uitslag{margin:14px 0 0;background:#fff4d9;border-radius:20px;padding:14px 16px;color:var(--navy);font-weight:700;font-size:17px;line-height:1.3}
+.lijst li .chip{flex:none}
+
+.ringkl .ring{width:110px;height:110px}
 </style>
 </head>
 <body>
@@ -285,7 +295,7 @@ table.maten th:first-child,table.maten td:first-child{text-align:left}
 <div class="blad" id="blad" role="dialog" aria-modal="true"><div class="greep"></div><button class="sluit" id="sluit" aria-label="Sluiten">✕</button><div id="bladInhoud"></div></div>
 
 <script>
-const APP_VERSIE = '20261223-2';
+const APP_VERSIE = '20261223-5';
 const OUTER = "M1922 978Q1916 949 1907 924Q1898 899 1886 875Q1873 851 1858 830Q1843 810 1832 798Q1820 786 1798 768Q1777 751 1752 738Q1726 724 1701 716Q1676 709 1651 706Q1626 704 1620 698Q1614 693 1612 682Q1609 670 1599 646Q1589 623 1570 595Q1550 567 1533 550Q1516 533 1498 520Q1481 506 1444 486Q1406 467 1380 459Q1354 451 1328 447Q1303 443 1270 443Q1238 443 1214 447Q1191 451 1172 457Q1153 463 1134 472Q1114 482 1090 500Q1065 518 1050 534Q1035 551 1029 554Q1023 556 1017 556Q1011 555 992 542Q973 529 953 519Q933 509 893 496Q853 483 812 478Q771 473 730 476Q689 479 652 488Q614 498 576 516Q537 534 508 555Q479 576 452 606Q425 635 410 662Q394 688 384 715Q375 742 371 769Q367 796 368 826Q369 856 364 862Q358 867 328 882Q297 896 266 920Q234 945 210 972Q187 999 168 1033Q148 1067 138 1094Q129 1122 125 1143Q121 1164 120 1194Q119 1224 122 1248Q125 1273 138 1312Q151 1352 161 1370Q171 1389 188 1412Q206 1436 224 1454Q242 1472 258 1485Q275 1498 294 1510Q312 1521 338 1533Q364 1545 409 1556Q454 1568 498 1570Q541 1572 588 1564Q634 1557 658 1549Q682 1541 701 1532Q720 1523 724 1523Q729 1523 738 1528Q748 1533 760 1552Q772 1570 792 1590Q812 1609 834 1624Q857 1639 879 1649Q901 1659 926 1666Q952 1674 981 1678Q1010 1683 1040 1684Q1069 1685 1108 1681Q1146 1677 1177 1670Q1208 1662 1230 1654Q1252 1646 1276 1634Q1300 1623 1320 1611Q1339 1599 1359 1584Q1379 1568 1396 1550Q1414 1533 1428 1516Q1441 1498 1452 1478Q1462 1459 1466 1456Q1470 1453 1481 1451Q1492 1449 1510 1454Q1528 1459 1550 1462Q1572 1465 1596 1464Q1620 1464 1635 1462Q1650 1459 1673 1452Q1696 1445 1714 1436Q1732 1428 1762 1408Q1791 1387 1813 1364Q1835 1342 1852 1318Q1870 1293 1884 1267Q1897 1241 1907 1212Q1917 1183 1923 1152Q1929 1120 1930 1088Q1932 1057 1930 1032Q1928 1007 1922 978Z";
 const INNER = "M1739 986Q1745 1012 1744 1034Q1742 1055 1740 1064Q1737 1073 1728 1091Q1718 1109 1706 1126Q1694 1143 1676 1159Q1658 1175 1648 1182Q1637 1190 1616 1198Q1596 1206 1566 1206Q1537 1206 1516 1200Q1496 1195 1477 1183Q1458 1171 1430 1144Q1402 1116 1386 1107Q1369 1098 1359 1096Q1349 1094 1327 1096Q1305 1099 1294 1104Q1284 1110 1276 1120Q1267 1130 1260 1148Q1252 1165 1251 1184Q1250 1204 1252 1220Q1255 1236 1254 1252Q1254 1267 1250 1290Q1246 1314 1240 1331Q1234 1348 1227 1358Q1220 1369 1209 1379Q1198 1389 1181 1397Q1164 1405 1146 1409Q1128 1413 1104 1416Q1079 1418 1049 1418Q1019 1417 996 1411Q974 1405 963 1398Q952 1390 948 1384Q943 1378 941 1368Q939 1357 939 1330Q939 1302 937 1289Q935 1276 926 1255Q918 1234 902 1214Q885 1194 875 1187Q865 1180 855 1176Q845 1172 832 1172Q820 1172 809 1178Q798 1183 785 1193Q772 1203 750 1226Q727 1250 698 1271Q669 1292 638 1306Q608 1319 578 1324Q547 1328 512 1324Q478 1319 455 1312Q432 1304 416 1296Q400 1288 390 1280Q379 1271 365 1254Q351 1236 342 1209Q334 1182 335 1164Q336 1147 344 1129Q351 1111 362 1098Q374 1086 391 1076Q408 1067 428 1062Q449 1058 462 1058Q475 1057 528 1060Q580 1062 596 1057Q611 1052 620 1044Q630 1035 638 1019Q646 1003 648 987Q649 971 642 955Q635 939 603 906Q571 873 566 850Q561 828 563 814Q565 799 574 780Q584 761 600 746Q617 732 629 724Q641 716 662 706Q684 697 702 693Q721 689 744 687Q766 685 792 687Q818 689 832 693Q847 697 859 704Q871 710 883 722Q895 733 907 752Q919 772 932 818Q944 865 954 884Q963 903 971 911Q979 919 988 924Q997 930 1010 934Q1022 938 1034 938Q1046 939 1062 933Q1078 927 1086 919Q1095 911 1102 900Q1109 890 1116 872Q1122 853 1128 808Q1134 762 1140 748Q1147 733 1156 721Q1165 709 1174 701Q1182 693 1206 681Q1229 669 1246 666Q1262 662 1284 664Q1305 666 1324 674Q1342 681 1356 690Q1370 700 1378 708Q1387 717 1394 730Q1402 742 1402 758Q1403 773 1392 814Q1380 856 1378 871Q1377 886 1380 896Q1383 906 1391 920Q1399 934 1411 946Q1423 957 1436 962Q1450 968 1474 966Q1498 965 1522 956Q1546 948 1582 926Q1618 903 1636 901Q1655 899 1668 904Q1682 908 1694 916Q1707 924 1720 942Q1733 960 1739 986Z";
 const $ = (s, r=document) => r.querySelector(s);
@@ -293,13 +303,15 @@ const $$ = (s, r=document) => [...r.querySelectorAll(s)];
 
 /* ---------- opslag ---------- */
 const SLEUTEL = 'wolkjesdorpje.v1';
-const STANDAARD = {inst:{naam:'',fles:750,waterDoel:4,stapDoel:8000,slaapDoel:8,sportDoel:3,onboard:false,laatsteBackup:null}, water:{}, journal:{}, dag:{}, vast:[], klaar:{}, slaap:{}, stappen:{}, wandel:{}, sport:{}, menu:{}, boodschappen:[], meten:[], momentjes:{}, doelen:[], weekdoelen:{}, visie:[], fit:{dagen:{},vast:[],spiegel:[],spiegelVolgende:null,trofee:[],review:{},beloningen:[{naam:'Lekker lang in bad',prijs:150},{naam:'Nieuwe stiften',prijs:500}],gekocht:[],aan:[],uitgegeven:0,startgewicht:null,gevierd:0,fotoPunten:{},start:null,metenStart:null,profiel:null,profielLater:false,doelGevierd:false,dromen:[]}};
+const STANDAARD = {inst:{naam:'',fles:750,waterDoel:4,stapDoel:8000,slaapDoel:8,sportDoel:3,onboard:false,laatsteBackup:null}, water:{}, journal:{}, dag:{}, vast:[], klaar:{}, slaap:{}, stappen:{}, wandel:{}, sport:{}, menu:{}, boodschappen:[], meten:[], momentjes:{}, doelen:[], weekdoelen:{}, visie:[], geld:{cats:[{id:'boodschappen',naam:'Boodschappen',kleur:'#9edcc2',b:null},{id:'huis',naam:'Huis en energie',kleur:'#bca8c3',b:null},{id:'gezin',naam:'Kinderen en gezin',kleur:'#f2a7ba',b:null},{id:'uiteten',naam:'Uit eten en uitjes',kleur:'#f4b440',b:null},{id:'vervoer',naam:'Vervoer',kleur:'#9bcbe6',b:null},{id:'kleding',naam:'Kleding en verzorging',kleur:'#f6c9a8',b:null},{id:'plezier',naam:'Plezier',kleur:'#d3bce6',b:null},{id:'overig',naam:'Overig',kleur:'#cfcfe0',b:null}],uitg:[],vast:[],potjes:[]}, gezin:{taken:[],gedaan:{},personen:[],klussen:[],wielHoek:0,wielLaatste:null,verdeling:[],jarig:[],uitjes:[],samen:{doel:'',aantal:null,partner:'',stand:{},compl:{}}}, fit:{dagen:{},vast:[],spiegel:[],spiegelVolgende:null,trofee:[],review:{},beloningen:[{naam:'Lekker lang in bad',prijs:150},{naam:'Nieuwe stiften',prijs:500}],gekocht:[],aan:[],uitgegeven:0,startgewicht:null,gevierd:0,fotoPunten:{},start:null,metenStart:null,profiel:null,profielLater:false,doelGevierd:false,dromen:[]}};
 let S = laad();
 function laad(){
   const s = JSON.parse(JSON.stringify(STANDAARD)); let x=null;
   try{ x = JSON.parse(localStorage.getItem(SLEUTEL)); }catch(e){}
   if(x){ Object.keys(x).forEach(k => { if(k==='instellingen') Object.assign(s.inst, x.instellingen); else if(k==='inst') Object.assign(s.inst, x.inst); else s[k]=x[k]; }); }
   s.fit=Object.assign(JSON.parse(JSON.stringify(STANDAARD.fit)),s.fit||{});
+  s.geld=Object.assign(JSON.parse(JSON.stringify(STANDAARD.geld)),s.geld||{});
+  s.gezin=Object.assign(JSON.parse(JSON.stringify(STANDAARD.gezin)),s.gezin||{});
   return s;
 }
 function bewaar(){ try{ localStorage.setItem(SLEUTEL, JSON.stringify(S)); return true; }catch(e){ return false; } }
@@ -315,7 +327,8 @@ const PAL = {
   avond:{sky:['#7a68b4','#e79db8','#ffd29c'], zon:'#ffb15a', zx:306, zy:226, far:['#8c78bd','#c9a4cf'], meer:['#f0b9c6','#9c86c4'], mid:['#8fbfa5','#659f88'], vor:['#6faa92','#4a8a75'], boom:['#65a58b','#47866f'], glow:1, nacht:false, licht:.9},
   nacht:{sky:['#0e0952','#2b2377','#6a58a6'], zon:'#fff6d6', zx:282, zy:92, far:['#3b2f86','#5a4a9e'], meer:['#4a3d97','#241c6b'], mid:['#3d6b7e','#2c5167'], vor:['#2d5565','#1f3f52'], boom:['#2f6070','#214b5d'], glow:1, nacht:true, licht:.95}
 };
-let DD = (()=>{ const u=new Date().getHours(); return u<6||u>=22?'nacht':u<11?'ochtend':u<18?'dag':'avond'; })();
+const dagdeelNu = () => { const u=new Date().getHours(); return u<6||u>=22?'nacht':u<11?'ochtend':u<18?'dag':'avond'; };
+let DD = dagdeelNu(), DDHAND = 0;
 let UID = 0;
 
 /* ---------- onderdelen tekenen ---------- */
@@ -485,7 +498,7 @@ function bouwDorp(){
   $('#vandaag').innerHTML = dagKaart + watKaart + jKaart;
   const soon = (id,zin) => kaartHuis(id,'', NAMEN[id], zin, 'huisje', '', '', false, true);
   const echt = (id,zin,badge) => kaartHuis(id,'', NAMEN[id], zin, 'huisje', '', badge||'', false, false);
-  $('#huisjes').innerHTML = echt('lijf','fit, slaap, eten, sporten')+echt('doelen','berg, week, visionboard', S.doelen.length?Math.round(totaalVoortgang()*100)+'%':'')+soon('geld','budget en spaarpotjes')+soon('gezin','verjaardagen, kluswiel, Samen')+soon('plezier','boeken, kleuren, reisjes')+soon('werk','taken en focus');
+  $('#huisjes').innerHTML = echt('lijf','fit, slaap, eten, sporten')+echt('doelen','berg, week, visionboard', S.doelen.length?Math.round(totaalVoortgang()*100)+'%':'')+echt('geld','budget en spaarpotjes')+echt('gezin','verjaardagen, kluswiel, Samen')+soon('plezier','boeken, kleuren, reisjes')+soon('werk','taken en focus');
   $$('.kaart').forEach(b => b.onclick = () => open(b.dataset.id));
   const dagenData = new Set([...Object.keys(S.water),...Object.keys(S.journal),...Object.keys(S.stappen),...Object.keys(S.slaap),...Object.keys(S.sport)]).size;
   const lb = S.inst.laatsteBackup, sinds = lb ? Math.round((new Date()-vanKey(lb))/864e5) : 999;
@@ -1034,7 +1047,7 @@ ACTIES.bkOk = async () => {
   }catch(e){ toon(txt.includes('WOLKJESDORP1')?'De code is niet helemaal compleet. Kopieer hem nog een keer, van begin tot eind.':'Dit is geen back-up van Wolkjesdorpje of Fitwolkje. Controleer of je de hele code hebt geplakt.'); return; }
   STACK.length=0; sluit(); toast('Welkom terug'+(S.inst.naam?', '+S.inst.naam:'')+'! Het staat er weer. ☁️');
 };
-function zetDorp(nieuw){ S=Object.assign(JSON.parse(JSON.stringify(STANDAARD)), nieuw); S.inst=Object.assign({},STANDAARD.inst,nieuw.inst); S.fit=Object.assign(JSON.parse(JSON.stringify(STANDAARD.fit)),nieuw.fit||{}); bewaar(); }
+function zetDorp(nieuw){ S=Object.assign(JSON.parse(JSON.stringify(STANDAARD)), nieuw); S.inst=Object.assign({},STANDAARD.inst,nieuw.inst); S.fit=Object.assign(JSON.parse(JSON.stringify(STANDAARD.fit)),nieuw.fit||{}); S.geld=Object.assign(JSON.parse(JSON.stringify(STANDAARD.geld)),nieuw.geld||{}); S.gezin=Object.assign(JSON.parse(JSON.stringify(STANDAARD.gezin)),nieuw.gezin||{}); bewaar(); }
 
 /* =====================================================================
    FIT-REIS (Fitwolkje, nu een onderdeel van het Lijf-huisje)
@@ -1570,15 +1583,327 @@ bouwDorp = function(){
   const b=fitBadge(); if(!b) return; let e=kaart.querySelector('.badge'); if(!e){ e=document.createElement('div'); e.className='badge'; kaart.insertBefore(e,kaart.firstChild); } e.innerHTML=b;
 };
 
+/* ================= RONDE 2: GELD en GEZIN EN HUIS ================= */
+const eur = n => { n=Number(n)||0; const r=Math.round(n*100)/100; return '€\u00a0'+r.toLocaleString('nl-NL',{minimumFractionDigits:(Math.round(r*100)%100===0?0:2),maximumFractionDigits:2}); };
+const zz = n => String(n).padStart(2,'0');
+const mKey = (d=new Date()) => d.getFullYear()+'-'+zz(d.getMonth()+1);
+const mVer = (m,n) => { const [y,mm]=m.split('-').map(Number); return mKey(new Date(y,mm-1+n,1)); };
+const mNaam = m => { const [y,mm]=m.split('-').map(Number); return MND[mm-1]+' '+y; };
+const dagenIn = (m) => { const [y,mm]=m.split('-').map(Number); return new Date(y,mm,0).getDate(); };
+const kort = k => { const d=vanKey(k); return d.getDate()+' '+MND[d.getMonth()].slice(0,3); };
+const gs = () => S.geld, zg = () => S.gezin;
+Object.assign(P,{gm:mKey(), gTab:'maand', gCat:null, gVastI:-1, gPotI:-1, gPotVorm:'fles', zTab:'huis', zKlus:null, zTaakI:-1, zTaakDagen:[], zTaakFreq:'dag', zTaakWie:'', zJarI:-1, zDraait:false});
+
+/* ---------- GELD ---------- */
+const catVan = id => gs().cats.find(c=>c.id===id) || {id:'overig-weg',naam:'Overig',kleur:'#cfcfe0',b:null};
+function geldMaandCijfers(m){
+  const per={}; let tot=0;
+  gs().uitg.forEach(u=>{ if(u.d.slice(0,7)!==m) return; const c=catVan(u.cat).id; per[c]=(per[c]||0)+u.bedrag; tot+=u.bedrag; });
+  const bud = gs().cats.reduce((a,c)=>a+(c.b>0?c.b:0),0);
+  return {per,tot,bud};
+}
+function donut(m){
+  const {per,tot,bud}=geldMaandCijfers(m), C=2*Math.PI*54;
+  const basis = bud>0 ? Math.max(bud,tot) : tot;
+  let seg='', off=0;
+  gs().cats.concat([{id:'overig-weg',naam:'Overig',kleur:'#cfcfe0'}]).forEach(c=>{ const v=per[c.id]||0; if(!v||!basis) return; const len=v/basis*C; seg+='<circle cx="70" cy="70" r="54" fill="none" stroke="'+c.kleur+'" stroke-width="16" stroke-dasharray="'+len+' '+(C-len)+'" stroke-dashoffset="'+(-off)+'" transform="rotate(-90 70 70)"/>'; off+=len; });
+  const over = bud>0 ? bud-tot : null;
+  const midden = bud>0 ? (over>=0 ? eur(over) : eur(-over)) : eur(tot);
+  const sub = bud>0 ? (over>=0 ? 'nog over' : 'erover') : 'uitgegeven';
+  const kl = bud>0 && over<0 ? '#c2556f' : '#15006b';
+  return '<svg viewBox="0 0 140 140" class="ring" role="img" aria-label="Maandoverzicht"><circle cx="70" cy="70" r="54" fill="none" stroke="#efe9f7" stroke-width="16"/>'+seg+'<text x="70" y="70" text-anchor="middle" font-size="19" font-weight="700" fill="'+kl+'" font-family="Quicksand,sans-serif">'+midden+'</text><text x="70" y="88" text-anchor="middle" font-size="11.5" font-weight="700" fill="#8a86a0" font-family="Quicksand,sans-serif">'+sub+'</text></svg>';
+}
+SCHERMEN.geld = () => {
+  const tabs=[['maand','Deze maand'],['vast','Vaste lasten'],['potjes','Spaarpotjes']];
+  return kop('Geld','Eén klein tikje als je iets uitgeeft.')+'<div class="seg" role="tablist">'+tabs.map(([i,n])=>'<button data-actie="gTab" data-t="'+i+'" aria-pressed="'+(P.gTab===i)+'">'+n+'</button>').join('')+'</div>'+({maand:gMaand,vast:gVast,potjes:gPotjes}[P.gTab])();
+};
+ACTIES.gTab = el => { P.gTab=el.dataset.t; teken(0); };
+function gMaand(){
+  const m=P.gm, {per,tot,bud}=geldMaandCijfers(m), cats=gs().cats;
+  if(!P.gCat || !cats.some(c=>c.id===P.gCat)) P.gCat = cats[0] ? cats[0].id : null;
+  const nav='<div class="dagnav"><button data-actie="gNav" data-d="-1" aria-label="Vorige maand">‹</button><b>'+mNaam(m)+'<small>'+(m===mKey()?'deze maand':'&nbsp;')+'</small></b><button data-actie="gNav" data-d="1" aria-label="Volgende maand">›</button></div>';
+  const vorm='<div class="vlak"><h3 class="fh">Iets uitgegeven?</h3>'+
+   '<label class="veld" style="margin-top:6px" for="g-bedrag">Bedrag</label><input type="text" inputmode="decimal" id="g-bedrag" placeholder="Bijvoorbeeld 12,50" autocomplete="off">'+
+   '<label class="veld">Waarvoor?</label><div class="chips">'+cats.map(c=>'<button class="chip" data-actie="gCatKies" data-id="'+c.id+'" aria-pressed="'+(P.gCat===c.id)+'"><span class="bol" style="background:'+c.kleur+';border-color:'+c.kleur+';margin-right:6px;vertical-align:-1px"></span>'+esc(c.naam)+'</button>').join('')+'</div>'+
+   '<label class="veld" for="g-notitie">Notitie (mag leeg)</label><input type="text" id="g-notitie" maxlength="50" placeholder="Bijvoorbeeld: verjaardagscadeau" autocomplete="off">'+
+   '<label class="veld" for="g-datum">Datum</label><input type="date" id="g-datum" value="'+vandaag()+'">'+
+   '<button class="knop groot-ok" data-actie="gUitgeef">Noteer</button></div>';
+  const rijen = cats.concat(per['overig-weg']?[{id:'overig-weg',naam:'Overig',kleur:'#cfcfe0',b:null}]:[]).map(c=>{ const v=per[c.id]||0; const p=c.b>0?Math.min(1,v/c.b):0; const te=c.b>0&&v>c.b;
+    return '<li style="display:block"><div class="rij" style="justify-content:space-between;flex-wrap:nowrap"><span class="tx" style="display:flex;align-items:center;gap:8px"><span class="bol" style="background:'+c.kleur+';border-color:'+c.kleur+'"></span>'+esc(c.naam)+'</span><b style="color:'+(te?'#c2556f':'#15006b')+'">'+eur(v)+(c.b>0?'<small style="color:#8a86a0;font-weight:600"> van '+eur(c.b)+'</small>':'')+'</b></div>'+(c.b>0?'<div class="balk"><i style="width:'+Math.round(p*100)+'%;background:'+(te?'#e58aa3':c.kleur)+'"></i></div>':'')+'</li>'; }).join('');
+  const donutKaart='<div class="vlak"><div style="max-width:210px;margin:0 auto">'+donut(m)+'</div>'+(bud>0?'<p class="klein">Totaal budget '+eur(bud)+' · uitgegeven '+eur(tot)+'</p>':'<p class="klein">'+(tot?'Zet bij Categorieën een budget neer, dan zie je wat er nog over is.':'Hier verschijnt je maandoverzicht zodra je iets noteert.')+'</p>')+'<ul class="lijst" style="margin-top:8px">'+rijen+'</ul><div class="voet" style="margin-top:6px"><button class="tekstknop" data-actie="gCatsOpen">Categorieën en budget aanpassen</button></div></div>';
+  const recent=gs().uitg.filter(u=>u.d.slice(0,7)===m).sort((a,b)=>b.d.localeCompare(a.d)||0).slice(0,15);
+  const lijst='<div class="vlak"><h3 class="fh">Laatst genoteerd</h3>'+(recent.length?'<ul class="lijst">'+recent.map(u=>{ const c=catVan(u.cat); return '<li><span class="bol" style="background:'+c.kleur+';border-color:'+c.kleur+'"></span><span class="tx">'+esc(u.n||c.naam)+'<br><small style="color:var(--zacht);font-weight:600">'+kort(u.d)+' · '+esc(c.naam)+'</small></span><b style="color:#15006b;white-space:nowrap">'+eur(u.bedrag)+'</b><button class="x" data-actie="gWis" data-id="'+u.id+'" aria-label="Verwijder">✕</button></li>'; }).join('')+'</ul>':'<p class="klein">Nog niets genoteerd in deze maand.</p>')+'</div>';
+  return nav+vorm+donutKaart+lijst;
+}
+ACTIES.gNav = el => { P.gm=mVer(P.gm,Number(el.dataset.d)); teken(0); };
+ACTIES.gCatKies = el => { P.gCat=el.dataset.id; $$('[data-actie=gCatKies]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.id===P.gCat)); };
+ACTIES.gUitgeef = () => {
+  const b=getal($('#g-bedrag').value), datum=$('#g-datum').value||vandaag(), n=$('#g-notitie').value.trim();
+  if(!b||b<=0){ toast('Vul eerst een bedrag in.'); return; }
+  if(!P.gCat){ toast('Kies eerst een categorie.'); return; }
+  gs().uitg.push({id:uid(),d:datum,cat:P.gCat,bedrag:Math.round(b*100)/100,n}); P.gm=datum.slice(0,7); bewaar(); teken(); toast('Genoteerd ✓'); springen();
+};
+ACTIES.gWis = el => { gs().uitg=gs().uitg.filter(u=>u.id!==el.dataset.id); bewaar(); teken(); toast('Weggehaald.'); };
+
+/* categorieën */
+ACTIES.gCatsOpen = () => ga('geldCats',null,true);
+SCHERMEN.geldCats = () => {
+  const cats=gs().cats;
+  return kop('Categorieën en budget','Vul per categorie in hoeveel je per maand wilt uitgeven. Leeg laten mag ook.','Terug')+
+   '<div class="vlak">'+cats.map(c=>'<div class="catrij"><span class="bol" style="background:'+c.kleur+';border-color:'+c.kleur+'"></span><input type="text" id="gc-n-'+c.id+'" value="'+esc(c.naam)+'" maxlength="30" aria-label="Naam"><input type="text" inputmode="decimal" id="gc-b-'+c.id+'" value="'+(c.b>0?String(c.b).replace('.',','):'')+'" placeholder="€ per maand" aria-label="Budget per maand"><button class="x" data-actie="gCatWeg" data-id="'+c.id+'" aria-label="Weghalen">✕</button></div>').join('')+
+   '<label class="veld" for="gc-nieuw">Nieuwe categorie</label><input type="text" id="gc-nieuw" maxlength="30" placeholder="Bijvoorbeeld: Huisdieren">'+
+   '<button class="knop groot-ok" data-actie="gCatsBewaar">Bewaar</button></div>';
+};
+const CATKL=['#9edcc2','#bca8c3','#f2a7ba','#f4b440','#9bcbe6','#f6c9a8','#d3bce6','#b1dfcd','#f2cdd7'];
+ACTIES.gCatsBewaar = () => {
+  gs().cats.forEach(c=>{ const n=$('#gc-n-'+c.id), b=$('#gc-b-'+c.id); if(n&&n.value.trim()) c.naam=n.value.trim(); if(b){ const v=getal(b.value); c.b=v>0?v:null; } });
+  const nw=$('#gc-nieuw').value.trim(); if(nw) gs().cats.push({id:uid(),naam:nw,kleur:CATKL[gs().cats.length%CATKL.length],b:null});
+  bewaar(); terug();
+};
+ACTIES.gCatWeg = el => {
+  if(gs().uitg.some(u=>u.cat===el.dataset.id)){ toast('Er staan nog uitgaven in deze categorie.'); return; }
+  gs().cats=gs().cats.filter(c=>c.id!==el.dataset.id); bewaar(); teken();
+};
+
+/* vaste lasten */
+const vastVolgende = v => { const nu=new Date(); nu.setHours(0,0,0,0); let m=mKey(nu); for(let i=0;i<3;i++){ const dag=Math.min(v.dag,dagenIn(m)); const [y,mm]=m.split('-').map(Number); const d=new Date(y,mm-1,dag); if(d>=nu && !(v.betaald||{})[m]) return {d,m}; m=mVer(m,1); } return null; };
+function gVast(){
+  const lijst=gs().vast, nu=mKey();
+  const tot=lijst.reduce((a,v)=>a+v.bedrag,0), nogOpen=lijst.filter(v=>!(v.betaald||{})[nu]).reduce((a,v)=>a+v.bedrag,0);
+  const nuD=new Date(); nuD.setHours(0,0,0,0);
+  const komt=lijst.map(v=>({v,x:vastVolgende(v)})).filter(o=>o.x && (o.x.d-nuD)/864e5<=14).sort((a,b)=>a.x.d-b.x.d);
+  const txt = d => { const n=Math.round((d-nuD)/864e5); return n===0?'vandaag':n===1?'morgen':'over '+n+' dagen'; };
+  const komtKaart='<div class="vlak"><h3 class="fh">Wat komt eraan</h3>'+(komt.length?'<ul class="lijst">'+komt.map(o=>'<li><span class="tx">'+esc(o.v.naam)+'<br><small style="color:var(--zacht);font-weight:600">'+txt(o.x.d)+' · '+o.x.d.getDate()+' '+MND[o.x.d.getMonth()]+'</small></span><b style="color:#15006b">'+eur(o.v.bedrag)+'</b></li>').join('')+'</ul>':'<p class="klein">'+(lijst.length?'De komende 14 dagen staat er niets open. 🌿':'Zet je vaste lasten hieronder neer, dan zie je wat er aan komt.')+'</p>')+'</div>';
+  const alle='<div class="vlak"><h3 class="fh">Deze maand ('+mNaam(nu)+')</h3>'+(lijst.length?'<ul class="lijst">'+lijst.slice().sort((a,b)=>a.dag-b.dag).map(v=>{ const i=lijst.indexOf(v), bet=(v.betaald||{})[nu]; return '<li class="'+(bet?'klaar':'')+'">'+vinkKnop('gVastVink',bet,'data-i="'+i+'"')+'<span class="tx">'+esc(v.naam)+'<br><small style="color:var(--zacht);font-weight:600">elke '+v.dag+'e</small></span><b style="color:#15006b;white-space:nowrap">'+eur(v.bedrag)+'</b><button class="chip" data-actie="gVastOpen" data-i="'+i+'" style="padding:5px 10px;font-size:12.5px">Aanpassen</button></li>'; }).join('')+'</ul><div class="stats" style="grid-template-columns:1fr 1fr"><div><b>'+eur(tot)+'</b><span class="klein">per maand</span></div><div><b>'+eur(nogOpen)+'</b><span class="klein">nog te betalen</span></div></div>':'<p class="klein">Nog geen vaste lasten. Denk aan huur of hypotheek, energie, verzekeringen en abonnementen.</p>')+'<button class="knop groot-ok" data-actie="gVastOpen" data-i="">+ Vaste last toevoegen</button></div>';
+  return komtKaart+alle;
+}
+ACTIES.gVastVink = el => { const v=gs().vast[+el.dataset.i], m=mKey(); v.betaald=v.betaald||{}; v.betaald[m]=!v.betaald[m]; bewaar(); teken(); if(v.betaald[m]) springen(); };
+ACTIES.gVastOpen = el => { const i=el.dataset.i; P.gVastI = i===''||i==null ? -1 : +i; ga('geldVast',null,true); };
+SCHERMEN.geldVast = () => {
+  const v=P.gVastI>=0?gs().vast[P.gVastI]:{};
+  return kop(P.gVastI>=0?'Vaste last aanpassen':'Nieuwe vaste last','Iets dat elke maand terugkomt.','Terug')+
+   '<div class="vlak"><label class="veld" style="margin-top:0" for="gv-naam">Wat is het?</label><input type="text" id="gv-naam" value="'+esc(v.naam||'')+'" maxlength="40" placeholder="Bijvoorbeeld: Internet">'+
+   '<label class="veld" for="gv-bedrag">Bedrag per maand</label><input type="text" inputmode="decimal" id="gv-bedrag" value="'+(v.bedrag!=null?String(v.bedrag).replace('.',','):'')+'" placeholder="Bijvoorbeeld 45">'+
+   '<label class="veld" for="gv-dag">Op welke dag van de maand?</label><input type="text" inputmode="numeric" id="gv-dag" value="'+(v.dag||'')+'" placeholder="1 tot 31">'+
+   '<button class="knop groot-ok" data-actie="gVastBewaar">Bewaar</button>'+(P.gVastI>=0?'<div class="voet"><button class="tekstknop" data-actie="gVastWeg">Weghalen</button></div>':'')+'</div>';
+};
+ACTIES.gVastBewaar = () => {
+  const naam=$('#gv-naam').value.trim(), b=getal($('#gv-bedrag').value), dag=Math.round(getal($('#gv-dag').value)||0);
+  if(!naam||!b||b<=0||dag<1||dag>31){ toast('Vul een naam, een bedrag en een dag (1 tot 31) in.'); return; }
+  if(P.gVastI>=0){ Object.assign(gs().vast[P.gVastI],{naam,bedrag:b,dag}); } else gs().vast.push({id:uid(),naam,bedrag:b,dag,betaald:{}});
+  bewaar(); terug();
+};
+ACTIES.gVastWeg = () => { gs().vast.splice(P.gVastI,1); bewaar(); terug(); };
+
+/* spaarpotjes */
+const potBedrag = p => Math.round(((p.start||0)+(p.log||[]).reduce((a,b)=>a+b,0))*100)/100;
+function gPotjes(){
+  const l=gs().potjes;
+  const kaarten=l.map((p,i)=>{ const g=potBedrag(p), pct=p.doel>0?Math.min(1,g/p.doel):0, klaar=g>=p.doel;
+    return '<div class="vlak"><h3 class="fh">'+esc(p.naam)+'</h3>'+flesje(pct,p.vorm)+
+     '<div class="stats" style="grid-template-columns:1fr 1fr"><div><b>'+eur(g)+'</b><span class="klein">gespaard</span></div><div><b>'+eur(p.doel)+'</b><span class="klein">doel</span></div></div>'+
+     '<p class="klein">'+(klaar?'Gehaald! Je droom mag het huis in. 🎉':'Nog '+eur(p.doel-g)+' te gaan.')+'</p>'+
+     '<div class="chips" style="justify-content:center;margin-top:8px">'+[5,10,25,50].map(b=>'<button class="chip" data-actie="gPotPlus" data-i="'+i+'" data-b="'+b+'">+ '+eur(b)+'</button>').join('')+'</div>'+
+     '<div class="rij" style="margin-top:10px;flex-wrap:nowrap"><input type="text" inputmode="decimal" id="gp-eigen-'+i+'" placeholder="Eigen bedrag" aria-label="Eigen bedrag" style="max-width:140px"><button class="knop lijn" data-actie="gPotEigen" data-i="'+i+'">Erbij</button><button class="chip" data-actie="gPotMin" data-i="'+i+'" '+((p.log||[]).length?'':'disabled style="opacity:.4"')+'>Laatste terug</button></div>'+
+     '<div class="voet" style="margin-top:6px"><button class="tekstknop" data-actie="gPotOpen" data-i="'+i+'">Aanpassen</button></div></div>'; }).join('');
+  return (l.length?kaarten:'<div class="vlak" style="text-align:center"><p class="klein" style="margin:0">Een spaarpotje is een droom met een bedrag erbij: een vakantie, iets moois voor thuis of gewoon een buffer.</p></div>')+'<button class="knop groot-ok" data-actie="gPotOpen" data-i="" style="margin-bottom:14px">+ Nieuw spaarpotje</button>';
+}
+const potPlus = (i,b) => { const p=gs().potjes[i], voor=potBedrag(p); p.log=p.log||[]; p.log.push(Math.round(b*100)/100); bewaar(); teken(); springen(); if(voor<p.doel && potBedrag(p)>=p.doel){ confetti(); toast('Spaarpotje vol! 🎉'); } };
+ACTIES.gPotPlus = el => potPlus(+el.dataset.i, Number(el.dataset.b));
+ACTIES.gPotEigen = el => { const b=getal($('#gp-eigen-'+el.dataset.i).value); if(!b||b<=0){ toast('Vul een bedrag in.'); return; } potPlus(+el.dataset.i,b); };
+ACTIES.gPotMin = el => { const p=gs().potjes[+el.dataset.i]; if(p.log&&p.log.length){ p.log.pop(); bewaar(); teken(); } };
+ACTIES.gPotOpen = el => { const i=el.dataset.i; P.gPotI = i===''||i==null ? -1 : +i; P.gPotVorm = P.gPotI>=0 ? gs().potjes[P.gPotI].vorm : 'fles'; ga('geldPot',null,true); };
+SCHERMEN.geldPot = () => {
+  const p=P.gPotI>=0?gs().potjes[P.gPotI]:{};
+  return kop(P.gPotI>=0?'Spaarpotje aanpassen':'Nieuw spaarpotje','Waar spaar je voor?','Terug')+
+   '<div class="vlak"><label class="veld" style="margin-top:0" for="gp-naam">Naam</label><input type="text" id="gp-naam" value="'+esc(p.naam||'')+'" maxlength="40" placeholder="Bijvoorbeeld: Zomervakantie">'+
+   '<label class="veld" for="gp-doel">Hoeveel wil je sparen?</label><input type="text" inputmode="decimal" id="gp-doel" value="'+(p.doel!=null?String(p.doel).replace('.',','):'')+'" placeholder="Bijvoorbeeld 1500">'+
+   '<label class="veld" for="gp-start">Al gespaard (mag leeg)</label><input type="text" inputmode="decimal" id="gp-start" value="'+(p.start?String(p.start).replace('.',','):'')+'" placeholder="0">'+
+   '<label class="veld">Welk plaatje vult zich?</label><div class="chips">'+Object.entries(VORMEN).map(([id,v])=>'<button class="chip" data-actie="gPotVorm" data-v="'+id+'" aria-pressed="'+(P.gPotVorm===id)+'">'+v.naam+'</button>').join('')+'</div>'+
+   '<button class="knop groot-ok" data-actie="gPotBewaar">Bewaar</button>'+(P.gPotI>=0?'<div class="voet"><button class="tekstknop" data-actie="gPotWeg">Potje weghalen</button></div>':'')+'</div>';
+};
+ACTIES.gPotVorm = el => { P.gPotVorm=el.dataset.v; $$('[data-actie=gPotVorm]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===P.gPotVorm)); };
+ACTIES.gPotBewaar = () => {
+  const naam=$('#gp-naam').value.trim(), doel=getal($('#gp-doel').value), start=getal($('#gp-start').value)||0;
+  if(!naam||!doel||doel<=0){ toast('Vul een naam en een bedrag in.'); return; }
+  if(P.gPotI>=0) Object.assign(gs().potjes[P.gPotI],{naam,doel,start,vorm:P.gPotVorm}); else gs().potjes.push({id:uid(),naam,doel,start,vorm:P.gPotVorm,log:[]});
+  bewaar(); terug();
+};
+ACTIES.gPotWeg = () => { gs().potjes.splice(P.gPotI,1); bewaar(); terug(); };
+
+/* ---------- GEZIN EN HUIS ---------- */
+const ZTABS=[['huis','Huis'],['wiel','Wiel'],['jarig','Jarig'],['uitjes','Uitjes'],['samen','Samen']];
+SCHERMEN.gezin = () => kop('Gezin en huis','Alles voor thuis, in één huisje.')+'<div class="seg s5" role="tablist">'+ZTABS.map(([i,n])=>'<button data-actie="zTab" data-t="'+i+'" aria-pressed="'+(P.zTab===i)+'">'+n+'</button>').join('')+'</div>'+({huis:zHuis,wiel:zWiel,jarig:zJarig,uitjes:zUitjes,samen:zSamen}[P.zTab])();
+ACTIES.zTab = el => { P.zTab=el.dataset.t; teken(0); };
+
+/* huishouden */
+const taakVandaag = (t,k) => t.freq==='dag' || (t.dagen||[]).includes((vanKey(k).getDay()+6)%7);
+function zHuis(){
+  const k=vandaag(), taken=zg().taken, vandaagL=taken.map((t,i)=>({t,i})).filter(o=>taakVandaag(o.t,k));
+  const gedaan=(zg().gedaan[k]||{}), klaar=vandaagL.filter(o=>gedaan[o.t.id]).length;
+  const kaart = vandaagL.length ? '<div class="vlak"><div class="rij" style="flex-wrap:nowrap;align-items:center;justify-content:flex-start;gap:16px"><div class="ringkl" style="width:110px;flex:none">'+ring(klaar/vandaagL.length,'#9edcc2',klaar+'/'+vandaagL.length,'vandaag')+'</div><p class="mini" style="margin:0;flex:1;min-width:0">'+(klaar===vandaagL.length?'Alles gedaan voor vandaag. Lekker rustig! 🌿':'Eén ding tegelijk. Wat je niet haalt, mag morgen.')+'</p></div><ul class="lijst" style="margin-top:8px">'+vandaagL.map(o=>'<li class="'+(gedaan[o.t.id]?'klaar':'')+'">'+vinkKnop('zTaakVink',gedaan[o.t.id],'data-id="'+o.t.id+'"')+'<span class="tx">'+esc(o.t.naam)+(o.t.wie?'<br><small style="color:var(--zacht);font-weight:600">'+esc(o.t.wie)+'</small>':'')+'</span></li>').join('')+'</ul></div>' : '';
+  const alle='<div class="vlak"><h3 class="fh">Alle taken</h3>'+(taken.length?'<ul class="lijst">'+taken.map((t,i)=>'<li><span class="tx">'+esc(t.naam)+'<br><small style="color:var(--zacht);font-weight:600">'+(t.freq==='dag'?'elke dag':(t.dagen||[]).map(d=>DN[d]).join(' ')||'elke week')+(t.wie?' · '+esc(t.wie):'')+'</small></span><button class="chip" data-actie="zTaakOpen" data-i="'+i+'" style="padding:5px 10px;font-size:12.5px">Aanpassen</button></li>').join('')+'</ul>':'<p class="klein">Nog geen taken. Begin met een paar kleine dingen, of kies het voorbeeldlijstje.</p>')+
+   '<button class="knop groot-ok" data-actie="zTaakOpen" data-i="">+ Taak toevoegen</button>'+(taken.length?'':'<div class="voet"><button class="tekstknop" data-actie="zVoorbeeld">Voorbeeldlijstje gebruiken</button></div>')+'</div>';
+  return kaart+alle;
+}
+ACTIES.zTaakVink = el => { const k=vandaag(), g=zg().gedaan; g[k]=g[k]||{}; g[k][el.dataset.id]=!g[k][el.dataset.id]; bewaar(); teken(); if(g[k][el.dataset.id]) springen(); };
+ACTIES.zVoorbeeld = () => { [['Afwasmachine uitruimen','dag',[]],['Wasje draaien','week',[0,3]],['Stofzuigen','week',[1,5]],['Badkamer poetsen','week',[5]],['Afval buiten zetten','week',[2]],['Bedden verschonen','week',[6]]].forEach(([naam,freq,dagen])=>zg().taken.push({id:uid(),naam,freq,dagen,wie:''})); bewaar(); teken(); };
+ACTIES.zTaakOpen = el => { const i=el.dataset.i; P.zTaakI = i===''||i==null ? -1 : +i; const t=P.zTaakI>=0?zg().taken[P.zTaakI]:null; P.zTaakFreq=t?t.freq:'dag'; P.zTaakDagen=t?[...(t.dagen||[])]:[]; P.zTaakWie=t?t.wie||'':''; ga('gezinTaak',null,true); };
+SCHERMEN.gezinTaak = () => {
+  const t=P.zTaakI>=0?zg().taken[P.zTaakI]:{};
+  return kop(P.zTaakI>=0?'Taak aanpassen':'Nieuwe taak','Klein en haalbaar werkt het best.','Terug')+
+   '<div class="vlak"><label class="veld" style="margin-top:0" for="zt-naam">Wat moet er gebeuren?</label><input type="text" id="zt-naam" value="'+esc(t.naam||'')+'" maxlength="50" placeholder="Bijvoorbeeld: Stofzuigen">'+
+   '<label class="veld">Hoe vaak?</label><div class="chips"><button class="chip" data-actie="zTaakFreq" data-f="dag" aria-pressed="'+(P.zTaakFreq==='dag')+'">Elke dag</button><button class="chip" data-actie="zTaakFreq" data-f="week" aria-pressed="'+(P.zTaakFreq==='week')+'">Op vaste dagen</button></div>'+
+   '<div id="zt-dagen" style="'+(P.zTaakFreq==='week'?'':'display:none')+'"><label class="veld">Welke dagen?</label><div class="chips">'+DN.map((n,i)=>'<button class="chip" data-actie="zTaakDag" data-d="'+i+'" aria-pressed="'+P.zTaakDagen.includes(i)+'">'+n+'</button>').join('')+'</div></div>'+
+   '<label class="veld" for="zt-wie">Wie doet het? (mag leeg)</label><input type="text" id="zt-wie" value="'+esc(P.zTaakWie)+'" maxlength="30" placeholder="Bijvoorbeeld: samen">'+
+   '<button class="knop groot-ok" data-actie="zTaakBewaar">Bewaar</button>'+(P.zTaakI>=0?'<div class="voet"><button class="tekstknop" data-actie="zTaakWeg">Taak weghalen</button></div>':'')+'</div>';
+};
+ACTIES.zTaakFreq = el => { P.zTaakFreq=el.dataset.f; $$('[data-actie=zTaakFreq]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.f===P.zTaakFreq)); $('#zt-dagen').style.display=P.zTaakFreq==='week'?'':'none'; };
+ACTIES.zTaakDag = el => { const d=Number(el.dataset.d), i=P.zTaakDagen.indexOf(d); if(i>=0) P.zTaakDagen.splice(i,1); else P.zTaakDagen.push(d); el.setAttribute('aria-pressed',P.zTaakDagen.includes(d)); };
+ACTIES.zTaakBewaar = () => {
+  const naam=$('#zt-naam').value.trim(); if(!naam){ toast('Geef de taak een naam.'); return; }
+  if(P.zTaakFreq==='week' && !P.zTaakDagen.length){ toast('Kies minstens één dag.'); return; }
+  const nieuw={naam,freq:P.zTaakFreq,dagen:P.zTaakFreq==='week'?[...P.zTaakDagen].sort():[],wie:$('#zt-wie').value.trim()};
+  if(P.zTaakI>=0) Object.assign(zg().taken[P.zTaakI],nieuw); else zg().taken.push(Object.assign({id:uid()},nieuw));
+  bewaar(); terug();
+};
+ACTIES.zTaakWeg = () => { zg().taken.splice(P.zTaakI,1); bewaar(); terug(); };
+
+/* kluswiel */
+const WIELKL=['#f2cdd7','#b1dfcd','#f4d89a','#d3bce6','#bfe0f0','#f6c9a8'];
+function wielSvg(){
+  const pers=zg().personen, n=pers.length; const hoek=zg().wielHoek||0;
+  if(n<2) return '<p class="klein">Voeg minstens twee mensen toe, dan kan het wiel draaien.</p>';
+  const R=100, cx=110, cy=110, a=2*Math.PI/n; let s='';
+  pers.forEach((p,i)=>{
+    const a0=i*a-Math.PI/2, a1=(i+1)*a-Math.PI/2, x0=cx+R*Math.cos(a0), y0=cy+R*Math.sin(a0), x1=cx+R*Math.cos(a1), y1=cy+R*Math.sin(a1);
+    const am=(a0+a1)/2, tx=cx+R*.62*Math.cos(am), ty=cy+R*.62*Math.sin(am), rot=am*180/Math.PI+(Math.cos(am)<0?180:0);
+    s+='<path d="M'+cx+' '+cy+' L'+x0+' '+y0+' A'+R+' '+R+' 0 '+(n===2?1:0)+' 1 '+x1+' '+y1+'Z" fill="'+WIELKL[i%WIELKL.length]+'" stroke="#fff" stroke-width="3"/><text x="'+tx+'" y="'+ty+'" transform="rotate('+rot+' '+tx+' '+ty+')" text-anchor="middle" dominant-baseline="middle" font-size="'+(n>5?11:13.5)+'" font-weight="700" fill="#15006b" font-family="Quicksand,sans-serif">'+esc(p.length>11?p.slice(0,10)+'…':p)+'</text>';
+  });
+  return '<svg viewBox="0 0 220 230" style="width:78%;max-width:300px;display:block;margin:16px auto 0"><g id="wiel" style="transform-origin:110px 110px;transform:rotate('+hoek+'deg)">'+s+'<circle cx="110" cy="110" r="14" fill="#fff" stroke="#15006b" stroke-width="3"/></g><path d="M110 2 L98 -10 H122Z" transform="translate(0 14)" fill="#f4b440" stroke="#15006b" stroke-width="3" stroke-linejoin="round"/></svg>';
+}
+function zWiel(){
+  const pers=zg().personen, kl=zg().klussen, last=zg().wielLaatste, ver=zg().verdeling;
+  const personen='<div class="vlak"><h3 class="fh">Wie doen er mee?</h3><div class="chips">'+pers.map((p,i)=>'<span class="chip" style="display:inline-flex;align-items:center;gap:6px">'+esc(p)+'<button class="x" data-actie="zPersWeg" data-i="'+i+'" aria-label="Weghalen" style="width:22px;height:22px">✕</button></span>').join('')+'</div><div class="rij" style="margin-top:10px;flex-wrap:nowrap"><input type="text" id="z-pers" maxlength="20" placeholder="Naam toevoegen" aria-label="Naam"><button class="knop lijn" data-actie="zPersPlus">Erbij</button></div></div>';
+  const klussen='<div class="vlak"><h3 class="fh">Klussen</h3>'+(kl.length?'<div class="chips">'+kl.map((k,i)=>'<span class="chip" data-actie="zKlusKies" data-i="'+i+'" aria-pressed="'+(P.zKlus===i)+'" role="button" style="display:inline-flex;align-items:center;gap:6px">'+esc(k)+'<button class="x" data-actie="zKlusWeg" data-i="'+i+'" aria-label="Weghalen" style="width:22px;height:22px">✕</button></span>').join('')+'</div>':'<p class="klein" style="margin:0 0 6px">Nog geen klussen. Schrijf er een paar op.</p>')+
+   '<div class="rij" style="margin-top:10px;flex-wrap:nowrap"><input type="text" id="z-klus" maxlength="40" placeholder="Bijvoorbeeld: Auto wassen" aria-label="Klus"><button class="knop lijn" data-actie="zKlusPlus">Erbij</button></div></div>';
+  const wiel='<div class="vlak" style="text-align:center"><h3 class="fh">Het kluswiel</h3>'+wielSvg()+
+   (pers.length>=2?'<p class="klein">'+(kl.length?(P.zKlus!=null&&kl[P.zKlus]?'Klus: <b>'+esc(kl[P.zKlus])+'</b>. ':'Tik hierboven een klus aan, of draai gewoon. ')+'':'Draai om te zien wie er aan de beurt is. ')+'</p><button class="knop groot-ok" data-actie="zDraai">Draai het wiel</button>':'')+
+   (last?'<div class="uitslag">'+(last.klus?esc(last.klus)+': ':'')+'<b>'+esc(last.wie)+'</b> 🎉</div>':'')+
+   (pers.length>=2&&kl.length?'<div class="voet"><button class="tekstknop" data-actie="zVerdeel">Alle klussen eerlijk verdelen</button></div>':'')+
+   (ver&&ver.length?'<ul class="lijst" style="text-align:left;margin-top:8px">'+ver.map(v=>'<li><span class="tx">'+esc(v.klus)+'</span><b style="color:#15006b">'+esc(v.wie)+'</b></li>').join('')+'</ul>':'')+'</div>';
+  return wiel+personen+klussen;
+}
+ACTIES.zPersPlus = () => { const n=$('#z-pers').value.trim(); if(!n) return; zg().personen.push(n); bewaar(); teken(); };
+ACTIES.zPersWeg = el => { zg().personen.splice(+el.dataset.i,1); zg().wielLaatste=null; zg().verdeling=[]; bewaar(); teken(); };
+ACTIES.zKlusPlus = () => { const n=$('#z-klus').value.trim(); if(!n) return; zg().klussen.push(n); bewaar(); teken(); };
+ACTIES.zKlusWeg = (el,e) => { e.stopPropagation(); zg().klussen.splice(+el.dataset.i,1); P.zKlus=null; zg().verdeling=[]; bewaar(); teken(); };
+ACTIES.zKlusKies = (el,e) => { if(e.target.closest('[data-actie=zKlusWeg]')) return; const i=Number(el.dataset.i); P.zKlus = P.zKlus===i ? null : i; teken(); };
+ACTIES.zDraai = () => {
+  if(P.zDraait) return; const pers=zg().personen; if(pers.length<2) return;
+  P.zDraait=true; const n=pers.length, seg=360/n, winnaar=Math.floor(Math.random()*n), jitter=(Math.random()-.5)*seg*.6;
+  const doel=((360-(winnaar*seg+seg/2+jitter))%360+360)%360, oud=((zg().wielHoek||0)%360+360)%360;
+  const nieuw=(zg().wielHoek||0)+((doel-oud+360)%360)+360*5;
+  const el=$('#wiel'); if(!el){ P.zDraait=false; return; }
+  el.style.transition='transform 3.8s cubic-bezier(.12,.7,.1,1)'; requestAnimationFrame(()=>requestAnimationFrame(()=>{ el.style.transform='rotate('+nieuw+'deg)'; }));
+  setTimeout(()=>{ zg().wielHoek=nieuw%360; const kl=zg().klussen[P.zKlus]; zg().wielLaatste={klus:kl||'',wie:pers[winnaar]}; zg().verdeling=[]; bewaar(); P.zDraait=false; if(HUIDIG&&HUIDIG.id==='gezin'&&P.zTab==='wiel'){ teken(); confetti(); } },3900);
+};
+ACTIES.zVerdeel = () => {
+  const pers=zg().personen.slice(), kl=zg().klussen.slice(); for(let i=kl.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [kl[i],kl[j]]=[kl[j],kl[i]]; }
+  const start=Math.floor(Math.random()*pers.length); zg().verdeling=kl.map((k,i)=>({klus:k,wie:pers[(start+i)%pers.length]})); zg().wielLaatste=null; bewaar(); teken(); toast('Verdeeld! ✨');
+};
+
+/* verjaardagen */
+const MAANDKORT=['jan','feb','mrt','apr','mei','jun','jul','aug','sep','okt','nov','dec'];
+function volgendeJarig(j){
+  const nu=new Date(); nu.setHours(0,0,0,0); let jaar=nu.getFullYear(); let d=new Date(jaar,j.maand-1,j.dag);
+  if(d<nu){ jaar++; d=new Date(jaar,j.maand-1,j.dag); }
+  return {d, dagen:Math.round((d-nu)/864e5), wordt:j.jaar?jaar-j.jaar:null};
+}
+function zJarig(){
+  const l=zg().jarig.map((j,i)=>({j,i,v:volgendeJarig(j)})).sort((a,b)=>a.v.dagen-b.v.dagen);
+  const txt = v => v.dagen===0?'vandaag! 🎉':v.dagen===1?'morgen':'over '+v.dagen+' dagen';
+  const kaart='<div class="vlak"><h3 class="fh">Jarig</h3>'+(l.length?'<ul class="lijst">'+l.map(o=>'<li><span class="tx" style="'+(o.v.dagen<=7?'':'')+'">'+(o.v.dagen<=7?'🎂 ':'')+esc(o.j.naam)+'<br><small style="color:var(--zacht);font-weight:600">'+o.j.dag+' '+MND[o.j.maand-1]+(o.v.wordt!=null?' · wordt '+o.v.wordt:'')+'</small></span><b style="color:'+(o.v.dagen<=7?'#c2556f':'#15006b')+';white-space:nowrap">'+txt(o.v)+'</b><button class="chip" data-actie="zJarOpen" data-i="'+o.i+'" style="padding:5px 10px;font-size:12.5px">Aanpassen</button></li>').join('')+'</ul>':'<p class="klein">Nog geen verjaardagen. Zet ze hier neer, dan tel ik voor je af.</p>')+'<button class="knop groot-ok" data-actie="zJarOpen" data-i="">+ Verjaardag toevoegen</button></div>';
+  return kaart;
+}
+ACTIES.zJarOpen = el => { const i=el.dataset.i; P.zJarI = i===''||i==null ? -1 : +i; ga('gezinJarig',null,true); };
+SCHERMEN.gezinJarig = () => {
+  const j=P.zJarI>=0?zg().jarig[P.zJarI]:{};
+  return kop(P.zJarI>=0?'Verjaardag aanpassen':'Nieuwe verjaardag','Het jaar mag je leeg laten.','Terug')+
+   '<div class="vlak"><label class="veld" style="margin-top:0" for="zj-naam">Wie is er jarig?</label><input type="text" id="zj-naam" value="'+esc(j.naam||'')+'" maxlength="40" placeholder="Naam">'+
+   '<label class="veld" for="zj-dag">Dag</label><input type="text" inputmode="numeric" id="zj-dag" value="'+(j.dag||'')+'" placeholder="1 tot 31">'+
+   '<label class="veld" for="zj-maand">Maand</label><select id="zj-maand">'+MND.map((m,i)=>'<option value="'+(i+1)+'"'+((j.maand||1)===i+1?' selected':'')+'>'+m+'</option>').join('')+'</select>'+
+   '<label class="veld" for="zj-jaar">Geboortejaar (mag leeg)</label><input type="text" inputmode="numeric" id="zj-jaar" value="'+(j.jaar||'')+'" placeholder="Bijvoorbeeld 2015">'+
+   '<button class="knop groot-ok" data-actie="zJarBewaar">Bewaar</button>'+(P.zJarI>=0?'<div class="voet"><button class="tekstknop" data-actie="zJarWeg">Weghalen</button></div>':'')+'</div>';
+};
+ACTIES.zJarBewaar = () => {
+  const naam=$('#zj-naam').value.trim(), dag=Math.round(getal($('#zj-dag').value)||0), maand=Number($('#zj-maand').value), jr=Math.round(getal($('#zj-jaar').value)||0);
+  if(!naam||dag<1||dag>dagenIn('2024-'+zz(maand))){ toast('Vul een naam en een geldige dag in.'); return; }
+  const nieuw={naam,dag,maand,jaar:jr>1900&&jr<=new Date().getFullYear()?jr:null};
+  if(P.zJarI>=0) Object.assign(zg().jarig[P.zJarI],nieuw); else zg().jarig.push(Object.assign({id:uid()},nieuw));
+  bewaar(); terug();
+};
+ACTIES.zJarWeg = () => { zg().jarig.splice(P.zJarI,1); bewaar(); terug(); };
+
+/* uitjes */
+function zUitjes(){
+  const l=zg().uitjes, nu=vandaag();
+  const idx=l.map((u,i)=>({u,i}));
+  const gepland=idx.filter(o=>!o.u.gedaan&&o.u.datum).sort((a,b)=>a.u.datum.localeCompare(b.u.datum));
+  const ideeen=idx.filter(o=>!o.u.gedaan&&!o.u.datum), gedaan=idx.filter(o=>o.u.gedaan).reverse();
+  const rij=o=>'<li class="'+(o.u.gedaan?'klaar':'')+'">'+vinkKnop('zUitVink',o.u.gedaan,'data-i="'+o.i+'"')+'<span class="tx">'+esc(o.u.naam)+(o.u.datum?'<br><small style="color:var(--zacht);font-weight:600">'+kort(o.u.datum)+(o.u.datum<nu&&!o.u.gedaan?' · al geweest?':'')+'</small>':'')+'</span><button class="x" data-actie="zUitWeg" data-i="'+o.i+'" aria-label="Weghalen">✕</button></li>';
+  const kaart=(t,a)=>a.length?'<div class="vlak"><h3 class="fh">'+t+'</h3><ul class="lijst">'+a.map(rij).join('')+'</ul></div>':'';
+  return '<div class="vlak"><h3 class="fh">Een leuk uitje of gezinsmoment</h3><label class="veld" style="margin-top:4px" for="z-uitje">Wat wil je doen?</label><input type="text" id="z-uitje" maxlength="60" placeholder="Bijvoorbeeld: Pannenkoeken eten" autocomplete="off"><label class="veld" for="z-uitdat">Wanneer? (mag leeg)</label><input type="date" id="z-uitdat"><button class="knop groot-ok" data-actie="zUitPlus">Erbij</button>'+(ideeen.length?'<div class="voet"><button class="tekstknop" data-actie="zUitVerras">Verras me met een idee</button></div><div id="z-verras"></div>':'')+'</div>'+kaart('Gepland',gepland)+kaart('Ideeën',ideeen)+kaart('Al gedaan 🎉',gedaan);
+}
+ACTIES.zUitPlus = () => { const n=$('#z-uitje').value.trim(), d=$('#z-uitdat').value; if(!n){ toast('Schrijf eerst op wat je wilt doen.'); return; } zg().uitjes.push({id:uid(),naam:n,datum:d||'',gedaan:false}); bewaar(); teken(); toast('Erbij! ✨'); };
+ACTIES.zUitVink = el => { const u=zg().uitjes[+el.dataset.i]; u.gedaan=!u.gedaan; if(u.gedaan) u.klaarOp=vandaag(); bewaar(); teken(); if(u.gedaan){ springen(); toast('Fijn moment erbij! 💛'); } };
+ACTIES.zUitWeg = el => { zg().uitjes.splice(+el.dataset.i,1); bewaar(); teken(); };
+ACTIES.zUitVerras = () => { const o=zg().uitjes.filter(u=>!u.gedaan&&!u.datum); if(!o.length) return; const u=o[Math.floor(Math.random()*o.length)]; $('#z-verras').innerHTML='<div class="uitslag">'+esc(u.naam)+' ✨</div>'; };
+
+/* samen */
+function samenWeek(){ const m=maandag(), s=zg().samen; let aantal=0; Object.keys(s.stand||{}).forEach(k=>{ const d=vanKey(k); const diff=Math.round((d-m)/864e5); if(diff>=0&&diff<7) aantal+=s.stand[k]; }); return aantal; }
+function samenJaar(){ const s=zg().samen, jr=String(new Date().getFullYear()); return Object.keys(s.stand||{}).filter(k=>k.startsWith(jr)).reduce((a,k)=>a+s.stand[k],0); }
+function zSamen(){
+  const s=zg().samen;
+  if(!s.doel || P.zSamenEdit){
+    return '<div class="vlak"><h3 class="fh">Jullie samen-doel</h3><p class="klein" style="text-align:left;margin:0 0 6px">Een klein doel voor jullie tweeën. Bijvoorbeeld: een date, een wandeling of een spelletjesavond.</p>'+
+     '<label class="veld" for="zs-doel">Wat doen jullie samen?</label><input type="text" id="zs-doel" maxlength="50" value="'+esc(s.doel||'')+'" placeholder="Bijvoorbeeld: Date night">'+
+     '<label class="veld" for="zs-aantal">Hoe vaak dit jaar?</label><input type="text" inputmode="numeric" id="zs-aantal" value="'+(s.aantal||'')+'" placeholder="Bijvoorbeeld 12">'+
+     '<button class="knop groot-ok" data-actie="zSamenBewaar">Bewaar</button></div>';
+  }
+  const jaar=samenJaar(), wk=samenWeek(), p=s.aantal>0?Math.min(1,jaar/s.aantal):0;
+  return '<div class="vlak" style="text-align:center"><h3 class="fh">'+esc(s.doel)+'</h3><div style="max-width:170px;margin:0 auto">'+ring(p,'#f2a7ba',jaar+(s.aantal?'/'+s.aantal:''),'dit jaar')+'</div>'+
+   '<p class="klein">Deze week: <b>'+wk+'</b> keer samen</p>'+
+   '<button class="knop groot-ok" data-actie="zSamenPlus">Gedaan met z\'n tweeën</button>'+
+   '<div class="voet"><button class="tekstknop" data-actie="zSamenMin">Laatste terug</button></div></div>'+
+   '<div class="voet"><button class="tekstknop" data-actie="zSamenDeel">Deel onze week</button><button class="tekstknop" data-actie="zSamenEdit">Doel aanpassen</button></div>';
+}
+ACTIES.zSamenBewaar = () => { const d=$('#zs-doel').value.trim(); if(!d){ toast('Geef jullie doel een naam.'); return; } const s=zg().samen; s.doel=d; s.aantal=Math.round(getal($('#zs-aantal').value)||0)||null; P.zSamenEdit=false; bewaar(); teken(0); };
+ACTIES.zSamenEdit = () => { P.zSamenEdit=true; teken(0); };
+ACTIES.zSamenPlus = () => { const s=zg().samen, k=vandaag(); s.stand=s.stand||{}; s.stand[k]=(s.stand[k]||0)+1; bewaar(); teken(); springen(); const j=samenJaar(); if(s.aantal&&j===s.aantal){ confetti(); toast('Jullie doel is gehaald! 🎉'); } else toast('Fijn, samen! 💛'); };
+ACTIES.zSamenMin = () => { const s=zg().samen, ks=Object.keys(s.stand||{}).filter(k=>s.stand[k]>0).sort(); if(!ks.length) return; const k=ks[ks.length-1]; s.stand[k]--; if(!s.stand[k]) delete s.stand[k]; bewaar(); teken(); };
+ACTIES.zSamenDeel = async () => { const s=zg().samen; const tekst='Onze week in Wolkjesdorpje: '+samenWeek()+' keer '+s.doel.toLowerCase()+' samen. ☁️'; try{ if(navigator.share){ await navigator.share({text:tekst}); } else { await navigator.clipboard.writeText(tekst); toast('Tekst gekopieerd.'); } }catch(e){} };
+
+/* ---------- badges in het dorp ---------- */
+const _bouwDorp2 = bouwDorp;
+bouwDorp = function(){
+  _bouwDorp2();
+  const zet=(id,html)=>{ if(!html) return; const k=$('.kaart[data-id="'+id+'"]'); if(!k) return; let e=k.querySelector('.badge'); if(!e){ e=document.createElement('div'); e.className='badge'; k.insertBefore(e,k.firstChild); } e.innerHTML=html; };
+  const {tot,bud}=geldMaandCijfers(mKey()); if(bud>0) zet('geld', tot>bud?'erover':eur(bud-tot)+' over');
+  const nu=zg().jarig.map(j=>volgendeJarig(j)).sort((a,b)=>a.dagen-b.dagen)[0];
+  if(nu && nu.dagen<=14) zet('gezin','🎂 '+(nu.dagen===0?'vandaag':nu.dagen+' d'));
+};
+
 /* ---------- dagelijks ---------- */
 function springen(){ const g=$('#wlichaam'); if(!g) return; g.classList.remove('zweef'); g.classList.add('spring'); setTimeout(()=>{ g.classList.remove('spring'); g.classList.add('zweef'); },750); }
 $('#scene').addEventListener('click', e => { if(e.target.closest('.huis')||e.target.closest('.dagdelen')||e.target.closest('.tandwiel')) return; const r=$('#scene').getBoundingClientRect(); const x=e.clientX-r.left, y=e.clientY-r.top; if(y>300&&x>110&&x<290){ springen(); const n=S.inst.naam; const z=['Hoi'+(n?' '+n:'')+'! Ik woon hier in het dorpje. ☁️','Tik maar op een huisje, ik wacht wel.','Wat gezellig dat je er bent!']; $('#ballon').textContent=z[Math.floor(Math.random()*z.length)]; } });
 $('#tandwiel').onclick = () => open('instellingen');
-$$('#dagdelen button').forEach(b => b.onclick = () => { DD=b.dataset.d; render(); });
+$$('#dagdelen button').forEach(b => b.onclick = () => { DD=b.dataset.d; DDHAND = DD===dagdeelNu() ? 0 : Date.now(); render(); });
 function render(){ groet(); bouwTafereel(); bouwDorp(); }
 render();
 if(!S.inst.onboard){ P.ob={stap:1}; ga('welkom',null,false); }
-setInterval(() => { if(!$('#blad').classList.contains('open')){ const u=new Date().getHours(); const nieuw=u<6||u>=22?'nacht':u<11?'ochtend':u<18?'dag':'avond'; bouwDorp(); } }, 60000);
+function dagdeelSync(){ if(DDHAND && Date.now()-DDHAND>45000) DDHAND=0; if(DDHAND) return false; const nieuw=dagdeelNu(); if(nieuw===DD) return false; DD=nieuw; return true; }
+setInterval(() => { if($('#blad').classList.contains('open')) return; if(dagdeelSync()) render(); else if(DDHAND===0) bouwDorp(); }, 20000);
 
 /* ---------- automatisch updaten ---------- */
 let updateBezig=false;
@@ -1592,7 +1917,7 @@ async function zoekUpdate(){
     updateBezig=true; setTimeout(()=>location.replace(location.pathname+'?v='+encodeURIComponent(m[1])+location.hash),300);
   }catch(e){}
 }
-document.addEventListener('visibilitychange',()=>{ if(document.visibilityState==='visible'){ zoekUpdate(); if(!$('#blad').classList.contains('open')) render(); } });
+document.addEventListener('visibilitychange',()=>{ if(document.visibilityState==='visible'){ zoekUpdate(); DDHAND=0; dagdeelSync(); if(!$('#blad').classList.contains('open')) render(); } });
 (function(){ let v=null; try{ v=localStorage.getItem('dorp-versie'); localStorage.setItem('dorp-versie',APP_VERSIE); }catch(e){ return; } if(v&&v!==APP_VERSIE) setTimeout(()=>toast('Wolkjesdorpje is bijgewerkt ☁️✨'),1200); })();
 zoekUpdate();
 
