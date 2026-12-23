@@ -42,7 +42,7 @@ button{font-family:inherit;font-size:16px;color:inherit;cursor:pointer}
 .dagdelen{position:absolute;right:14px;top:16px;z-index:4;display:flex;gap:4px;background:rgba(255,255,255,.55);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);padding:4px;border-radius:999px;box-shadow:0 4px 14px rgba(21,0,107,.12)}
 .dagdelen button{border:0;background:transparent;width:30px;height:30px;border-radius:50%;font-size:15px;line-height:1;padding:0}
 .dagdelen button[aria-pressed=true]{background:#fff;box-shadow:0 2px 6px rgba(21,0,107,.15)}
-.ballon{position:absolute;z-index:5;left:50%;transform:translateX(-50%);top:92px;background:rgba(255,255,255,.96);border-radius:18px;padding:9px 14px;box-shadow:0 8px 22px rgba(21,0,107,.16);color:var(--navy);font-weight:600;font-size:14px;text-align:center;width:max-content;max-width:84%}
+.ballon{position:absolute;z-index:5;left:50%;transform:translateX(-50%);top:200px;transition:opacity .5s;background:rgba(255,255,255,.96);border-radius:18px;padding:9px 14px;box-shadow:0 8px 22px rgba(21,0,107,.16);color:var(--navy);font-weight:600;font-size:14px;text-align:center;width:max-content;max-width:84%}
 .ballon::after{display:none}
 .zweef{animation:zweef 4.2s ease-in-out infinite}
 @keyframes zweef{50%{transform:translateY(-7px)}}
@@ -277,6 +277,11 @@ table.maten th:first-child,table.maten td:first-child{text-align:left}
 .seg button small{font-weight:700;opacity:.6}
 .tijd{font-size:46px;font-weight:700;color:var(--navy);margin:6px 0;font-variant-numeric:tabular-nums}
 .bkast{background:linear-gradient(#f6ecf8,#efe2f5);border-radius:24px;padding:10px 8px 4px;margin-bottom:14px;box-shadow:inset 0 2px 8px rgba(21,0,107,.06)}
+
+/* ===== seizoenen: winter ===== */
+@keyframes vlok{from{transform:translate(0,-12px)}to{transform:translate(var(--dx,0px),480px)}}
+.vlok{animation:vlok linear infinite}
+@media (prefers-reduced-motion: reduce){.vlok{animation:none}}
 </style>
 </head>
 <body>
@@ -288,7 +293,7 @@ table.maten th:first-child,table.maten td:first-child{text-align:left}
     <button data-d="ochtend" aria-label="Ochtend">🌅</button><button data-d="dag" aria-label="Dag">☀️</button><button data-d="avond" aria-label="Avond">🌇</button><button data-d="nacht" aria-label="Nacht">🌙</button>
   </div>
   <button class="tandwiel" id="tandwiel" aria-label="Instellingen">⚙️</button>
-  <div class="ballon" id="ballon">Tik op een huisje om binnen te kijken ☁️</div>
+  <div class="ballon" id="ballon" style="display:none">Tik op een huisje om binnen te kijken ☁️</div>
 </header>
 
 <main>
@@ -308,7 +313,7 @@ table.maten th:first-child,table.maten td:first-child{text-align:left}
 <div class="blad" id="blad" role="dialog" aria-modal="true"><div class="greep"></div><button class="sluit" id="sluit" aria-label="Sluiten">✕</button><div id="bladInhoud"></div></div>
 
 <script>
-const APP_VERSIE = '20261223-7';
+const APP_VERSIE = '20261223-9';
 const OUTER = "M1922 978Q1916 949 1907 924Q1898 899 1886 875Q1873 851 1858 830Q1843 810 1832 798Q1820 786 1798 768Q1777 751 1752 738Q1726 724 1701 716Q1676 709 1651 706Q1626 704 1620 698Q1614 693 1612 682Q1609 670 1599 646Q1589 623 1570 595Q1550 567 1533 550Q1516 533 1498 520Q1481 506 1444 486Q1406 467 1380 459Q1354 451 1328 447Q1303 443 1270 443Q1238 443 1214 447Q1191 451 1172 457Q1153 463 1134 472Q1114 482 1090 500Q1065 518 1050 534Q1035 551 1029 554Q1023 556 1017 556Q1011 555 992 542Q973 529 953 519Q933 509 893 496Q853 483 812 478Q771 473 730 476Q689 479 652 488Q614 498 576 516Q537 534 508 555Q479 576 452 606Q425 635 410 662Q394 688 384 715Q375 742 371 769Q367 796 368 826Q369 856 364 862Q358 867 328 882Q297 896 266 920Q234 945 210 972Q187 999 168 1033Q148 1067 138 1094Q129 1122 125 1143Q121 1164 120 1194Q119 1224 122 1248Q125 1273 138 1312Q151 1352 161 1370Q171 1389 188 1412Q206 1436 224 1454Q242 1472 258 1485Q275 1498 294 1510Q312 1521 338 1533Q364 1545 409 1556Q454 1568 498 1570Q541 1572 588 1564Q634 1557 658 1549Q682 1541 701 1532Q720 1523 724 1523Q729 1523 738 1528Q748 1533 760 1552Q772 1570 792 1590Q812 1609 834 1624Q857 1639 879 1649Q901 1659 926 1666Q952 1674 981 1678Q1010 1683 1040 1684Q1069 1685 1108 1681Q1146 1677 1177 1670Q1208 1662 1230 1654Q1252 1646 1276 1634Q1300 1623 1320 1611Q1339 1599 1359 1584Q1379 1568 1396 1550Q1414 1533 1428 1516Q1441 1498 1452 1478Q1462 1459 1466 1456Q1470 1453 1481 1451Q1492 1449 1510 1454Q1528 1459 1550 1462Q1572 1465 1596 1464Q1620 1464 1635 1462Q1650 1459 1673 1452Q1696 1445 1714 1436Q1732 1428 1762 1408Q1791 1387 1813 1364Q1835 1342 1852 1318Q1870 1293 1884 1267Q1897 1241 1907 1212Q1917 1183 1923 1152Q1929 1120 1930 1088Q1932 1057 1930 1032Q1928 1007 1922 978Z";
 const INNER = "M1739 986Q1745 1012 1744 1034Q1742 1055 1740 1064Q1737 1073 1728 1091Q1718 1109 1706 1126Q1694 1143 1676 1159Q1658 1175 1648 1182Q1637 1190 1616 1198Q1596 1206 1566 1206Q1537 1206 1516 1200Q1496 1195 1477 1183Q1458 1171 1430 1144Q1402 1116 1386 1107Q1369 1098 1359 1096Q1349 1094 1327 1096Q1305 1099 1294 1104Q1284 1110 1276 1120Q1267 1130 1260 1148Q1252 1165 1251 1184Q1250 1204 1252 1220Q1255 1236 1254 1252Q1254 1267 1250 1290Q1246 1314 1240 1331Q1234 1348 1227 1358Q1220 1369 1209 1379Q1198 1389 1181 1397Q1164 1405 1146 1409Q1128 1413 1104 1416Q1079 1418 1049 1418Q1019 1417 996 1411Q974 1405 963 1398Q952 1390 948 1384Q943 1378 941 1368Q939 1357 939 1330Q939 1302 937 1289Q935 1276 926 1255Q918 1234 902 1214Q885 1194 875 1187Q865 1180 855 1176Q845 1172 832 1172Q820 1172 809 1178Q798 1183 785 1193Q772 1203 750 1226Q727 1250 698 1271Q669 1292 638 1306Q608 1319 578 1324Q547 1328 512 1324Q478 1319 455 1312Q432 1304 416 1296Q400 1288 390 1280Q379 1271 365 1254Q351 1236 342 1209Q334 1182 335 1164Q336 1147 344 1129Q351 1111 362 1098Q374 1086 391 1076Q408 1067 428 1062Q449 1058 462 1058Q475 1057 528 1060Q580 1062 596 1057Q611 1052 620 1044Q630 1035 638 1019Q646 1003 648 987Q649 971 642 955Q635 939 603 906Q571 873 566 850Q561 828 563 814Q565 799 574 780Q584 761 600 746Q617 732 629 724Q641 716 662 706Q684 697 702 693Q721 689 744 687Q766 685 792 687Q818 689 832 693Q847 697 859 704Q871 710 883 722Q895 733 907 752Q919 772 932 818Q944 865 954 884Q963 903 971 911Q979 919 988 924Q997 930 1010 934Q1022 938 1034 938Q1046 939 1062 933Q1078 927 1086 919Q1095 911 1102 900Q1109 890 1116 872Q1122 853 1128 808Q1134 762 1140 748Q1147 733 1156 721Q1165 709 1174 701Q1182 693 1206 681Q1229 669 1246 666Q1262 662 1284 664Q1305 666 1324 674Q1342 681 1356 690Q1370 700 1378 708Q1387 717 1394 730Q1402 742 1402 758Q1403 773 1392 814Q1380 856 1378 871Q1377 886 1380 896Q1383 906 1391 920Q1399 934 1411 946Q1423 957 1436 962Q1450 968 1474 966Q1498 965 1522 956Q1546 948 1582 926Q1618 903 1636 901Q1655 899 1668 904Q1682 908 1694 916Q1707 924 1720 942Q1733 960 1739 986Z";
 const $ = (s, r=document) => r.querySelector(s);
@@ -341,7 +346,18 @@ const PAL = {
   avond:{sky:['#7a68b4','#e79db8','#ffd29c'], zon:'#ffb15a', zx:306, zy:226, far:['#8c78bd','#c9a4cf'], meer:['#f0b9c6','#9c86c4'], mid:['#8fbfa5','#659f88'], vor:['#6faa92','#4a8a75'], boom:['#65a58b','#47866f'], glow:1, nacht:false, licht:.9},
   nacht:{sky:['#0e0952','#2b2377','#6a58a6'], zon:'#fff6d6', zx:282, zy:92, far:['#3b2f86','#5a4a9e'], meer:['#4a3d97','#241c6b'], mid:['#3d6b7e','#2c5167'], vor:['#2d5565','#1f3f52'], boom:['#2f6070','#214b5d'], glow:1, nacht:true, licht:.95}
 };
-const dagdeelNu = () => { const u=new Date().getHours(); return u<6||u>=22?'nacht':u<11?'ochtend':u<18?'dag':'avond'; };
+/* dagdeel volgt de zon: zonsopkomst en zonsondergang voor Nederland (of de tijdzone van het toestel) */
+function zonTijden(d){
+  d=d||new Date(); const N=Math.round((new Date(d.getFullYear(),d.getMonth(),d.getDate())-new Date(d.getFullYear(),0,0))/864e5);
+  const off=-d.getTimezoneOffset()/60, lat=52.1, lon=(Intl.DateTimeFormat().resolvedOptions().timeZone==='Europe/Amsterdam')?5.3:off*15;
+  const rad=Math.PI/180, dec=23.44*Math.sin(2*Math.PI*(284+N)/365)*rad, cosH=Math.max(-1,Math.min(1,-Math.tan(lat*rad)*Math.tan(dec))), H=Math.acos(cosH)/rad/15;
+  const B=2*Math.PI*(N-81)/364, eot=9.87*Math.sin(2*B)-7.53*Math.cos(B)-1.5*Math.sin(B);
+  const noon=12+(off*15-lon)/15-eot/60;
+  return {op:noon-H, onder:noon+H};
+}
+const dagdeelNu = () => { const n=new Date(), u=n.getHours()+n.getMinutes()/60, z=zonTijden(n);
+  const ochtendBegin=Math.min(6,z.op-0.5), avondBegin=Math.min(18,Math.max(15.5,z.onder-0.5)), nachtBegin=Math.max(22,z.onder+1.5);
+  if(u>=nachtBegin||u<ochtendBegin) return 'nacht'; if(u<11) return 'ochtend'; if(u<avondBegin) return 'dag'; return 'avond'; };
 let DD = dagdeelNu(), DDHAND = 0;
 let UID = 0;
 
@@ -350,7 +366,8 @@ function bloemSvg(x, y, s, kleur, stengel=44){
   return '<g transform="translate('+x+' '+y+') scale('+s+')"><g class="bloem" style="animation-delay:-'+((x*7)%5)+'s"><path d="M0 0 Q-3 -'+(stengel/2)+' 0 -'+stengel+'" stroke="#4f9d78" stroke-width="2.6" fill="none" stroke-linecap="round"/><path d="M0 -'+(stengel*.4)+' q-11 -3 -13 -11 q10 0 13 11z" fill="#6bb48c"/><g transform="translate(0 -'+stengel+')">'+
     [0,60,120,180,240,300].map(a=>'<ellipse cx="0" cy="-6.5" rx="4.6" ry="7.4" fill="'+kleur+'" transform="rotate('+a+')"/>').join('')+'<circle r="4.2" fill="#ffd266"/><circle r="4.2" fill="url(#hl)" opacity=".5"/></g></g></g>';
 }
-function boomSvg(x, y, s, pal, soort){
+function boomSvg(x, y, s, pal, soort){ const r=boomSvg0(x,y,s,pal,soort); return pal.winter? r.replace(/<\/g>$/, snowBoom(soort)+'</g>') : r; }
+function boomSvg0(x, y, s, pal, soort){
   const [a,b] = pal.boom; const id='bm'+(UID++);
   if(soort==='den'){
     return '<g transform="translate('+x+' '+y+') scale('+s+')"><defs><linearGradient id="'+id+'" x1="0" x2="1"><stop offset="0" stop-color="'+a+'"/><stop offset="1" stop-color="'+b+'"/></linearGradient></defs><rect x="-2.4" y="-6" width="4.8" height="10" rx="2" fill="#8b6a5a"/><path d="M0 -62 L16 -34 H7 L20 -14 H-20 L-7 -34 H-16Z" fill="url(#'+id+')"/><path d="M0 -62 L-16 -34 H-7 L-20 -14 H-2Z" fill="#fff" opacity=".12"/></g>';
@@ -380,7 +397,7 @@ function huisSvg(o, pal){
   (nacht?'<rect x="26" y="60" width="24" height="24" fill="#ffd98a" opacity=".22"/><rect x="72" y="60" width="24" height="24" fill="#ffd98a" opacity=".22"/>':'')+
   '<path d="M51 98 V80 a9 9 0 0 1 18 0 V98Z" fill="url(#'+id+'o)"/><path d="M51 98 V80 a9 9 0 0 1 18 0" fill="none" stroke="rgba(21,0,107,.2)" stroke-width="1.2"/><circle cx="65" cy="90" r="1.6" fill="#ffe6a8"/>'+
   '<ellipse cx="22" cy="95" rx="11" ry="9" fill="url(#'+id+'b)"/><ellipse cx="99" cy="96" rx="10" ry="8" fill="url(#'+id+'b)"/><circle cx="19" cy="91" r="2.3" fill="#f2a7ba"/><circle cx="26" cy="96" r="2.1" fill="#fff"/><circle cx="97" cy="93" r="2.2" fill="#ffd266"/>'+
-  (o.acc||'');
+  (o.acc||'')+(pal.winter?snowHuis(pal):'');
 }
 const HUIS = {
   vandaag:{muur:['#fff6df','#ffe7b4'],dak:['#f7c25e','#e8a23a']},
@@ -411,7 +428,7 @@ const TAFEREEL = [
   {id:'lijf', x:58, y:344, s:.74, h:'lijf'}, {id:'gezin', x:334, y:346, s:.74, h:'gezin'}
 ];
 function bouwTafereel(){
-  const p = PAL[DD]; UID = 0;
+  const p = winterPal(PAL[DD]); UID = 0;
   const nacht = p.nacht, zx=p.zx, zy=p.zy;
   let s = '<defs>'+
    '<linearGradient id="hemel" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="'+p.sky[0]+'"/><stop offset=".55" stop-color="'+p.sky[1]+'"/><stop offset="1" stop-color="'+p.sky[2]+'"/></linearGradient>'+
@@ -445,7 +462,7 @@ function bouwTafereel(){
   s += '<path d="M-10 318 Q70 262 150 292 Q230 254 300 286 Q350 268 400 292 V470 H-10Z" fill="url(#mid)"/>';
   [[18,306,.9,'bol'],[60,290,.8,'den'],[90,296,.7,'den'],[148,300,.72,'bol'],[200,284,.62,'den'],[246,294,.7,'bol'],[352,292,.8,'den'],[372,300,.9,'bol']].forEach(t=>{ s += boomSvg(t[0],t[1],t[2],p,t[3]); });
   /* dorpspad */
-  s += '<path d="M120 350 Q170 332 210 346 Q260 360 330 336" stroke="'+(nacht?'#5a7a8c':'#f7ecd6')+'" stroke-width="7" fill="none" stroke-linecap="round" opacity=".75"/>';
+  s += '<path d="M120 350 Q170 332 210 346 Q260 360 330 336" stroke="'+(p.winter?(nacht?'#7f93bd':'#cfdcef'):(nacht?'#5a7a8c':'#f7ecd6'))+'" stroke-width="7" fill="none" stroke-linecap="round" opacity=".75"/>';
   /* huisjes (tikbaar) */
   TAFEREEL.forEach((h,i)=>{
     const w = 120*h.s, hh = 110*h.s;
@@ -454,9 +471,9 @@ function bouwTafereel(){
   /* voorgrond */
   s += '<path d="M-10 372 Q80 330 190 366 Q300 396 400 350 V470 H-10Z" fill="url(#vor)"/>';
   s += '<path d="M-10 372 Q80 330 190 366 Q300 396 400 350" fill="none" stroke="#fff" stroke-opacity=".28" stroke-width="2"/>';
-  [[22,404,1.1,'#f2a7ba',46],[48,412,.8,'#ffffff',36],[330,408,1.1,'#bca8c3',48],[362,402,.85,'#f4b440',38],[300,424,.7,'#f2a7ba',34],[88,430,.7,'#bca8c3',34],[8,440,.9,'#ffd266',40],[378,436,.9,'#ffffff',38]].forEach(f=>{ s += bloemSvg(f[0],f[1],f[2],f[3],f[4]); });
+  [[22,404,1.1,'#f2a7ba',46],[48,412,.8,'#ffffff',36],[330,408,1.1,'#bca8c3',48],[362,402,.85,'#f4b440',38],[300,424,.7,'#f2a7ba',34],[88,430,.7,'#bca8c3',34],[8,440,.9,'#ffd266',40],[378,436,.9,'#ffffff',38]].forEach(f=>{ if(!p.winter) s += bloemSvg(f[0],f[1],f[2],f[3],f[4]); }); if(p.winter) s += winterVoor(p);
   /* vlinder en vogels */
-  s += '<g transform="translate(250 372)"><g class="vlinder"><g class="flap"><path d="M0 0 C-3 -9 -13 -10 -12 -3 C-11 2 -4 3 0 0Z" fill="#f2a7ba"/><path d="M0 1 C-3 5 -9 9 -6 11 C-3 12 -1 6 0 1Z" fill="#bca8c3"/><g transform="scale(-1 1)"><path d="M0 0 C-3 -9 -13 -10 -12 -3 C-11 2 -4 3 0 0Z" fill="#f2a7ba"/><path d="M0 1 C-3 5 -9 9 -6 11 C-3 12 -1 6 0 1Z" fill="#bca8c3"/></g></g><rect x="-.9" y="-5" width="1.8" height="12" rx=".9" fill="#15006b"/><path d="M0 -5 q-2 -4 -4 -4 M0 -5 q2 -4 4 -4" stroke="#15006b" stroke-width=".8" fill="none" stroke-linecap="round"/></g></g>';
+  if(!p.winter) s += '<g transform="translate(250 372)"><g class="vlinder"><g class="flap"><path d="M0 0 C-3 -9 -13 -10 -12 -3 C-11 2 -4 3 0 0Z" fill="#f2a7ba"/><path d="M0 1 C-3 5 -9 9 -6 11 C-3 12 -1 6 0 1Z" fill="#bca8c3"/><g transform="scale(-1 1)"><path d="M0 0 C-3 -9 -13 -10 -12 -3 C-11 2 -4 3 0 0Z" fill="#f2a7ba"/><path d="M0 1 C-3 5 -9 9 -6 11 C-3 12 -1 6 0 1Z" fill="#bca8c3"/></g></g><rect x="-.9" y="-5" width="1.8" height="12" rx=".9" fill="#15006b"/><path d="M0 -5 q-2 -4 -4 -4 M0 -5 q2 -4 4 -4" stroke="#15006b" stroke-width=".8" fill="none" stroke-linecap="round"/></g></g>';
   if(!nacht) s += '<path d="M120 120 q4 -5 8 0 q4 -5 8 0" stroke="#fff" stroke-width="1.8" fill="none" opacity=".8"/><path d="M148 104 q3 -4 6 0 q3 -4 6 0" stroke="#fff" stroke-width="1.6" fill="none" opacity=".7"/>';
   /* Winnie */
   const slaap = nacht;
@@ -467,6 +484,7 @@ function bouwTafereel(){
     : '<path d="M905 1070 Q970 1150 1035 1070" fill="#15006b" stroke="#15006b" stroke-width="18" stroke-linejoin="round"/><path d="M940 1112 Q970 1128 1000 1112" fill="#f2a7ba"/>';
   s += '<svg x="115" y="304" width="160" height="94" viewBox="300 380 1700 880" overflow="visible"><defs><linearGradient id="wf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#d7f7eb"/></linearGradient></defs><g class="zweef" id="wlichaam"><path d="'+INNER+'" fill="url(#wf)"/><path d="'+OUTER+' '+INNER+'" fill="#b1dfcd" fill-rule="evenodd"/><circle cx="660" cy="1085" r="46" fill="#f2cdd7" opacity=".9"/><circle cx="1245" cy="1065" r="42" fill="#f2cdd7" opacity=".9"/><g transform="translate(970 1030) scale(1.25) translate(-970 -1030)">'+ogen+mond+'</g></g></svg>';
   if(nacht) s += '<text x="262" y="330" font-size="20" font-weight="700" fill="#cfc8ee" font-family="Quicksand,sans-serif" class="ster">z</text><text x="276" y="312" font-size="15" font-weight="700" fill="#cfc8ee" font-family="Quicksand,sans-serif" class="ster" style="animation-delay:-1s">z</text>';
+  if(p.winter) s += winterLaag(p);
   $('#bg').innerHTML = s;
   $$('.scene .huis').forEach(g => { g.onclick = () => open(g.dataset.id); g.onkeydown = (e) => { if(e.key==='Enter'||e.key===' '){ e.preventDefault(); open(g.dataset.id); } }; });
   const w = $('#wlichaam'); if(w) w.parentNode.style.cursor='pointer';
@@ -987,7 +1005,7 @@ SCHERMEN.instellingen = () => {
    '<label class="veld">Flesjes per dag</label>'+stapper('obWater', i.waterDoel)+
    '<label class="veld">Stappendoel</label><div class="chips">'+[6000,8000,10000,12000].map(n=>'<button class="chip" data-actie="obStappen" data-n="'+n+'" aria-pressed="'+(i.stapDoel===n)+'">'+dnl(n)+'</button>').join('')+'</div>'+
    '<label class="veld">Slaapdoel</label>'+stapper('obSlaap', nl(i.slaapDoel)+' uur')+
-   '<label class="veld">Sporten per week</label>'+stapper('instSport', i.sportDoel+'x')+'</div>'+
+   '<label class="veld">Sporten per week</label>'+stapper('instSport', i.sportDoel+'x')+'<label class="veld">Seizoen in het dorp</label><div class="chips">'+SEIZOENEN.map(([k,n])=>'<button class="chip" data-actie="instSeizoen" data-v="'+k+'" aria-pressed="'+((i.seizoen||'auto')===k)+'">'+n+'</button>').join('')+'</div></div>'+
    '<div class="vlak"><p class="mini-k">Back-up</p><p style="margin:0 0 12px;color:var(--navy);font-weight:600;font-size:14.5px">Alles staat op deze telefoon. Een back-up is een code die je ergens veilig bewaart.'+(lb?' Laatste back-up: '+lb+'.':' Je hebt nog geen back-up gemaakt.')+'</p><div class="rij"><button class="knop" data-actie="ga" data-id="backup">Back-up maken</button><button class="knop lijn" data-actie="ga" data-id="terugzet">Terugzetten</button></div></div>'+
    '<div class="voet"><button class="tekstknop" data-actie="obOpnieuw">Uitleg van Winnie opnieuw</button></div><p class="klein">Wolkjesdorpje · '+APP_VERSIE+'</p>';
 };
@@ -1597,6 +1615,8 @@ bouwDorp = function(){
   const b=fitBadge(); if(!b) return; let e=kaart.querySelector('.badge'); if(!e){ e=document.createElement('div'); e.className='badge'; kaart.insertBefore(e,kaart.firstChild); } e.innerHTML=b;
 };
 
+/* ---------- hintbubbel: 5 seconden, de eerste 5 keer dat je opent ---------- */
+(function(){ try{ const n=Number(localStorage.getItem('wolkjesdorpje.hint')||0); if(n<5){ localStorage.setItem('wolkjesdorpje.hint',String(n+1)); const e=document.getElementById('ballon'); if(e){ e.style.display=''; e.style.opacity='0'; setTimeout(()=>{ e.style.opacity='1'; },600); setTimeout(()=>{ e.style.opacity='0'; },5600); setTimeout(()=>{ e.style.display='none'; },6200); } } }catch(e){} })();
 /* ================= RONDE 2: GELD en GEZIN EN HUIS ================= */
 const eur = n => { n=Number(n)||0; const r=Math.round(n*100)/100; return '€\u00a0'+r.toLocaleString('nl-NL',{minimumFractionDigits:(Math.round(r*100)%100===0?0:2),maximumFractionDigits:2}); };
 const zz = n => String(n).padStart(2,'0');
@@ -2222,6 +2242,52 @@ bouwDorp = function(){
   const k=vandaag(), top=wk().taken.filter(x=>x.d===k); if(top.length) zet('werk', top.filter(x=>x.klaar).length+'/'+top.length);
   const r=komendeReis(); if(r&&r.van>k){ const d=dagenTot(r.van); if(d<=30) zet('plezier','🧳 '+d+' d'); }
 };
+
+/* ================= SEIZOENEN: nu winter (zonder kerst) ================= */
+const SEIZOENEN=[['auto','Automatisch'],['winter','Winter'],['geen','Geen thema']];
+function seizoenNu(){ const v=(S.inst&&S.inst.seizoen)||'auto'; if(v==='geen') return ''; if(v==='winter') return 'winter'; const m=new Date().getMonth(); return (m===11||m<=1)?'winter':''; }
+const WINTERPAL={
+  ochtend:{far:['#e0d8f0','#f1ecf9'], meer:['#eaf3fb','#d3e6f5'], mid:['#f7f1f9','#e2d7ed'], vor:['#fcf8fd','#eae1f2'], boom:['#6fa98e','#4f8c76']},
+  dag:{sky:['#9ccbe8','#cfe7f5','#f4fbff'], far:['#cdd9ee','#e6edf8'], meer:['#e8f5fc','#cfe5f3'], mid:['#f3f8ff','#dbe8f6'], vor:['#ffffff','#e2edfa'], boom:['#6aa88c','#4c8c76']},
+  avond:{meer:['#e9c6d4','#a794cc'], mid:['#d9d2ec','#b5aad8'], vor:['#e6e0f4','#c1b7e2'], boom:['#4f8a85','#3a6f70']},
+  nacht:{far:['#4a3d97','#6c5cb0'], meer:['#5a4fa8','#2f2680'], mid:['#8a9ccd','#6378b3'], vor:['#a9bce8','#8298d2'], boom:['#2a5a68','#1f4756']}
+};
+function winterPal(p){ if(seizoenNu()!=='winter') return p; return Object.assign({},p,WINTERPAL[DD]||{},{winter:true}); }
+const LAMPKL=['#ffd98a','#f7b3c6','#b6ecd2','#cdb8f0'];
+function snowHuis(pal){
+  let s='<path d="M60 10.5 L41 28 Q47 33 53 28.5 Q60 34 67 28.5 Q73 33 79 28 Z" fill="#fff"/><path d="M6.5 57.5 Q20 51 34 58.5 Q47 52 60 58 Q74 51 86 58.5 Q100 52 113.5 57.5 L112 61 Q98 57 86 62 Q74 57 60 62 Q47 57 34 62 Q20 57 8 61Z" fill="#fff"/><rect x="78" y="19" width="15" height="4" rx="2" fill="#fff"/><ellipse cx="22" cy="87" rx="10" ry="4" fill="#fff"/><ellipse cx="99" cy="89" rx="9" ry="3.6" fill="#fff"/><path d="M46 99 Q60 95 74 99 L74 101 H46Z" fill="#fff" opacity=".9"/>';
+  if(pal.glow>=.4){ const an=pal.glow>=.9?1:.5; for(let i=0;i<7;i++){ const x=14+i*15.3, y=61+(i%2?1.6:0); s+='<circle cx="'+x+'" cy="'+(y+3)+'" r="5.5" fill="'+LAMPKL[i%4]+'" opacity="'+(.22*an)+'"/><circle class="ster" style="animation-delay:-'+(i*.45)+'s" cx="'+x+'" cy="'+(y+3)+'" r="2.1" fill="'+LAMPKL[i%4]+'" opacity="'+(.55+.4*an)+'"/>'; } }
+  return s;
+}
+function snowBoom(soort){
+  return soort==='den'
+    ? '<path d="M0 -62 L8 -48 Q3 -46 0 -49 Q-3 -45 -8 -48Z" fill="#fff"/><path d="M-13 -33 Q-6 -29 0 -33 Q7 -29 13 -33 L16 -34 H-16Z" fill="#fff" opacity=".95"/><path d="M-17 -15 Q-8 -11 0 -15 Q9 -11 17 -15 L20 -14 H-20Z" fill="#fff" opacity=".95"/>'
+    : '<path d="M-15 -58 Q0 -68 15 -58 Q8 -53 0 -57 Q-8 -53 -15 -58Z" fill="#fff"/><path d="M-26 -38 Q-18 -46 -8 -42 Q-14 -37 -22 -36Z" fill="#fff" opacity=".9"/><path d="M26 -38 Q18 -46 8 -42 Q14 -37 22 -36Z" fill="#fff" opacity=".9"/>';
+}
+function winterVoor(p){
+  const aan=p.glow>=.9, s0=p.nacht;
+  let s='<path d="M-10 412 Q50 392 120 414 Q190 438 260 420 Q330 402 400 412 V470 H-10Z" fill="#fff" opacity=".8"/>';
+  /* lantaarns */
+  [[92,398,.95],[304,404,1]].forEach(l=>{ const [x,y,sc]=l; s+='<g transform="translate('+x+' '+y+') scale('+sc+')"><ellipse cx="0" cy="2" rx="9" ry="2.6" fill="rgba(21,0,107,.14)"/><rect x="-1.3" y="-40" width="2.6" height="42" rx="1.3" fill="#4b4783"/>'+(aan||s0?'<circle cx="0" cy="-44" r="22" fill="#ffd98a" opacity=".28"/><circle cx="0" cy="-44" r="11" fill="#ffd98a" opacity=".35"/>':'')+'<rect x="-5" y="-50" width="10" height="11" rx="3" fill="'+(aan||s0?'#ffe9b0':'#e9eef8')+'" stroke="#4b4783" stroke-width="1.6"/><path d="M-6 -50 L0 -56 L6 -50Z" fill="#4b4783"/><path d="M-5 -51 Q0 -54 5 -51Z" fill="#fff"/></g>'; });
+  /* sneeuwglinsters */
+  for(let i=0;i<14;i++){ const x=(i*61+17)%390, y=392+(i*29)%70, r=1.4+(i%3)*.5; s+='<path class="ster" style="animation-delay:-'+(i%6*.5)+'s" d="M'+x+' '+(y-r*2.2)+' L'+(x+r*.6)+' '+(y-r*.6)+' L'+(x+r*2.2)+' '+y+' L'+(x+r*.6)+' '+(y+r*.6)+' L'+x+' '+(y+r*2.2)+' L'+(x-r*.6)+' '+(y+r*.6)+' L'+(x-r*2.2)+' '+y+' L'+(x-r*.6)+' '+(y-r*.6)+'Z" fill="#fff" opacity=".9"/>'; }
+  return s;
+}
+function winterLaag(p){
+  const gl=p.glow>=.9?1:(p.glow>=.4?.5:0), nacht=p.nacht;
+  let s='<defs><radialGradient id="lglow"><stop offset="0" stop-color="#fff" stop-opacity=".95"/><stop offset=".35" stop-color="#fff" stop-opacity=".35"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient></defs><g style="pointer-events:none">';
+  /* slinger met lampjes */
+  const seg=(P0,C,P2)=>{ let g='<path d="M'+P0[0]+' '+P0[1]+' Q'+C[0]+' '+C[1]+' '+P2[0]+' '+P2[1]+'" fill="none" stroke="'+(nacht?'#c9c0f0':'#6b6699')+'" stroke-opacity=".55" stroke-width="1.1"/>';
+    for(let k=0;k<=10;k++){ const t=k/10, x=(1-t)*(1-t)*P0[0]+2*(1-t)*t*C[0]+t*t*P2[0], y=(1-t)*(1-t)*P0[1]+2*(1-t)*t*C[1]+t*t*P2[1], kl=LAMPKL[(k+(P0[0]>0?2:0))%4];
+      if(gl>0) g+='<circle cx="'+x+'" cy="'+(y+4)+'" r="'+(6.5*gl+2)+'" fill="'+kl+'" opacity="'+(.3*gl+.05)+'"/>';
+      g+='<ellipse class="ster" style="animation-delay:-'+((k*7)%10*.35)+'s" cx="'+x+'" cy="'+(y+3.6)+'" rx="2.3" ry="3.2" fill="'+kl+'" stroke="#fff" stroke-opacity="'+(gl>0?.7:.3)+'" stroke-width=".7" opacity="'+(gl>0?1:.65)+'"/><rect x="'+(x-1)+'" y="'+(y-.6)+'" width="2" height="2.6" rx=".8" fill="#6b6699" opacity=".6"/>'; }
+    return g; };
+  s+=seg([-6,194],[100,252],[196,214])+seg([196,214],[292,176],[396,226]);
+  /* sneeuwval */
+  for(let i=0;i<42;i++){ const x=(i*47+11)%390, r=(.9+(i%4)*.5).toFixed(1), d=(9+(i%7)*1.6).toFixed(1), dl=(i*1.3%13).toFixed(1), dx=((i%5)-2)*14; s+='<circle class="vlok" style="--dx:'+dx+'px;animation-duration:'+d+'s;animation-delay:-'+dl+'s" cx="'+x+'" cy="-6" r="'+r+'" fill="#fff" opacity="'+(.55+(i%3)*.15)+'"/>'; }
+  return s+'</g>';
+}
+ACTIES.instSeizoen = el => { S.inst.seizoen=el.dataset.v; bewaar(); render(); teken(); toast(el.dataset.v==='geen'?'Gewoon dorp, zonder thema.':(el.dataset.v==='winter'?'Winter in het dorp! ❄️':'Het dorp kiest zelf het seizoen.')); };
 
 /* ---------- dagelijks ---------- */
 function springen(){ const g=$('#wlichaam'); if(!g) return; g.classList.remove('zweef'); g.classList.add('spring'); setTimeout(()=>{ g.classList.remove('spring'); g.classList.add('zweef'); },750); }
