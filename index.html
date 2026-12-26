@@ -388,9 +388,10 @@ table.maten th:first-child,table.maten td:first-child{text-align:left}
 .vz{flex:none;width:38px;display:block}
 .vz svg{display:block}
 @media (prefers-reduced-motion:reduce){.ansicht.flip{animation:none}}
-#pillen{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(12px + env(safe-area-inset-bottom));z-index:30;display:flex;gap:2px;background:rgba(255,255,255,.95);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);padding:6px;border-radius:999px;box-shadow:0 10px 30px rgba(21,0,107,.22),0 2px 6px rgba(21,0,107,.1);width:max-content;max-width:94vw;transition:opacity .2s,transform .2s}
+#pillen{position:fixed;left:0;right:0;bottom:calc(12px + env(safe-area-inset-bottom));z-index:30;display:flex;justify-content:center;pointer-events:none;-webkit-transform:translateZ(0);transform:translateZ(0);transition:opacity .2s}
+#pillen .pillin{pointer-events:auto;display:flex;gap:2px;background:rgba(255,255,255,.97);padding:6px;border-radius:999px;box-shadow:0 10px 30px rgba(21,0,107,.22),0 2px 6px rgba(21,0,107,.1);width:max-content;max-width:94vw}
 #pillen[hidden]{display:none}
-#pillen.weg{opacity:0;pointer-events:none;transform:translate(-50%,24px)}
+#pillen.weg{opacity:0}#pillen.weg .pillin{pointer-events:none}
 #pillen button{border:0;background:none;border-radius:999px;padding:7px 11px 6px;display:flex;flex-direction:column;align-items:center;gap:2px;color:var(--navy);font-family:inherit;font-weight:700;font-size:11.5px;min-width:56px}
 #pillen svg{width:20px;height:20px;display:block}
 #pillen button[aria-pressed=true]{background:var(--navy);color:#fff}
@@ -410,7 +411,7 @@ html.donker .blad .sub,html.donker #bladInhoud>.klein,html.donker #bladInhoud>p,
 html.donker .terugknop{color:#e8e1ff;opacity:1}
 html.donker .dagnav b,html.donker .dagnav b small{color:#f3efff}
 html.donker #bladInhoud>.rij .tekstknop,html.donker #bladInhoud>.klein .tekstknop,html.donker #bladInhoud>.voet .tekstknop{color:#f3efff}
-html.donker #pillen{background:rgba(42,33,112,.94)}
+html.donker #pillen .pillin{background:rgba(42,33,112,.97)}
 html.donker #pillen button{color:#e8e1ff}
 html.donker #pillen button[aria-pressed=true]{background:#f4b440;color:#15006b}
 .pakring .ring{width:96px;height:96px}
@@ -633,7 +634,7 @@ body.ordmodus{overscroll-behavior:contain}
 <div class="blad" id="blad" role="dialog" aria-modal="true"><div class="greep"></div><button class="sluit" id="sluit" aria-label="Sluiten">✕</button><div id="bladInhoud"></div></div>
 
 <script>
-const APP_VERSIE = '20261226-25';
+const APP_VERSIE = '20261226-26';
 const OUTER = "M1922 978Q1916 949 1907 924Q1898 899 1886 875Q1873 851 1858 830Q1843 810 1832 798Q1820 786 1798 768Q1777 751 1752 738Q1726 724 1701 716Q1676 709 1651 706Q1626 704 1620 698Q1614 693 1612 682Q1609 670 1599 646Q1589 623 1570 595Q1550 567 1533 550Q1516 533 1498 520Q1481 506 1444 486Q1406 467 1380 459Q1354 451 1328 447Q1303 443 1270 443Q1238 443 1214 447Q1191 451 1172 457Q1153 463 1134 472Q1114 482 1090 500Q1065 518 1050 534Q1035 551 1029 554Q1023 556 1017 556Q1011 555 992 542Q973 529 953 519Q933 509 893 496Q853 483 812 478Q771 473 730 476Q689 479 652 488Q614 498 576 516Q537 534 508 555Q479 576 452 606Q425 635 410 662Q394 688 384 715Q375 742 371 769Q367 796 368 826Q369 856 364 862Q358 867 328 882Q297 896 266 920Q234 945 210 972Q187 999 168 1033Q148 1067 138 1094Q129 1122 125 1143Q121 1164 120 1194Q119 1224 122 1248Q125 1273 138 1312Q151 1352 161 1370Q171 1389 188 1412Q206 1436 224 1454Q242 1472 258 1485Q275 1498 294 1510Q312 1521 338 1533Q364 1545 409 1556Q454 1568 498 1570Q541 1572 588 1564Q634 1557 658 1549Q682 1541 701 1532Q720 1523 724 1523Q729 1523 738 1528Q748 1533 760 1552Q772 1570 792 1590Q812 1609 834 1624Q857 1639 879 1649Q901 1659 926 1666Q952 1674 981 1678Q1010 1683 1040 1684Q1069 1685 1108 1681Q1146 1677 1177 1670Q1208 1662 1230 1654Q1252 1646 1276 1634Q1300 1623 1320 1611Q1339 1599 1359 1584Q1379 1568 1396 1550Q1414 1533 1428 1516Q1441 1498 1452 1478Q1462 1459 1466 1456Q1470 1453 1481 1451Q1492 1449 1510 1454Q1528 1459 1550 1462Q1572 1465 1596 1464Q1620 1464 1635 1462Q1650 1459 1673 1452Q1696 1445 1714 1436Q1732 1428 1762 1408Q1791 1387 1813 1364Q1835 1342 1852 1318Q1870 1293 1884 1267Q1897 1241 1907 1212Q1917 1183 1923 1152Q1929 1120 1930 1088Q1932 1057 1930 1032Q1928 1007 1922 978Z";
 const INNER = "M1739 986Q1745 1012 1744 1034Q1742 1055 1740 1064Q1737 1073 1728 1091Q1718 1109 1706 1126Q1694 1143 1676 1159Q1658 1175 1648 1182Q1637 1190 1616 1198Q1596 1206 1566 1206Q1537 1206 1516 1200Q1496 1195 1477 1183Q1458 1171 1430 1144Q1402 1116 1386 1107Q1369 1098 1359 1096Q1349 1094 1327 1096Q1305 1099 1294 1104Q1284 1110 1276 1120Q1267 1130 1260 1148Q1252 1165 1251 1184Q1250 1204 1252 1220Q1255 1236 1254 1252Q1254 1267 1250 1290Q1246 1314 1240 1331Q1234 1348 1227 1358Q1220 1369 1209 1379Q1198 1389 1181 1397Q1164 1405 1146 1409Q1128 1413 1104 1416Q1079 1418 1049 1418Q1019 1417 996 1411Q974 1405 963 1398Q952 1390 948 1384Q943 1378 941 1368Q939 1357 939 1330Q939 1302 937 1289Q935 1276 926 1255Q918 1234 902 1214Q885 1194 875 1187Q865 1180 855 1176Q845 1172 832 1172Q820 1172 809 1178Q798 1183 785 1193Q772 1203 750 1226Q727 1250 698 1271Q669 1292 638 1306Q608 1319 578 1324Q547 1328 512 1324Q478 1319 455 1312Q432 1304 416 1296Q400 1288 390 1280Q379 1271 365 1254Q351 1236 342 1209Q334 1182 335 1164Q336 1147 344 1129Q351 1111 362 1098Q374 1086 391 1076Q408 1067 428 1062Q449 1058 462 1058Q475 1057 528 1060Q580 1062 596 1057Q611 1052 620 1044Q630 1035 638 1019Q646 1003 648 987Q649 971 642 955Q635 939 603 906Q571 873 566 850Q561 828 563 814Q565 799 574 780Q584 761 600 746Q617 732 629 724Q641 716 662 706Q684 697 702 693Q721 689 744 687Q766 685 792 687Q818 689 832 693Q847 697 859 704Q871 710 883 722Q895 733 907 752Q919 772 932 818Q944 865 954 884Q963 903 971 911Q979 919 988 924Q997 930 1010 934Q1022 938 1034 938Q1046 939 1062 933Q1078 927 1086 919Q1095 911 1102 900Q1109 890 1116 872Q1122 853 1128 808Q1134 762 1140 748Q1147 733 1156 721Q1165 709 1174 701Q1182 693 1206 681Q1229 669 1246 666Q1262 662 1284 664Q1305 666 1324 674Q1342 681 1356 690Q1370 700 1378 708Q1387 717 1394 730Q1402 742 1402 758Q1403 773 1392 814Q1380 856 1378 871Q1377 886 1380 896Q1383 906 1391 920Q1399 934 1411 946Q1423 957 1436 962Q1450 968 1474 966Q1498 965 1522 956Q1546 948 1582 926Q1618 903 1636 901Q1655 899 1668 904Q1682 908 1694 916Q1707 924 1720 942Q1733 960 1739 986Z";
 const $ = (s, r=document) => r.querySelector(s);
@@ -3111,7 +3112,7 @@ const PILLEN = [
 function pillenBouw(){
   let n=document.getElementById('pillen'); if(n) return n;
   n=document.createElement('nav'); n.id='pillen'; n.setAttribute('aria-label','Snel naar');
-  n.innerHTML=PILLEN.map(([id,t,ic])=>'<button data-pil="'+id+'" aria-label="'+t+'"><svg viewBox="0 0 24 24" aria-hidden="true">'+ic+'</svg><span>'+t+'</span></button>').join('');
+  n.innerHTML='<div class="pillin">'+PILLEN.map(([id,t,ic])=>'<button data-pil="'+id+'" aria-label="'+t+'"><svg viewBox="0 0 24 24" aria-hidden="true">'+ic+'</svg><span>'+t+'</span></button>').join('')+'</div>';
   document.body.appendChild(n);
   n.addEventListener('click', e => { const b=e.target.closest('[data-pil]'); if(!b) return; const id=b.dataset.pil;
     if(id==='dorp'){ if($('#blad').classList.contains('open')) sluit(); else window.scrollTo({top:0,behavior:'smooth'}); }
